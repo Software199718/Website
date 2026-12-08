@@ -18,3 +18,20 @@ test("public forms pass city and area separately to persistence", async () => {
     assert.equal(saved.at(-1).area, "Jayanagar");
   }
 });
+
+test("simplified appointment forms do not require removed scheduling fields", async () => {
+  const source = (await readFile(new URL("../src/app/api/contacts/route.js", import.meta.url), "utf8")).replace(/^import .*;\r?\n/gm, "").replace("export async function POST", "async function POST");
+  const saved = [];
+  const deps = { createContact: async value => { saved.push(value); return 1; }, findBranchByCode: async () => null, sanitizeTrackingData, GOOGLE_LEAD_TYPE, DAILY_CONTACT_DUPLICATE_MESSAGE, isDailyContactDuplicate, publishedBlogs: async () => [], SERVICE_PAGES };
+  const POST = new Function(...Object.keys(deps), source + "\nreturn POST;")(...Object.values(deps));
+  const response = await POST(new Request("https://example.com/api/contacts", {
+    method: "POST",
+    body: JSON.stringify({ name: "Test User", mobile: "9876543210", area: " Jayanagar ", services: "Branch Visit", businessType: "Branch Visit" }),
+  }));
+  assert.equal(response.status, 201);
+  assert.equal(saved[0].city, "");
+  assert.equal(saved[0].area, "Jayanagar");
+  assert.equal(saved[0].weight, null);
+  assert.equal(saved[0].preferredDate, "");
+  assert.equal(saved[0].preferredTime, "");
+});

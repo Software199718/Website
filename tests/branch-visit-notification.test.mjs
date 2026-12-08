@@ -58,5 +58,7 @@ test("posts branch visits with the required authorization headers", async (conte
   assert.equal(request.options.cache, "no-store");
 
   globalThis.fetch = async () => ({ ok: true, status: 200 });
-  await assert.rejects(sendBranchVisitNotification(payload), /expected HTTP 201/);
+  await sendBranchVisitNotification(payload);
+  globalThis.fetch = async () => ({ ok: false, status: 500 });
+  await assert.rejects(sendBranchVisitNotification(payload), /HTTP 500/);
 });

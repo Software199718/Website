@@ -5,7 +5,7 @@ import { AdminAccessError, canAccessContactStatus } from "../src/lib/admin-acces
 import { CONTACT_STATUS_OPTIONS, normalizeBranchVisit, normalizeContactStatus } from "../src/lib/contact-status.mjs";
 import { resolveContactFilters } from "../src/lib/contact-filters.mjs";
 
-async function handlers(admin, status = "inactive") {
+async function handlers(admin, status = "inactive", overrides = {}) {
   const source = (await readFile(new URL("../src/app/api/admin/contacts/route.js", import.meta.url), "utf8"))
     .replace(/^import .*;\r?\n/gm, "").replaceAll("export async function", "async function");
   const updates = [];
@@ -15,16 +15,32 @@ async function handlers(admin, status = "inactive") {
     authorizeAdminRequest: async () => admin,
     adminApiError: error => Response.json({ message: error.message }, { status: error.status || 500 }),
     normalizeBranchVisit,
-    findBranchByCode: async () => ({ branchId: "TEST", name: "Test branch", status: "active" }),
+    findBranchByCode: async () => ({ branchId: "TEST", name: "Test branch", url: "https://example.com/test", status: "active" }),
     buildBranchVisitNotification: () => ({ event: "contact.visiting_branch" }),
+    buildBranchVisitMessage: () => ({ kind: "branch_visit" }),
     sendBranchVisitNotification: async () => {},
+    sendContactMessage: async () => {},
     findContactById: async () => ({ id: 1, status }),
     updateContact: async (id, changes) => { updates.push({ id, changes }); return true; },
-    getContacts: async filters => [{ id: 1, status: filters.status }],
+    getContactPage: async filters => ({ contacts: [{ id: 1, status: filters.status }], matchingTotal: 1 }),
+    getContactSummary: async () => ({ counts: {}, total: 1, weights: {}, totalWeight: 0 }),
     countContactTypes: () => ({}), sumContactWeights: () => ({}),
+    ...overrides,
   };
   return { ...new Function(...Object.keys(deps), source + "\nreturn { PATCH, GET };")(...Object.values(deps)), updates };
 }
+
+test("branch and customer notifications report independent partial failures", async () => {
+  const { PATCH } = await handlers({ role: "admin" }, "inactive", {
+    sendContactMessage: async () => { throw new Error("SMS queue unavailable"); },
+  });
+  const response = await PATCH(request({ status: "visiting_branch", visitBranchId: "TEST", visitDate: "2026-11-18", visitTime: "14:30" }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.notificationDelivered, false);
+  assert.equal(data.branchNotificationDelivered, true);
+  assert.equal(data.customerMessageQueued, false);
+});
 const request = changes => new Request("https://example.com/api/admin/contacts", {
   method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: 1, ...changes }),
 });

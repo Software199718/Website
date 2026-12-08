@@ -339,6 +339,18 @@ export async function syncMetaLeadContacts(leads) {
   }
 }
 
+function mapContactRows(rows) {
+  return uniqueDailyContacts(rows).map((row) => ({
+    ...row,
+    weight: row.weight === null ? null : Number(row.weight),
+    trackingData: (() => {
+      if (!row.trackingData) return {};
+      if (typeof row.trackingData === "object") return row.trackingData;
+      try { return JSON.parse(row.trackingData); } catch { return {}; }
+    })(),
+  }));
+}
+
 export async function getContacts({ fromDate = "", toDate = "", businessType = "", status = "" } = {}) {
   const conditions = [];
   const values = [];
@@ -377,15 +389,97 @@ export async function getContacts({ fromDate = "", toDate = "", businessType = "
     values
   );
 
-  return uniqueDailyContacts(rows).map((row) => ({
-    ...row,
-    weight: row.weight === null ? null : Number(row.weight),
-    trackingData: (() => {
-      if (!row.trackingData) return {};
-      if (typeof row.trackingData === "object") return row.trackingData;
-      try { return JSON.parse(row.trackingData); } catch { return {}; }
-    })(),
-  }));
+  return mapContactRows(rows);
+}
+
+function rankedContacts(fromDate, toDate, status) {
+  const conditions = [];
+  const values = [];
+  if (status) { conditions.push("c.status = ?"); values.push(status); }
+  const dateFilter = buildContactDateFilter(fromDate, toDate);
+  if (dateFilter.condition) {
+    conditions.push(dateFilter.condition
+      .replaceAll("created_at", "c.created_at")
+      .replaceAll("callback_date", "c.callback_date")
+      .replace(/\bstatus\b/g, "c.status"));
+    values.push(...dateFilter.values);
+  }
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+  return {
+    sql: `WITH ranked_contacts AS (
+      SELECT c.*, ROW_NUMBER() OVER (
+        PARTITION BY CASE
+          WHEN c.business_type = 'Incoming Calls' OR REGEXP_REPLACE(c.mobile, '[^0-9]', '') = '' THEN CONCAT('id:', c.id)
+          ELSE CONCAT(DATE_FORMAT(c.created_at, '%Y-%m-%d'), ':', REGEXP_REPLACE(c.mobile, '[^0-9]', ''))
+        END
+        ORDER BY c.created_at DESC, c.id DESC
+      ) AS daily_rank
+      FROM contacts c ${where}
+    )`,
+    values,
+  };
+}
+
+function pageConditions(businessType, search) {
+  const conditions = ["c.daily_rank = 1"];
+  const values = [];
+  if (businessType) { conditions.push("c.business_type = ?"); values.push(businessType); }
+  if (search) {
+    conditions.push(`CONCAT_WS(' ', c.name, c.mobile, c.city, c.area, c.language, c.meta_lead_id,
+      c.services, c.business_type, c.status, c.comment, c.details, c.blog_name,
+      c.release_bank, c.release_place, visit_branch.name, source_branch.name) LIKE ?`);
+    values.push(`%${search}%`);
+  }
+  return { sql: `WHERE ${conditions.join(" AND ")}`, values };
+}
+
+export async function getContactPage({ fromDate = "", toDate = "", businessType = "", status = "", search = "", page = 1, pageSize = 10, all = false } = {}) {
+  const ranked = rankedContacts(fromDate, toDate, status);
+  const filtered = pageConditions(businessType, search);
+  const joins = `LEFT JOIN branches source_branch ON source_branch.branch_id = c.branch_id
+    LEFT JOIN branches visit_branch ON visit_branch.branch_id = c.visit_branch_id`;
+  const pagingSql = all ? "" : "LIMIT ? OFFSET ?";
+  const pagingValues = all ? [] : [pageSize, (page - 1) * pageSize];
+  const [[countRows], [rows]] = await Promise.all([
+    executeContactQuery(`${ranked.sql}
+      SELECT COUNT(*) total FROM ranked_contacts c ${joins} ${filtered.sql}`, [...ranked.values, ...filtered.values]),
+    executeContactQuery(`${ranked.sql}
+      SELECT c.id, c.name, c.mobile, c.city, c.area, c.language, c.meta_lead_id AS metaLeadId, c.weight, c.details, c.status, c.comment,
+        c.release_bank AS releaseBank, c.release_place AS releasePlace, c.blog_id AS blogId, c.blog_name AS blogName,
+        c.branch_id AS branchId, source_branch.name AS branchName, c.visit_branch_id AS visitBranchId, visit_branch.name AS visitBranchName,
+        DATE_FORMAT(c.visit_date, '%Y-%m-%d') AS visitDate, TIME_FORMAT(c.visit_time, '%H:%i') AS visitTime,
+        DATE_FORMAT(c.callback_date, '%Y-%m-%d') AS callbackDate, DATE_FORMAT(c.preffered_date, '%Y-%m-%d') AS preferredDate,
+        c.preffered_time AS preferredTime, c.services, c.business_type AS businessType,
+        c.gclid, c.utm_source AS utmSource, c.utm_campaign AS utmCampaign, c.keyword, c.adgroup_id AS adgroupId,
+        c.tracking_data AS trackingData, c.landing_page AS landingPage, c.referrer,
+        DATE_FORMAT(c.created_at, '%Y-%m-%d') AS submittedDate, DATE_FORMAT(c.created_at, '%H:%i:%s') AS submittedTime
+      FROM ranked_contacts c ${joins} ${filtered.sql}
+      ORDER BY c.created_at DESC, c.id DESC ${pagingSql}`,
+    [...ranked.values, ...filtered.values, ...pagingValues]),
+  ]);
+  const matchingTotal = Number(countRows[0]?.total || 0);
+  return { contacts: mapContactRows(rows), matchingTotal };
+}
+
+export async function getContactSummary({ fromDate = "", toDate = "", status = "" } = {}) {
+  const ranked = rankedContacts(fromDate, toDate, status);
+  const [rows] = await executeContactQuery(`${ranked.sql}
+    SELECT business_type AS businessType, COUNT(*) count,
+      COALESCE(SUM(CASE WHEN weight > 0 THEN weight ELSE 0 END), 0) totalWeight
+    FROM ranked_contacts WHERE daily_rank = 1 GROUP BY business_type`, ranked.values);
+  const counts = {};
+  const weights = {};
+  let total = 0;
+  let totalWeight = 0;
+  for (const row of rows) {
+    const count = Number(row.count || 0);
+    const weight = Number(row.totalWeight || 0);
+    counts[row.businessType] = count;
+    weights[row.businessType] = weight;
+    total += count;
+    totalWeight += weight;
+  }
+  return { counts, weights, total, totalWeight };
 }
 
 export async function findContactById(id) {

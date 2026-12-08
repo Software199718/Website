@@ -1,0 +1,43 @@
+.page { color: #193a36; background: #f5ebd8; font-family: var(--font-aryan-body), Arial, sans-serif; }
+.hero { background: linear-gradient(125deg, #103b35, #087267); color: #fff; padding: clamp(38px, 6vw, 72px) 24px clamp(58px, 8vw, 94px); text-align: center; }
+.hero h1 { margin: 0 0 12px; color: #fff; font: 700 clamp(2rem, 5vw, 3.8rem)/1.12 var(--font-aryan-display), Georgia, serif; }
+.hero p { margin: 0 auto; max-width: 36rem; color: #f5ebd8; line-height: 1.6; }
+.content { position: relative; max-width: 1210px; margin: -30px auto 0; padding: 0 clamp(16px, 4vw, 38px) clamp(32px, 6vw, 64px); }
+.search { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; padding: 16px; background: #fff; border: 1px solid #e3ded0; border-radius: 16px; box-shadow: 0 8px 24px #173f3c12; }
+.search label { flex-basis: 100%; font-weight: 700; }
+.search input, .search button { padding: 10px 16px; border: 1px solid #80a6a2; border-radius: 8px; min-height: 46px; font: inherit; }
+.search input { flex: 1 1 240px; min-width: 0; background: #fff; color: #173f3c; }
+.search input:focus-visible, .search button:focus-visible, .actions a:focus-visible { outline: 2px solid #006a64; outline-offset: 2px; }
+.search button { background: #006a64; border-color: #006a64; color: #fff; font-weight: 700; cursor: pointer; }
+.search button.secondary { background: #fffdf5; border-color: #cfc5a6; color: #23504a; }
+.search button:disabled { opacity: .65; cursor: default; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.results { min-width: 0; padding: 16px; background: #fff; border: 1px solid #e3ded0; border-radius: 15px; scrollbar-color: #93aca4 #f3f1e8; }
+.results > p { color: #3b5650; font-size: .89rem; }
+.results > p:first-child { color: #006a64; font-weight: 800; font-size: 1rem; }
+.results article { border: 1px solid #e1dbcb; background: #fff; border-radius: 10px; padding: 14px; margin: 0; }
+.page .results h2 { color: #14544c; font: 800 1.13rem/1.3 var(--font-aryan-body), Arial, sans-serif; letter-spacing: -.025em; margin: 0 0 8px; }
+.page .results p { color: #314c46; line-height: 1.55; margin: 0 0 8px; overflow-wrap: anywhere; }
+.page .results > p:first-child { color: #006a64; }
+.cardRow { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(230px, 29vw, 300px); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: #658f86 #efede2; padding: 2px 2px 12px; margin-top: 12px; }
+.cardRow article { position: relative; scroll-snap-align: start; display: flex; flex-direction: column; }
+.cardRow article .actions { margin-top: auto; padding-top: 6px; }
+.cardRow:focus-visible { outline: 2px solid #006a64; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px 14px; }
+.actions a { color: #00605a; font-weight: 700; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
+.mapPanel { padding: 5px; border: 1px solid #e3ded0; background: #fff; border-radius: 15px; box-shadow: 0 8px 24px #173f3c0d; }
+.map { min-height: 548px; border-radius: 10px; background: #ede8dc; isolation: isolate; z-index: 0; }
+.pinPopup { color: #25221c; background: #fff; font: 400 14px/1.45 Arial, sans-serif; padding: 0 6px 8px 0; }
+.pinPopup strong { display: block; font-size: 16px; }
+.pinPopup p { color: inherit; margin: 5px 0 9px; }
+.pinPopup a { color: #60430c; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pinPopup a:focus-visible { outline: 2px solid #60430c; outline-offset: 2px; }
+@media (max-width: 720px) { .cardRow { grid-auto-columns: min(76vw, 280px); } .map { min-height: 360px; } }
+
+.actions button { color: #00605a; font: inherit; font-weight: 700; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.actions button:focus-visible { outline: 2px solid #006a64; outline-offset: 2px; }
+.copyNotice { margin-top: 8px; font-size: .875rem; }
+.copyNotice textarea { width: 100%; min-height: 5rem; color: #193a36; background: #fff; border: 1px solid #80a6a2; padding: 6px; }
+
+.copyToast { position: absolute; z-index: 1; inset-inline: 12px; bottom: 12px; padding: 9px 12px; border-radius: 8px; background: #075e58; box-shadow: 0 4px 14px #173f3c33; text-align: center; pointer-events: none; }
+.page .results .copyToast p { margin: 0; color: #fff; font-size: .875rem; font-weight: 700; }

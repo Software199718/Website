@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useRef, useState } from "react";
 import { CONTACT_DATE_PRESETS, contactDatePreset, resolveContactFilters } from "@/lib/contact-filters.mjs";
 import { CONTACT_FORM_TYPES, META_LEAD_TYPE, GOOGLE_LEAD_TYPE, INCOMING_CALL_TYPE, getContactFormLabel } from "@/lib/contact-summary.mjs";
 import { CALLBACK_STATUS, CONTACT_STATUS_OPTIONS, getContactStatusLabel, VISITING_BRANCH_STATUS } from "@/lib/contact-status.mjs";
@@ -261,20 +261,18 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
   const [appliedFilters, setAppliedFilters] = useState(filters);
   const [contacts, setContacts] = useState([]);
   const [search, setSearch] = useState("");
-  const searchTerms = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const matchingContacts = contacts.filter(contact => {
-    const text = [...Object.values(contact), getContactFormLabel(contact.businessType), getContactStatusLabel(contact.status), displayService(contact), displayDate(contact.submittedDate), displayTime(contact.submittedTime)].join(" ").toLowerCase();
-    return searchTerms.every(term => text.includes(term));
-  });
+  const deferredSearch = useDeferredValue(search.trim());
+  const matchingContacts = contacts;
   const [branches, setBranches] = useState([]);
   const [branchesLoading, setBranchesLoading] = useState(true);
   const [branchError, setBranchError] = useState("");
   const [page, setPage] = useState(1);
   const pageSize = 10;
-  const totalPages = Math.max(1, Math.ceil(matchingContacts.length / pageSize));
+  const [matchingTotal, setMatchingTotal] = useState(0);
+  const totalPages = Math.max(1, Math.ceil(matchingTotal / pageSize));
   const currentPage = Math.min(page, totalPages);
   const pageStart = (currentPage - 1) * pageSize;
-  const visibleContacts = matchingContacts.slice(pageStart, pageStart + pageSize);
+  const visibleContacts = matchingContacts;
   const [summary, setSummary] = useState({ counts: {}, total: 0, weights: {}, totalWeight: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -333,26 +331,32 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
     setExporting(true);
     setExportMessage("");
     const headers = ["#", "Date", "Time (IST)", "Form type", "Language", "Meta lead ID", "Name", "Mobile", "City", "Weight", "Release bank", "Release place", "Preferred date", "Preferred time", "Service / Help with", "Details", "GCLID", "UTM Source", "UTM Campaign", "Keyword", "Adgroup ID", "Landing page", "Referrer", "Tracking data", "Call-back date", "Visit branch ID", "Visit branch", "Visit date", "Visit time", "Status", "Comment", "Blog ID", "Blog name", "Area"];
-    const rows = matchingContacts.map((contact, index) => [
-      index + 1, displayDate(contact.submittedDate), displayTime(contact.submittedTime),
-      getContactFormLabel(contact.businessType), contact.language || "", contact.metaLeadId || "", contact.name, contact.mobile, contact.city || "—",
-      contact.weight ? `${contact.weight} g` : "—", contact.releaseBank || "", contact.releasePlace || "", displayDate(contact.preferredDate),
-      displayTime(contact.preferredTime), displayService(contact), contact.details || "",
-      ...["gclid", "utmSource", "utmCampaign", "keyword", "adgroupId"].map((field) => contact[field] || "-"),
-      contact.landingPage || "", contact.referrer || "", JSON.stringify(contact.trackingData || {}),
-      displayDate(contact.callbackDate), contact.visitBranchId || "", contact.visitBranchName || "",
-      displayDate(contact.visitDate), displayTime(contact.visitTime), getContactStatusLabel(contact.status), contact.comment || "", contact.blogId ?? "", contact.blogName || "", contact.area || "",
-    ]);
     // Prevent user-entered values from becoming spreadsheet formulas.
     const safeText = (value) => {
       const text = String(value ?? "");
       return /^[\s]*[=+@-]/.test(text) ? `'${text}` : text;
     };
     try {
+      const query = new URLSearchParams({ ...appliedFilters, all: "true" });
+      if (search.trim()) query.set("search", search.trim());
+      const response = await fetch(`/api/admin/contacts?${query}`, { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "Unable to load contacts for export.");
+      const exportContacts = data.contacts || [];
+      const rows = exportContacts.map((contact, index) => [
+        index + 1, displayDate(contact.submittedDate), displayTime(contact.submittedTime),
+        getContactFormLabel(contact.businessType), contact.language || "", contact.metaLeadId || "", contact.name, contact.mobile, contact.city || "—",
+        contact.weight ? `${contact.weight} g` : "—", contact.releaseBank || "", contact.releasePlace || "", displayDate(contact.preferredDate),
+        displayTime(contact.preferredTime), displayService(contact), contact.details || "",
+        ...["gclid", "utmSource", "utmCampaign", "keyword", "adgroupId"].map((field) => contact[field] || "-"),
+        contact.landingPage || "", contact.referrer || "", JSON.stringify(contact.trackingData || {}),
+        displayDate(contact.callbackDate), contact.visitBranchId || "", contact.visitBranchName || "",
+        displayDate(contact.visitDate), displayTime(contact.visitTime), getContactStatusLabel(contact.status), contact.comment || "", contact.blogId ?? "", contact.blogName || "", contact.area || "",
+      ]);
       if (format === "copy") {
         const text = [headers, ...rows].map((row) => row.map((value) => safeText(value).replace(/[\t\r\n]+/g, " ")).join("\t")).join("\r\n");
         await navigator.clipboard.writeText(text);
-        setExportMessage(`${matchingContacts.length} records copied to clipboard.`);
+        setExportMessage(`${exportContacts.length} records copied to clipboard.`);
         return;
       }
       let blob;
@@ -378,7 +382,7 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setExportMessage(`${format === "csv" ? "CSV" : "Excel"} download ready: ${matchingContacts.length} records.`);
+      setExportMessage(`${format === "csv" ? "CSV" : "Excel"} download ready: ${exportContacts.length} records.`);
     } catch {
       setExportMessage(format === "copy" ? "Unable to copy. Check clipboard permissions or download CSV or Excel instead." : "Unable to export contacts. Please try again.");
     } finally {
@@ -417,6 +421,9 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
     Object.entries(appliedFilters).forEach(([key, value]) => {
       if (value) query.set(key, value);
     });
+    query.set("page", String(currentPage));
+    query.set("pageSize", String(pageSize));
+    if (deferredSearch) query.set("search", deferredSearch);
 
     fetch(`/api/admin/contacts?${query}`, { cache: "no-store", signal: controller.signal })
       .then(async (response) => {
@@ -426,7 +433,7 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
       })
       .then((data) => {
         setContacts(data.contacts);
-        setPage(1);
+        setMatchingTotal(data.matchingTotal);
         setSummary({ counts: data.counts, total: data.total, weights: data.weights, totalWeight: data.totalWeight });
       })
       .catch((loadError) => {
@@ -437,7 +444,7 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
       });
 
     return () => controller.abort();
-  }, [appliedFilters, requestVersion]);
+  }, [appliedFilters, currentPage, deferredSearch, requestVersion]);
 
   function applyFilters(event) {
     event.preventDefault();
@@ -450,6 +457,7 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
     const nextFilters = resolveContactFilters(filters);
     setFilters(nextFilters);
     setAppliedFilters(nextFilters);
+    setPage(1);
     setRequestVersion((version) => version + 1);
   }
 
@@ -460,6 +468,7 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
     const todayFilters = resolveContactFilters({ status });
     setFilters(todayFilters);
     setAppliedFilters(todayFilters);
+    setPage(1);
     setRequestVersion((version) => version + 1);
   }
 
@@ -467,6 +476,7 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
     const nextFilters = { ...appliedFilters, businessType };
     setFilters(nextFilters);
     setAppliedFilters(nextFilters);
+    setPage(1);
     setLoading(true);
     setError("");
     setRequestVersion((version) => version + 1);
@@ -476,7 +486,7 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
     <article className={styles.contactsPanel}>
       <div className={styles.panelHeading}>
         <div><h2>{googleOnly ? "Google Lead" : metaOnly ? "Meta Lead" : status ? getContactStatusLabel(status) + " requests" : "Contact requests"}</h2><p>{googleOnly ? "All Google leads are shown across all dates." : metaOnly ? "All Meta leads are shown across all dates." : status ? "All requests with this status are shown across all dates." : <>Today’s requests are shown by default. Choose a date range and click Filter to view older requests.</>}</p>{syncMessage && <p className={styles.syncStatus} role="status">{syncMessage}</p>}</div>
-        <div className={styles.panelActions}>{canCreate && !googleOnly && <button type="button" className={styles.syncLeadsButton} disabled={syncing} onClick={() => syncMetaLeads()}>{syncing ? "Syncing…" : "Sync Meta leads"}</button>}{canCreate && !metaOnly && !googleOnly && <ManualEnquiryDialog onCreated={manualEnquiryCreated} />}<span className={styles.resultCount}>{loading ? "…" : contacts.length} records</span></div>
+        <div className={styles.panelActions}>{canCreate && !googleOnly && <button type="button" className={styles.syncLeadsButton} disabled={syncing} onClick={() => syncMetaLeads()}>{syncing ? "Syncing…" : "Sync Meta leads"}</button>}{canCreate && !metaOnly && !googleOnly && <ManualEnquiryDialog onCreated={manualEnquiryCreated} />}<span className={styles.resultCount}>{loading ? "…" : matchingTotal} records</span></div>
       </div>
 
 
@@ -501,14 +511,14 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
       {branchError && <p className={styles.tableError} role="alert">{branchError} Branch visits cannot be assigned until the branch list is available.</p>}
       <div className={styles.exportToolbar}>
         <div className={styles.exportButtons} role="group" aria-label="Export contact requests">
-          <button type="button" disabled={loading || exporting || !matchingContacts.length} onClick={() => exportContacts("copy")}>Copy</button>
-          <button type="button" disabled={loading || exporting || !matchingContacts.length} onClick={() => exportContacts("csv")}>CSV</button>
-          <button type="button" disabled={loading || exporting || !matchingContacts.length} onClick={() => exportContacts("excel")}>Excel</button>
+          <button type="button" disabled={loading || exporting || !matchingTotal} onClick={() => exportContacts("copy")}>Copy</button>
+          <button type="button" disabled={loading || exporting || !matchingTotal} onClick={() => exportContacts("csv")}>CSV</button>
+          <button type="button" disabled={loading || exporting || !matchingTotal} onClick={() => exportContacts("excel")}>Excel</button>
         </div>
         <span className={styles.exportStatus} role="status">{exporting ? "Preparing export…" : exportMessage}</span>
         <label className={styles.contactSearch}>
           <span>Search</span>
-          <input type="search" placeholder="Name, mobile, city, comment…" value={search} onChange={event => { setSearch(event.target.value); setPage(1); setExportMessage(""); }} />
+          <input type="search" placeholder="Name, mobile, city, comment…" value={search} onChange={event => { setSearch(event.target.value); setPage(1); setLoading(true); setError(""); setExportMessage(""); }} />
         </label>
       </div>
       <div className={styles.tableWrap}>
@@ -530,13 +540,13 @@ export default function ContactsTable({ status = "", canCreate = true, metaOnly 
         </table>
       </div>
       <nav className={styles.pagination} aria-label="Contact pages">
-        <span role="status">{loading ? "Loading…" : `Showing ${matchingContacts.length ? pageStart + 1 : 0}–${Math.min(pageStart + pageSize, matchingContacts.length)} of ${matchingContacts.length} contacts`}</span>
+        <span role="status">{loading ? "Loading…" : `Showing ${matchingContacts.length ? pageStart + 1 : 0}–${Math.min(pageStart + matchingContacts.length, matchingTotal)} of ${matchingTotal} contacts`}</span>
         <div>
-          <button type="button" disabled={loading || currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
-          <label>Page <select aria-label="Contact page" value={currentPage} disabled={loading || !matchingContacts.length} onChange={(event) => setPage(Number(event.target.value))}>
+          <button type="button" disabled={loading || currentPage === 1} onClick={() => { setLoading(true); setPage(currentPage - 1); }}>Previous</button>
+          <label>Page <select aria-label="Contact page" value={currentPage} disabled={loading || !matchingContacts.length} onChange={(event) => { setLoading(true); setPage(Number(event.target.value)); }}>
             {Array.from({ length: totalPages }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}
           </select> of {totalPages}</label>
-          <button type="button" disabled={loading || currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
+          <button type="button" disabled={loading || currentPage === totalPages} onClick={() => { setLoading(true); setPage(currentPage + 1); }}>Next</button>
         </div>
       </nav>
     </article>

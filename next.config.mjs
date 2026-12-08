@@ -15,11 +15,11 @@ const nextConfig = {
   // Keep eval and development WebSocket connections out of production.
   const csp = [
    "default-src 'self'",
-   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net`,
-   "style-src 'self' 'unsafe-inline'",
-   "img-src 'self' data: blob: https://tile.openstreetmap.org https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.google.co.in https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.facebook.com",
-   "font-src 'self'",
-   `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.google.co.in https://www.googleadservices.com https://*.doubleclick.net https://www.facebook.com${isDevelopment ? " ws://localhost:* ws://127.0.0.1:*" : ""}`,
+   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://maps.googleapis.com https://maps.gstatic.com`,
+   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+   "img-src 'self' data: blob: https://tile.openstreetmap.org https://maps.googleapis.com https://maps.gstatic.com https://*.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.google.co.in https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.facebook.com",
+   "font-src 'self' https://fonts.gstatic.com",
+   `connect-src 'self' https://maps.googleapis.com https://maps.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.google.co.in https://www.googleadservices.com https://*.doubleclick.net https://www.facebook.com${isDevelopment ? " ws://localhost:* ws://127.0.0.1:*" : ""}`,
    "frame-src 'self' https://maps.google.com https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net",
    "object-src 'none'",
    "base-uri 'self'",
@@ -38,6 +38,9 @@ const nextConfig = {
     // Do not opt unrelated subdomains into HSTS or preload without checking their TLS setup.
     ...(!isDevelopment ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
    ],
+  }, {
+   source: "/branch-locator",
+   headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), browsing-topics=()" }],
   }];
  }
 };

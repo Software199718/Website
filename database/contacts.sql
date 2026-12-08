@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS contacts (
   UNIQUE KEY contacts_meta_lead_id_unique (meta_lead_id),
   KEY contacts_callback_date_index (callback_date),
   KEY contacts_visit_date_index (visit_date),
+  KEY contacts_status_created_index (status, created_at, id),
   CONSTRAINT contacts_branch_fk FOREIGN KEY (branch_id) REFERENCES branches (branch_id) ON UPDATE CASCADE ON DELETE SET NULL,
   CONSTRAINT contacts_visit_branch_fk FOREIGN KEY (visit_branch_id) REFERENCES branches (branch_id) ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

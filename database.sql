@@ -183,7 +183,8 @@ ALTER TABLE `contacts`
   ADD KEY `contacts_created_at_index` (`created_at`),
   ADD KEY `contacts_business_type_index` (`business_type`),
   ADD KEY `contacts_callback_date_index` (`callback_date`),
-  ADD KEY `contacts_visit_date_index` (`visit_date`);
+  ADD KEY `contacts_visit_date_index` (`visit_date`),
+  ADD KEY `contacts_status_created_index` (`status`,`created_at`,`id`);
 
 --
 -- Indexes for table `rates`

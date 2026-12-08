@@ -15,13 +15,6 @@ function clean(value, maximum = 255) {
   return typeof value === "string" ? value.trim().slice(0, maximum) : "";
 }
 
-function isRealDate(value) {
-  if (!DATE_PATTERN.test(value)) return false;
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-}
-
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -35,8 +28,6 @@ export async function POST(request) {
     if (body.branchId != null && (typeof body.branchId !== "string" || !branchId || branchId.length > 64)) {
       return Response.json({ message: "Please select a valid branch." }, { status: 400 });
     }
-    const preferredDate = clean(body.preferredDate, 10);
-    const preferredTime = clean(body.preferredTime, 20);
     const appointment = APPOINTMENT_TYPES.has(businessType);
     const banner = businessType === "Banner Form";
     const blogPage = businessType === "Blog Page";
@@ -54,7 +45,6 @@ export async function POST(request) {
     }
     const contactPage = businessType === "Contact Page";
     const googleLead = businessType === GOOGLE_LEAD_TYPE;
-    const scheduled = appointment;
     const servicePage = SERVICE_TYPES.has(businessType);
     const pledged = businessType === "Release Pledged Gold";
     const releaseBank = pledged ? clean(body.releaseBank) : "";
@@ -65,9 +55,6 @@ export async function POST(request) {
 
     if (name.length < 2 || !NAME_PATTERN.test(name) || !MOBILE_PATTERN.test(mobile) || (!banner && !services) || !BUSINESS_TYPES.has(businessType)) {
       return Response.json({ message: "Please enter valid contact details." }, { status: 400 });
-    }
-    if (scheduled && (!city || !isRealDate(preferredDate) || !TIME_PATTERN.test(preferredTime))) {
-      return Response.json({ message: "Please complete the appointment details." }, { status: 400 });
     }
     if ((googleLead || contactPage || appointment) && !area) {
       return Response.json({ message: "Please enter your area." }, { status: 400 });
@@ -92,10 +79,10 @@ export async function POST(request) {
       branchId: branch ? branch.branchId : null,
       blogId: blog?.id ?? null,
       blogName: blog?.title ?? "",
-      weight: scheduled || contactPage || banner || servicePage || googleLead || branchForm || blogPage ? rawWeight : null,
+      weight: appointment || contactPage || banner || servicePage || googleLead || branchForm || blogPage ? rawWeight : null,
       releaseBank, releasePlace,
-      preferredDate: scheduled ? preferredDate : "",
-      preferredTime: scheduled ? preferredTime : "",
+      preferredDate: "",
+      preferredTime: "",
       services,
       businessType,
       gclid: clean(body.gclid),

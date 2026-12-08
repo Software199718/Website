@@ -1,6 +1,6 @@
 import { Manrope, Playfair_Display } from "next/font/google";
 import SiteHeader from "../SiteHeader";
-import SiteFooter from "../SiteFooter";
+import InformationalFooter from "./InformationalFooter";
 import "../home.css";
 import "./pages.css";
 const bodyFont = Manrope({ subsets: ["latin"], variable: "--font-aryan-body", display: "swap" });
@@ -8,7 +8,7 @@ const displayFont = Playfair_Display({ subsets: ["latin"], variable: "--font-ary
 export default function Layout({ children }) {
   return <div className={`${bodyFont.variable} ${displayFont.variable}`}>
     <div className="aryan-home information-page" data-theme="light">
-      <SiteHeader /><main>{children}</main><SiteFooter />
+      <SiteHeader /><main>{children}</main><InformationalFooter />
     </div>
   </div>;
 }

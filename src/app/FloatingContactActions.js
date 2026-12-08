@@ -5,7 +5,7 @@ import styles from "./floating-contact-actions.module.css";
 
 export default function FloatingContactActions() {
   const pathname = usePathname();
-  if (!pathname || pathname === "/admin" || pathname.startsWith("/admin/")) return null;
+  if (!pathname || pathname === "/branch-locator" || pathname === "/admin" || pathname.startsWith("/admin/")) return null;
 
   return <div className={styles.actions} role="group" aria-label="Contact Aryan Gold Buyers">
     <a href="tel:+919117125555" aria-label="Call Aryan Gold Buyers on +91 9117 125 555" title="Call +91 9117 125 555">

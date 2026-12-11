@@ -1,3 +1,4 @@
+import { applyEditorialGuides } from "./blog-editorial.mjs";
 import { blogRedirects } from "./blog-redirects.mjs";
 import { shortenedBlogTitles } from "./blog-seo-titles.mjs";
 import { readFile } from "node:fs/promises";
@@ -18,7 +19,7 @@ export const blogDataset = cache(async () => {
     if (error.code === "ENOENT") return {};
     throw error;
   });
-  const merged = mergeWebsiteBlogs(sheetPosts, websitePosts);
+  const merged = applyEditorialGuides(mergeWebsiteBlogs(sheetPosts, websitePosts));
   const titles = shortenedBlogTitles(merged.filter(post => post.status === "published" && !blogRedirects.has(post.slug)));
   const posts = merged.map(post => ({
     ...post,

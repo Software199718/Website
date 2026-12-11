@@ -46,4 +46,6 @@ export const blogRedirects = new Map([
   ["gold-studs", "gold-studs-resale-value"],
   ["gold-nath-resale", "gold-hoop-earring-resale"],
   ["gold-bajuband-resaletest", "gold-bajuband-resale"],
+  ["how-to-sell-gold-7-steps", "sell-my-gold-step-by-step-process-to-get-the-best-cash-value-today"],
+  ["first-time-selling-gold-mistakes", "sell-my-gold-step-by-step-process-to-get-the-best-cash-value-today"],
 ]);

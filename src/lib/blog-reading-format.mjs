@@ -50,6 +50,22 @@ export function formatBlogArticle(html) {
       changed = true;
     }
   }
+  for (const table of body.querySelectorAll("table")) {
+    const headers = [...table.querySelectorAll("tr:first-child th, tr:first-child td")]
+      .map(cell => cell.textContent.replace(/\s+/g, " ").trim());
+    const currentRate = headers.some(label =>
+      /\b(?:today|today’s|today's|live|current)\b/i.test(label) && /\b(?:rate|price|value)\b/i.test(label)
+    );
+    if (currentRate && /₹\s*\d/.test(table.textContent)) {
+      const note = document.createElement("p");
+      const link = document.createElement("a");
+      link.setAttribute("href", "/gold-rate");
+      link.textContent = "See Aryan Gold Buyers’ published rates for India";
+      note.append("Check an up-to-date rate for the market discussed on this page. ", link, " and check when they were last updated.");
+      table.replaceWith(note);
+      changed = true;
+    }
+  }
   for (const paragraph of body.querySelectorAll("p")) {
     changed = splitParagraph(paragraph) || changed;
   }

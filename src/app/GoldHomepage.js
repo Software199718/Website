@@ -199,7 +199,7 @@ export default function GoldHomepage({ initialBranches = [] }) {
   }
 
   return (
-    <div className="aryan-home" data-theme="light" ref={root}>
+    <div className="aryan-home ivory-home" data-theme="light" ref={root}>
   <SiteHeader progressRef={scrollProgress} />
 
   <main>

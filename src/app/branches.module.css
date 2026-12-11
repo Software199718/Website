@@ -96,10 +96,10 @@
   width: 62px;
   flex: none;
   border: 0;
-  background: #006A64;
-  color: #fff;
+  background: #fdf4e6;
+  color: #403023;
 }
-.search button:hover { background: #075d55; }
+.search button:hover { background: #f2e3c5; }
 .search button svg { width: 26px; height: 26px; }
 .results {
   position: relative;
@@ -256,7 +256,7 @@
   line-height: 1;
 }
 .controls svg { width: 18px; height: 18px; }
-.controls button:hover:not(:disabled) { background: #064d47; color: #fff; }
+.controls button:hover:not(:disabled) { background: #f2e3c5; color: #403023; }
 .controls button:disabled { opacity: .45; cursor: default; }
 .section .notice {
   min-height: 110px;

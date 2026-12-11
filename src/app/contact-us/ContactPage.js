@@ -1,5 +1,6 @@
 "use client";
 
+import VisitGuidance from "../VisitGuidance";
 import { getContactAttribution } from "@/lib/contact-attribution.mjs";
 
 import FormToast from "../FormToast";
@@ -110,6 +111,7 @@ export default function ContactPage() {
           </aside>
         </section>
         <ActiveBranchMap />
+        <VisitGuidance topic="contact" />
       </main>
       <SiteFooter />
       <FormToast notification={toast} onClose={closeToast} />

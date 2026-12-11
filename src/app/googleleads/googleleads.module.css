@@ -415,3 +415,91 @@
   text-wrap: balance;
 }
 .goldWord { color: #946216; }
+
+/* The Chennai page has a two-column hero, with copy above the form on phones. */
+.page[data-palette="ivory"] .banner[data-theme] :global(#hero.hero.section-shell) {
+  min-height: 0;
+  padding: clamp(28px, 6vw, 88px) 0;
+  background: var(--ivory) !important;
+}
+.page[data-palette="ivory"] .banner :global(#hero)::before,
+.page[data-palette="ivory"] .banner :global(#hero)::after,
+.page[data-palette="ivory"] .banner :global(#hero :is(.hero-gold-flow, .hero-siddhi)),
+.page[data-palette="ivory"] .glitter {
+  display: none;
+}
+.page[data-palette="ivory"] .banner :global(#hero .hero-grid) {
+  display: grid;
+  width: min(1120px, calc(100% - 64px));
+  margin-inline: auto;
+  grid-template: "copy form" auto / minmax(0, 1.2fr) minmax(340px, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 76px);
+}
+.page[data-palette="ivory"] .heroCopy {
+  grid-area: copy;
+  width: 100%;
+  max-width: none;
+  align-self: start;
+  transform: none;
+}
+.page[data-palette="ivory"] .heroIntro {
+  width: 100%;
+}
+.page[data-palette="ivory"] .banner :global(#hero) .heroCopy h1 {
+  font-size: clamp(2.15rem, 5vw, 3.9rem);
+  line-height: 1.06;
+  text-align: left;
+}
+.page[data-palette="ivory"] .banner :global(#hero) .heroLead {
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.55;
+  text-align: left;
+}
+.page[data-palette="ivory"] .benefits {
+  width: 100%;
+  margin-top: 24px;
+}
+.page[data-palette="ivory"] .banner :global(#hero #lead-form) {
+  grid-area: form;
+  justify-self: stretch;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  transform: none;
+  scroll-margin-top: 100px;
+}
+@media (max-width: 760px) {
+  .page[data-palette="ivory"] .banner :global(#hero .hero-grid) {
+    width: min(520px, calc(100% - 32px));
+    grid-template: "intro" "form" "benefits" / minmax(0, 1fr);
+    gap: 20px;
+  }
+  .page[data-palette="ivory"] .heroCopy { display: contents; }
+  .page[data-palette="ivory"] .benefits { margin-top: 0; }
+}
+@media (min-width: 761px) {
+  .page[data-palette="ivory"] .heroCopy { display: block; }
+}
+
+.page[data-palette="ivory"] .banner :global(#hero) h1 .goldWord {
+  color: #8a5b12 !important;
+  -webkit-text-fill-color: currentColor;
+}
+@media (max-width: 760px) {
+  .page[data-palette="ivory"] .headerPromise { display: none; }
+  .page[data-palette="ivory"] .headerActions > a {
+    display: inline-flex;
+    gap: 7px;
+    padding: 9px 10px;
+    font-size: .68rem;
+  }
+  :global(body):has(.page[data-palette="ivory"]) :global([aria-label="Contact Aryan Gold Buyers"]) {
+    display: none;
+  }
+}
+
+.page[data-palette="ivory"] .banner[data-theme] :global(#hero.hero.section-shell)::after {
+  background: none;
+}

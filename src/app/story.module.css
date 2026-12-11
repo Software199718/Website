@@ -1,6 +1,6 @@
 .section {
   padding: 0;
-  background: #006a62;
+  background: #fdf4e6;
   scroll-margin-top: 84px;
 }
 .shell {
@@ -11,7 +11,7 @@
   min-height: 760px;
   overflow: hidden;
   width: 100%;
-  background: #006a62;
+  background: #fdf4e6;
 }
 .photoPanel {
   position: relative;
@@ -32,12 +32,12 @@
 }
 .photo { object-fit: cover; }
 .content { position: relative; grid-column: 1; grid-row: 1; min-width: 0; padding: 48px clamp(24px, 4vw, 80px); }
-.section .content :is(h1, h2) { margin: 0 0 24px; color: #fffaf2; font-family: var(--font-aryan-body), Arial, sans-serif; font-size: clamp(38px, 4vw, 76px); font-weight: 850; letter-spacing: -.055em; line-height: 1.06; }
-.section .content :is(h1, h2) span { color: #ffd35c; }
-.section .content p.description { max-width: 500px; margin: 0; color: #fffaf2; font-size: clamp(16px, 1.3vw, 24px); line-height: 1.55; }
+.section .content :is(h1, h2) { margin: 0 0 24px; color: #403023; font-family: var(--font-aryan-body), Arial, sans-serif; font-size: clamp(38px, 4vw, 76px); font-weight: 850; letter-spacing: -.055em; line-height: 1.06; }
+.section .content :is(h1, h2) span { color: #8a5b12; }
+.section .content p.description { max-width: 500px; margin: 0; color: #403023; font-size: clamp(16px, 1.3vw, 24px); line-height: 1.55; }
 .values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin: 30px 0; padding: 0; list-style: none; }
-.values li { display: flex; align-items: center; gap: 12px; color: #fffaf2; font-size: clamp(14px, 1.1vw, 20px); font-weight: 750; }
-.icon { display: grid; place-items: center; width: 47px; height: 47px; flex: none; border: 2px solid #ffd35c; border-radius: 50%; color: #ffd35c; }
+.values li { display: flex; align-items: center; gap: 12px; color: #403023; font-size: clamp(14px, 1.1vw, 20px); font-weight: 750; }
+.icon { display: grid; place-items: center; width: 47px; height: 47px; flex: none; border: 2px solid #ffd35c; border-radius: 50%; color: #8a5b12; }
 .icon svg { width: 26px; height: 26px; }
 .section .button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-width: 190px; min-height: 54px; padding: 12px 24px; border: 1px solid #efb827; border-radius: 8px; background: #ffd04d; box-shadow: 0 7px 16px rgba(120, 77, 12, .14); color: #006a62; font-size: 16px; font-weight: 850; text-decoration: none; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-2px); background: #ffdc74; }

@@ -114,3 +114,13 @@
   .heroInner { order: 1; padding-bottom: 30px; }
   .heroImage { position: relative; inset: auto; order: 2; z-index: 0; width: 100%; height: 320px; opacity: 1; }
 }
+
+.hero { background: #fdf4e6; }
+.hero::before { background: linear-gradient(90deg, #fdf4e6 0%, #fdf4e6 42%, #fdf4e6e6 61%, #fdf4e65c 100%); }
+.hero h1, .hero p, .contactItem, .contactItem :is(span,strong,small) { color: #403023 !important; }
+.hero h1 span { color: #8a5b12 !important; }
+.contactStrip, .sendButton { background: #fdf4e6; border-color: #a9864b; color: #403023; }
+.sendButton:hover { background: #f2e3c5; }
+
+.page .breadcrumb,
+.page .breadcrumb :is(a, span) { color: #514338; }

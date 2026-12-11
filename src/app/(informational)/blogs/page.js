@@ -44,6 +44,7 @@ export default async function BlogsPage({ searchParams }) {
       </section>
       <aside className={styles.sidebar}>
         <a href="/feed.xml">Subscribe via RSS</a>
+        {page === 1 && !category && !search && pages > 2 && <p><Link href={href(pages)}>Go to the last journal page →</Link></p>}
         <form action="/blogs" className={styles.search}><label htmlFor="blog-search">Find an article</label><div><input id="blog-search" name="q" defaultValue={search} placeholder="Search the journal…" type="search" />{category && <input type="hidden" name="category" value={category} />}<button aria-label="Search articles">↗</button></div></form>
         <div className={styles.topics}><span className={styles.eyebrow}>BROWSE TOPICS</span><h2>A guide for<br />every question.</h2><nav aria-label="Article topics"><Link href={href(1, "")} aria-current={!category ? "page" : undefined}>All articles <span>{posts.length}</span></Link>{categories.map(name => <Link key={name} href={href(1, name)} aria-current={category === name ? "page" : undefined}>{name}<span>{posts.filter(post => post.category === name).length}</span></Link>)}</nav></div>
         <div className={styles.help}><span className={styles.eyebrow}>LET’S TALK GOLD</span><h3>Your questions.<br />Our attention.</h3><p>Speak to our team about your gold or plan a branch visit.</p><Link href="/contact-us">Get in touch ↗</Link></div>

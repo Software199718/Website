@@ -28,7 +28,7 @@ function BenefitIcon({ type }) {
 
 export default function GoogleLeadsPage({ chennai = false }) {
   return (
-    <div className={`${styles.page} ${bodyFont.variable} ${displayFont.variable}`} data-palette={chennai ? "ivory" : undefined}>
+    <div className={`${styles.page} ${bodyFont.variable} ${displayFont.variable}`} data-palette="ivory">
       {/* Meta Pixel Code — Google leads page only. */}
       <Script id="googleleads-meta-pixel" strategy="afterInteractive">
         {`!function(f,b,e,v,n,t,s)

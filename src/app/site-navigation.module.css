@@ -6,7 +6,21 @@
 .submenu { position: absolute; top: 100%; left: -14px; min-width: 215px; padding: 15px 14px; border: 1px solid #e9dfca; border-radius: 8px; background: #fffaf2; box-shadow: 0 10px 24px #14373222; z-index: 20; }
 .submenu[hidden] { display: none; }
 .submenu a { display: block; padding: 10px 0; }
-@media (max-width: 1050px) {
+nav .mobileCta:global(.btn) { display: none; }
+@media (max-width: 1200px) {
+  .parentLink > a { flex: 1; }
+  .parentLink button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e9dfca;
+    border-radius: 8px;
+  }
+  .parentLink button[aria-expanded="true"] > span {
+    transform: translateY(2px) rotate(225deg);
+  }
+  nav .mobileCta:global(.btn) { display: flex; margin-top: 8px; }
+
   .dropdown { width: 100%; }
   .parentLink { justify-content: space-between; }
   .submenu { position: static; margin-top: 10px; padding: 10px 16px; box-shadow: none; }

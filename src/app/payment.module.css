@@ -2,7 +2,7 @@
   position: relative;
   padding-bottom: 0;
   overflow: hidden;
-  background: #006A64;
+  background: #fdf4e6;
   color: #073e3a;
 }
 
@@ -18,7 +18,7 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #006A64;
+  background: #fdf4e6;
 }
 
 .photo img {
@@ -37,7 +37,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(270deg, #006A64 0%, rgba(0, 106, 100, .95) 12%, rgba(0, 106, 100, .55) 30%, transparent 56%);
+  background: linear-gradient(270deg, #fdf4e6 0%, rgba(253, 244, 230, .95) 12%, rgba(253, 244, 230, .55) 30%, transparent 56%);
   content: "";
   pointer-events: none;
 }
@@ -71,7 +71,7 @@
 
 .section .content h2 {
   margin: 25px 0 17px;
-  color: #fffaf2;
+  color: #403023;
   font-family: var(--serif), Georgia, serif;
   font-size: clamp(47px, 5.25vw, 81px);
   font-weight: 700;
@@ -79,9 +79,9 @@
   line-height: .98;
 }
 
-.content .eyebrow { color: #fffaf2; }
+.content .eyebrow { color: #403023; }
 .content .eyebrow::before { background: #ffd35c; }
-.content h2 span { color: #ffd35c; }
+.content h2 span { color: #8a5b12; }
 .optionsIntro h3 span {
   color: #d7950b;
 }
@@ -89,7 +89,7 @@
 .section .content p.intro {
   max-width: 650px;
   margin: 0;
-  color: #f9f7f0;
+  color: #514338;
   font-size: clamp(17px, 1.48vw, 23px);
   line-height: 1.37;
 }
@@ -126,7 +126,7 @@
 
 .section .benefit h3 {
   margin: 0 0 5px;
-  color: #fffaf2;
+  color: #403023;
   font-family: var(--serif), Georgia, serif;
   font-size: clamp(17px, 1.32vw, 21px);
   font-weight: 750;
@@ -135,7 +135,7 @@
 
 .section .hero .benefit p {
   margin: 0;
-  color: #f9f7f0;
+  color: #514338;
   font-size: clamp(12px, .98vw, 15px);
   line-height: 1.35;
 }
@@ -210,7 +210,7 @@
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .photo { width: 100%; aspect-ratio: 5 / 4; }
   .photo img { object-position: center; }
-  .photo::after { background: linear-gradient(180deg, transparent 76%, #006A64 100%); }
+  .photo::after { background: linear-gradient(180deg, transparent 76%, #fdf4e6 100%); }
   .content { width: 100%; max-width: 880px; padding: 72px clamp(25px, 4vw, 76px); }
   .options { grid-template-columns: 1fr; gap: 25px; }
   .optionsIntro h3 br { display: none; }

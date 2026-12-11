@@ -114,8 +114,8 @@
 .actions svg { width: 20px; height: 20px; flex: none; }
 .call { border: 1px solid #e4ad23; background: #ffd046; }
 .section .actions a.call { color: #005550; }
-.message { border: 1px solid #006A64; background: #006A64; }
-.section .actions a.message { color: #fff; }
+.message { border: 1px solid #a9864b; background: #fdf4e6; }
+.section .actions a.message { color: #403023; }
 .section :focus-visible { outline: 3px solid #bd801c; outline-offset: 3px; }
 @media (max-width: 1050px) {
   .layout { grid-template-columns: minmax(0, 1fr) minmax(285px, .75fr); gap: 30px; }

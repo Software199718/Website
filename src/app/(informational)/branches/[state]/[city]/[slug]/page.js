@@ -59,9 +59,6 @@ export default async function BranchDetailPage({ params }) {
     <BusinessSchema branch={{ ...branch, path: branchPath(branch) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{ "@type":"ListItem",position:1,name:"Home",item:SITE_URL},{"@type":"ListItem",position:2,name:"Branches",item:SITE_URL+"/branches"},{"@type":"ListItem",position:3,name:branch.name,item:SITE_URL+branchPath(branch)}]})}} />
     <section className={styles.hero} aria-labelledby="branch-title">
-      <div className={styles.heroImage}>
-        <Image src={image} alt={`Aryan Gold Buyers ${branch.name} branch`} fill sizes="(max-width: 800px) 100vw, 65vw" priority />
-      </div>
       <div className={styles.shell}>
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/branches">Branches</Link><span>/</span><span>{branch.state}</span><span>/</span><span>{branch.city}</span><span>/</span><span aria-current="page">{branch.name}</span></nav>
         <div className={styles.heroGrid}>
@@ -71,6 +68,14 @@ export default async function BranchDetailPage({ params }) {
             <p>A clear valuation. A confident decision. Visit Aryan Gold Buyers in {branch.city} for a personal evaluation, with every step explained in front of you.</p>
             <div className={styles.heroBenefits}><span><Icon type="shield" /> Non-destructive testing</span><span><Icon type="check" /> No obligation to sell</span></div>
             <div className={styles.heroLocation}><Icon type="pin" /><span><strong>{branch.name}</strong><small>{branch.city}, {branch.state} · {branch.pincode}</small></span></div>
+            <div className={styles.mobileContact}>
+              <a className={styles.outlineButton} href="tel:+919117125555">Call us</a>
+              <a className={styles.outlineButton} href="https://api.whatsapp.com/send?phone=919117125555" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a className={styles.outlineButton} href={branchDirections(branch)} target="_blank" rel="noopener noreferrer">Directions</a>
+            </div>
+            <div className={styles.heroImage}>
+              <Image src="/ornaments/branches-bracelet.webp" alt="" fill sizes="(max-width: 800px) 92vw, 55vw" priority />
+            </div>
           </div>
           <BranchEnquiry branch={{ name: branch.name, area: branch.area, city: branch.city, branchId: branch.branchId }} />
         </div>

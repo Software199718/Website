@@ -11,3 +11,7 @@
 @media(prefers-reduced-motion:reduce) {
   .actions a, .actions a span { transition: none; }
 }
+
+@media (max-width: 760px) {
+  .actions[data-branch-detail] { display: none; }
+}

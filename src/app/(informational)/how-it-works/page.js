@@ -1,3 +1,4 @@
+import VisitGuidance from "../../VisitGuidance";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 import styles from "./page.module.css";
 
@@ -41,5 +42,6 @@ export default function HowItWorksPage() {
         </li>)}
       </ol>
     </section>
+    <VisitGuidance topic="testing" />
   </div>;
 }

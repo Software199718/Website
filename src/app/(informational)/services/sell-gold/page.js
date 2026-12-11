@@ -13,4 +13,5 @@ export default function Page() { return <ServicePage service="sell-gold"><sectio
     <h2>How your old gold is valued</h2>
     <p>Bring your jewellery to a branch so the team can check its weight and purity. The offer depends on the gold content and the applicable buying rate. Ask for a valuation breakdown and confirm the payment method before deciding whether to sell.</p>
     <p><Link href="/documents#physical-gold">See the documents required to sell gold</Link> or <Link href="/branch-locator">find your nearest branch</Link>.</p>
+    <p>Prefer an evaluation at home? <Link href="/services/doorstep-valuation">Check doorstep valuation availability</Link> or <Link href="/gold-rate-calculation">estimate your gold value before visiting</Link>.</p>
   </section></ServicePage>; }

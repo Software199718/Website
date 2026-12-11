@@ -1,4 +1,5 @@
 "use client";
+import VisitGuidance from "../VisitGuidance";
 import { publishedRateStatus } from "@/lib/rate-freshness.mjs";
 
 import { useEffect, useState } from "react";
@@ -54,7 +55,7 @@ export default function CalculatorPage() {
   return (
     <div className="aryan-home" data-theme="light">
       <SiteHeader calculatorPage />
-      <main><p role="status">{status}</p><GoldCalculator rates={rates} live={live} standalone /></main>
+      <main>{!live && <p role="status">{status}</p>}<GoldCalculator rates={rates} live={live} standalone /><VisitGuidance topic="calculator" /></main>
       <SiteFooter />
     </div>
   );

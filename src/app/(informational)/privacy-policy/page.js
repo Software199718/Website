@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
                 If you have any questions or concerns about this Privacy Policy, please contact your system administrator
                 or reach us at:
             </p>
-            <p>Website: <a href="https://aryangoldbuyers.com/">https://aryangoldbuyers.com/</a></p>
+            <p>Website: <a href="https://aryangoldbuyers.com/">Aryan Gold Buyers website</a></p>
             <p>Call Us: <a href="tel:+919117125555">9117 125 555</a></p>
         </article>
     </div>

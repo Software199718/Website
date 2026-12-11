@@ -8,16 +8,27 @@
 .page .hero .shell p, .page .section .shell p { color: #5f706a; }
 .page :focus-visible { outline: 3px solid #c4932b; outline-offset: 4px; }
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 26px 0 72px; background: #006a64; box-shadow: 0 14px 36px #003e3926; }
-.heroImage { position: absolute; inset: 0 35% 0 0; z-index: -2; }
-.heroImage img { object-fit: cover; object-position: center; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 65, 60, .65) 0%, rgba(0, 85, 79, .62) 38%, rgba(0, 106, 100, .92) 60%, #006a64 75%), linear-gradient(0deg, rgba(0, 47, 44, .65), transparent 70%); }
-.hero .breadcrumbs, .hero .breadcrumbs a { color: #e0eeea; }
+.heroImage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 24px;
+  overflow: hidden;
+  background: #fdf4e6;
+}
+.heroImage img {
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+.hero .breadcrumbs, .hero .breadcrumbs a { color: #514338; }
 .hero .heroCopy h1 { color: #fff9eb; text-shadow: 0 3px 18px #003c3940; }
-.page .hero .heroCopy > p { color: #e0eeea; }
+.page .hero .heroCopy > p { color: #514338; }
 .hero .heroBenefits, .hero .heroLocation { color: #fff9eb; }
 .hero .heroBenefits svg, .hero .heroLocation > svg { color: #ffd052; }
 .hero .heroLocation { border-top-color: #ffffff40; }
-.hero .heroLocation small { color: #d4e6df; }
+.hero .heroLocation small { color: #514338; }
 .hero .formCard { box-shadow: 0 22px 60px #002e4850; }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 35px; color: #75827b; font-size: 11px; }
 .breadcrumbs a { color: #165d58; text-decoration: none; }
@@ -62,7 +73,7 @@
 .trustStrip > div > div { padding: 3px 22px; border-right: 1px solid #ffffff25; text-align: center; }
 .trustStrip > div > div:last-child { border: 0; }
 .trustStrip strong { display: block; color: #ffd052; font-size: 15px; }
-.trustStrip span { display: block; margin-top: 6px; color: #d4e6df; font-size: 10px; line-height: 1.6; }
+.trustStrip span { display: block; margin-top: 6px; color: #514338; font-size: 10px; line-height: 1.6; }
 .section { padding-block: 80px; scroll-margin-top: 95px; background: #FDF4E6; }
 .sectionHeading { max-width: 640px; margin-bottom: 30px; }
 .sectionHeading > p { margin-bottom: 0; }
@@ -102,7 +113,7 @@
 .tealSection { background: #006A64; }
 .tealSection h2, .tealSection h3 { color: #fffaf2; }
 .tealSection .eyebrow { color: #ffd052; }
-.page .section.tealSection .shell p { color: #c9e0d8; }
+.page .section.tealSection .shell p { color: #514338; }
 .tealSection .sectionHeading .goldButton { margin-top: 26px; }
 .processGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; }
 .processGrid > div { border-top: 1px solid #ffffff30; padding-top: 18px; }
@@ -118,8 +129,6 @@
   .splitSection { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 800px) {
-  .heroImage { inset: 0; }
-  .hero::before { background: linear-gradient(0deg, #006a64 0%, rgba(0, 85, 79, .85) 45%, rgba(0, 65, 60, .65) 100%); }
   .section { padding-block: 55px; }
   .heroGrid { grid-template-columns: 1fr; }
   .heroCopy { max-width: 600px; }
@@ -148,3 +157,30 @@
   .visitCopy { padding: 28px 23px; }
 }
 @media (prefers-reduced-motion: reduce) { .serviceImage img { transition: none; } }
+
+.hero, .trustStrip, .whiteSection, .whiteSection .visitCopy, .tealSection {
+  background: #fdf4e6;
+  color: #403023;
+}
+.hero .heroCopy :is(h1,p), .hero .heroBenefits, .hero .heroLocation,
+.hero .breadcrumbs :is(a,span), .whiteSection .visitCopy h2,
+.page .section.whiteSection .shell p, .whiteSection .textLink,
+.tealSection :is(h2,h3,p) { color: #403023; text-shadow: none; }
+.page :is(.eyebrow,.breadcrumbs [aria-current],.heroCopy h1 em,.trustStrip strong,.processGrid > div > span) { color: #8a5b12; }
+.page a.tealButton, .page .whiteSection a.tealButton { background: #fdf4e6; color: #403023; border-color: #a9864b; }
+.page a.tealButton:hover { background: #f2e3c5; }
+
+.mobileContact { display: none; }
+.page :is(.heroBenefits svg, .heroLocation > svg, .visitCopy li svg, .serviceCopy > span) {
+  color: #8a5b12;
+}
+.hero .heroLocation,
+.trustStrip > div > div,
+.processGrid > div { border-color: #dac9ae; }
+
+@media (max-width: 760px) {
+  .mobileContact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .mobileContact .outlineButton { padding-inline: 12px; background: #fffaf2; }
+  .formCard input:not([type="checkbox"]),
+  .formCard select { font-size: 16px; }
+}

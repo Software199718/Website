@@ -670,9 +670,9 @@
 
 /* Black content text and the second brand-palette color for accents. */
 .aryan-home[data-theme="light"]{
-  --text-light:#FAF7F0;
-  --muted-light:#FAF7F0;
-  --content-black:#FAF7F0;
+  --text-light:#403023;
+  --muted-light:#514338;
+  --content-black:#403023;
   --accent-yellow:#F4C84A;
 }
 .aryan-home[data-theme="light"] .accordion summary:after{color:var(--accent-yellow)}
@@ -1128,8 +1128,33 @@
 /* Keep the expanded navigation comfortable with the Contact Us link. */
 @media(max-width:1200px){
   .aryan-home .site-header .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fffaf2;border-bottom:1px solid #e9dfca;padding:22px 30px;flex-direction:column;align-items:flex-start}
-  .aryan-home .site-header .main-nav.open{display:flex}
-  .aryan-home .site-header .menu-toggle{display:block;margin-left:auto}
+  .aryan-home .site-header .main-nav.open {
+    display: flex;
+    gap: 4px;
+    max-height: calc(100vh - 85px);
+    max-height: calc(100dvh - 85px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+    white-space: normal;
+  }
+  .aryan-home .site-header .main-nav > * { flex: 0 0 auto; width: 100%; }
+  .aryan-home .site-header .main-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  .aryan-home .site-header .main-nav a::after { bottom: 3px; }
+  .aryan-home .site-header .menu-toggle {
+    display: grid;
+    place-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0;
+  }
+  .aryan-home .site-header .menu-toggle span { margin: 2.5px 5px; }
   .aryan-home .site-header .nav-cta{display:none}
 }
 
@@ -1694,5 +1719,95 @@
     align-items: center;
     min-height: 44px;
     margin-block: 4px;
+  }
+}
+
+/* Warm surfaces for the public homepage. */
+.aryan-home.ivory-home {
+  --site-ivory: #fdf4e6;
+  --site-ink: #403023;
+  --site-gold: #8a5b12;
+}
+.aryan-home.ivory-home[data-theme="light"] .topbar {
+  background: var(--site-ivory);
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home[data-theme="light"] #hero.hero.section-shell {
+  background-color: var(--site-ivory) !important;
+  background-image: linear-gradient(90deg, #fdf4e6 0%, #fdf4e6 37%, #fdf4e6ed 49%, #fdf4e633 73%), url("/hero-jewellery-v2.webp") !important;
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home[data-theme="light"] #hero.hero.section-shell::before { background: none !important; }
+.aryan-home.ivory-home[data-theme="light"] #hero :is(h1, .eyebrow, .hero-lead, .hero-motto, .trust-row span) {
+  color: var(--site-ink) !important;
+  text-shadow: none;
+}
+.aryan-home.ivory-home[data-theme="light"] #hero h1 span,
+.aryan-home.ivory-home #hero .trust-row svg { color: var(--site-gold) !important; }
+.aryan-home.ivory-home[data-theme="light"] #hero .trust-row>div { border-right-color: #b79e74; }
+.aryan-home.ivory-home[data-theme="light"] #hero .btn-outline,
+.aryan-home.ivory-home[data-theme="light"] .btn.btn-dark,
+.aryan-home.ivory-home[data-theme="light"] .mode-switch button.active,
+.aryan-home.ivory-home .weight-presets button[aria-pressed="true"] {
+  background: var(--site-ivory);
+  border-color: #a9864b;
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home[data-theme="light"] #hero .btn-outline:hover { background: #f2e3c5; }
+.aryan-home.ivory-home[data-theme="light"] #what-we-buy.buy-section {
+  background: var(--site-ivory) !important;
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home #what-we-buy::before {
+  background: linear-gradient(90deg, #fdf4e6 30%, #fdf4e6da 65%, #fdf4e640), url("/ornaments/services-bangles.webp") right center / cover no-repeat;
+}
+.aryan-home.ivory-home #what-we-buy .buy-intro :is(.kicker,h2,p),
+.aryan-home.ivory-home #services .service-doorstep .offer-content :is(h3,p) { color: var(--site-ink) !important; }
+.aryan-home.ivory-home #what-we-buy .buy-intro h2 span { color: var(--site-gold); }
+.aryan-home.ivory-home #services .service-doorstep,
+.aryan-home.ivory-home #why-aryan .tone-teal {
+  background: var(--site-ivory);
+  border: 1px solid #d8c4a2;
+  color: var(--site-gold);
+}
+.aryan-home.ivory-home #services .service-doorstep .offer-icon { color: var(--site-gold); }
+@media (max-width: 760px) {
+  .aryan-home.ivory-home[data-theme="light"] #hero.hero.section-shell {
+    background-image: linear-gradient(180deg, #fdf4e6 0%, #fdf4e6 70%, #fdf4e640), url("/hero-jewellery-v2.webp") !important;
+    background-size: cover, 100% auto !important;
+    background-position: center, center bottom !important;
+  }
+}
+
+.aryan-home[data-theme="light"] {
+  --site-ivory: #fdf4e6;
+  --site-ink: #403023;
+  --site-gold: #8a5b12;
+  background: var(--site-ivory);
+}
+.aryan-home[data-theme="light"] #calculator.gold-calc-section {
+  background: var(--site-ivory) !important;
+  color: var(--site-ink);
+}
+.aryan-home #calculator .gold-calc-intro :is(h1, h2, p) {
+  color: #403023;
+  text-shadow: none;
+}
+.aryan-home #calculator .gold-calc-intro :is(h1, h2) span { color: #8a5b12; }
+.aryan-home .gold-calc-image,
+.aryan-home #services .offer-image,
+.aryan-home #what-we-buy .buy-card-image { background: #fdf4e6; }
+.aryan-home .gold-calc-image::after {
+  background: linear-gradient(90deg, transparent 60%, #fdf4e6);
+}
+.aryan-home[data-theme="light"] #services .service-doorstep {
+  background: #fdf4e6;
+  border-color: #d8c4a2;
+}
+.aryan-home[data-theme="light"] #services .service-doorstep :is(h3, p) { color: #403023 !important; }
+.aryan-home[data-theme="light"] #services .service-doorstep .offer-icon { color: #8a5b12; }
+@media (max-width: 760px) {
+  .aryan-home .gold-calc-image::after {
+    background: linear-gradient(180deg, transparent 70%, #fdf4e6);
   }
 }

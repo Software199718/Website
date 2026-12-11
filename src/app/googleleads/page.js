@@ -26,9 +26,9 @@ function BenefitIcon({ type }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5 8.5 11l3 3L20 5.5"/><path d="M14.5 5.5H20V11"/><path d="M4 20h16"/></svg>;
 }
 
-export default function GoogleLeadsPage() {
+export default function GoogleLeadsPage({ chennai = false }) {
   return (
-    <div className={`${styles.page} ${bodyFont.variable} ${displayFont.variable}`}>
+    <div className={`${styles.page} ${bodyFont.variable} ${displayFont.variable}`} data-palette={chennai ? "ivory" : undefined}>
       {/* Meta Pixel Code — Google leads page only. */}
       <Script id="googleleads-meta-pixel" strategy="afterInteractive">
         {`!function(f,b,e,v,n,t,s)
@@ -67,7 +67,7 @@ fbq('trackSingle', '2194327534459621', 'Lead');`}
           <Brand className={styles.brand} />
           <div className={styles.headerActions}>
             <div className={styles.headerPromise}><span>✓</span> Trusted gold buyers</div>
-            <a href="#lead-form">Free valuation <span aria-hidden="true">→</span></a>
+            <a href="#lead-form">{chennai ? "Get a Free Valuation" : "Free valuation"} <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </header>
@@ -81,9 +81,9 @@ fbq('trackSingle', '2194327534459621', 'Lead');`}
             copy={
               <div className={styles.heroCopy}>
                 <div className={styles.heroIntro}>
-                  <span className={styles.eyebrow}>Gold buyers in Bengaluru &amp; Chennai</span>
-                  <h1 id="hero-title">Your gold.<br />Its true value.<br /><em>Paid quickly.</em></h1>
-                  <p className={styles.heroLead}>A transparent gold valuation, completed in front of you. No cutting, no hidden steps, and no obligation to sell.</p>
+                  <span className={styles.eyebrow}>{chennai ? "Aryan Gold Buyers · Chennai" : "Gold buyers in Bengaluru & Chennai"}</span>
+                  <h1 id="hero-title">{chennai ? <>Sell <span className={styles.goldWord}>Gold</span> or Release Pledged <span className={styles.goldWord}>Gold</span> in Chennai</> : <>Your gold.<br />Its true value.<br /><em>Paid quickly.</em></>}</h1>
+                  <p className={styles.heroLead}>{chennai ? "Get a free gold valuation at Aryan Gold Buyers. We check the weight and purity in front of you, explain the rate, and tell you the amount you’ll receive before you decide." : "A transparent gold valuation, completed in front of you. No cutting, no hidden steps, and no obligation to sell."}</p>
                 </div>
 
                 <div className={styles.benefits} aria-label="Aryan Gold Buyers benefits">
@@ -96,17 +96,17 @@ fbq('trackSingle', '2194327534459621', 'Lead');`}
             portrait={false}
             mandalaAspectRatio="xMidYMid meet"
           >
-            <GoogleLeadForm />
+            <GoogleLeadForm chennai={chennai} />
           </GoldHeroBanner>
         </div>
 
         <section className={styles.steps} aria-labelledby="steps-title">
           <div className={styles.stepsInner}>
-            <div className={styles.stepsHeading}><span>HOW IT WORKS</span><h2 id="steps-title">Your gold&apos;s true value in 3 simple steps.</h2></div>
+            <div className={styles.stepsHeading}><span>HOW IT WORKS</span><h2 id="steps-title">{chennai ? "From enquiry to offer in 3 simple steps" : "Your gold’s true value in 3 simple steps."}</h2></div>
             <ol>
-              <li><span>01</span><div><h3>Share your details</h3><p>Tell us how to reach you and what service you need.</p></div></li>
-              <li><span>02</span><div><h3>Get a transparent valuation</h3><p>Your gold is checked for purity and weight in front of you.</p></div></li>
-              <li><span>03</span><div><h3>Receive quick payment</h3><p>Accept the offer and complete the required verification.</p></div></li>
+              <li><span>01</span><div><h3>{chennai ? "Request a callback" : "Share your details"}</h3><p>{chennai ? "Share your name and mobile number. Our team will help you choose a branch." : "Tell us how to reach you and what service you need."}</p></div></li>
+              <li><span>02</span><div><h3>{chennai ? "Visit the branch" : "Get a transparent valuation"}</h3><p>{chennai ? "Bring your gold for a valuation, or your pledge receipt if you need help releasing pledged gold." : "Your gold is checked for purity and weight in front of you."}</p></div></li>
+              <li><span>03</span><div><h3>{chennai ? "Review the offer" : "Receive quick payment"}</h3><p>{chennai ? "We explain the amount payable and process payment after verification if you decide to proceed." : "Accept the offer and complete the required verification."}</p></div></li>
             </ol>
           </div>
         </section>

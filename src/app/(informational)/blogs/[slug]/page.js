@@ -1,3 +1,4 @@
+import PledgedGoldChecklist from "../../PledgedGoldChecklist";
 import { articleDates } from "@/lib/article-dates.mjs";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 import Link from "next/link";
@@ -18,7 +19,18 @@ async function resolve(params) {
 export async function generateMetadata({ params }) {
   const post = await resolve(params);
   const image = blogImage(post, await blogImages());
-  return getPageSeoMetadata(`/blogs/${post.slug}`, { title: post.metaTitle, description: post.description, keywords: post.source.keywords.map(item => item.keyword), alternates: { canonical: `/blogs/${post.slug}` }, openGraph: { ...articleDates(post), authors: [`${SITE_URL}/about-us`], type: "article", title: post.title, description: post.description, url: `/blogs/${post.slug}`, images: [image] } });
+  const weightGuide = /^(60|70|75|80|90|110|150|250|300)-gram-gold-price-today-guide-\d+$/.exec(post.slug);
+  const weightRate = /^(60|70|75|80|90|110|150|250|300)-gram-gold-price-today$/.exec(post.slug);
+  let title = post.seoTitle;
+  let description = post.description;
+  if (weightGuide) {
+    const grams = weightGuide[1];
+    title = `${grams} Grams of Gold: Jewellery Weights & Resale Value`;
+    description = `See which jewellery can weigh around ${grams} grams, compare values by purity and learn how to estimate the resale value of your gold.`;
+  } else if (weightRate) {
+    title = `${weightRate[1]} Gram Gold Price Today: Rate & Cash Value`;
+  }
+  return getPageSeoMetadata(`/blogs/${post.slug}`, { title, description, keywords: post.source.keywords.map(item => item.keyword), alternates: { canonical: `/blogs/${post.slug}` }, openGraph: { ...articleDates(post), authors: [`${SITE_URL}/about-us`], type: "article", title: post.title, description: post.description, url: `/blogs/${post.slug}`, images: [image] } });
 }
 export default async function ArticlePage({ params }) {
   const post = await resolve(params);
@@ -39,6 +51,12 @@ export default async function ArticlePage({ params }) {
       <div className={styles.articleCenter}>
         <article className={styles.article}>
           <span className={styles.eyebrow}>{post.category}</span><h1>{post.title}</h1><p className={styles.standfirst}>{post.excerpt}</p><div className={styles.byline}><span>Published by <Link href="/about-us" rel="author">Aryan Gold Buyers</Link></span>{dates.publishedTime && <span>Published <time dateTime={dates.publishedTime}>{new Date(dates.publishedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}{dates.modifiedTime && <span>Updated <time dateTime={dates.modifiedTime}>{new Date(dates.modifiedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}<span>{post.readMinutes} min read</span></div>
+          {post.slug === "how-to-release-pledged-gold" && <div className={styles.prose}>
+            <PledgedGoldChecklist />
+            <h2>Can you sell pledged gold?</h2>
+            <p>Once your lender releases the jewellery, you can ask for a gold valuation and decide whether to sell. If you need help before the release, check your lender’s payoff amount and ask our team about eligibility and the terms of assistance.</p>
+            <p>Need help with gold loan closure in Bengaluru? <Link href="/services/release-pledged-gold">Request pledged-gold release assistance</Link> for eligible bank or NBFC pledges.</p>
+          </div>}
           <div className={styles.heroImage}><Image src={blogImage(post, images)} alt={post.title} fill sizes="(max-width: 800px) 90vw, (max-width: 1200px) 65vw, 55vw" priority /></div>
           <p className={styles.rateNote}>Rates and calculations in this guide are illustrative. <Link href="/gold-rate">Check our published rates</Link> and confirm your offer after physical evaluation.</p>
           <div className={styles.prose} dangerouslySetInnerHTML={{ __html: post.html }} />

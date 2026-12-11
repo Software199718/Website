@@ -1,6 +1,7 @@
 "use client";
 import { publishedRateStatus } from "@/lib/rate-freshness.mjs";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import GoldRateSection from "./GoldRateSection";
 import GoldCalculator from "./GoldCalculator";
 import { validateRates } from "@/lib/rate-values";
@@ -50,6 +51,9 @@ export default function GoldRatePage() {
       <GoldRateSection standalone rates={rates} live={live} loading={loading}
         rateStatus={loading ? "Loading published gold rates..." : publishedStatus ? publishedStatus : "Published rates unavailable - showing demo fallback rates"}
         fetchRates={() => setAttempt(value => value + 1)} />
+      <div className="container">
+        <p><Link href="/blogs/gold-rate-weekends-bank-holidays">Does the gold rate change on Saturday and Sunday in India?</Link></p>
+      </div>
       <GoldCalculator rates={rates} live={live} bookingHref="/#booking" />
     </>
   );

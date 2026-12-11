@@ -9,7 +9,11 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ searchParams }) {
   const query = await searchParams;
   const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
-  return { title: `${page > 1 ? `Page ${page} | ` : ""}Gold Guides & Insights | Aryan Gold Buyers`, description: "Practical guides to selling gold, understanding purity and weights, gold rates and pledged gold. Read the Aryan Gold Buyers knowledge centre.", alternates: { canonical: page > 1 ? `/blogs?page=${page}` : "/blogs" }, ...(query.q || query.category ? { robots: { index: false, follow: true } } : {}) };
+  const firstArticle = (page - 1) * BLOG_PAGE_SIZE + 1;
+  const description = page > 1
+    ? `Browse page ${page} of the Aryan Gold Journal, starting with article ${firstArticle}. Find guides on gold valuation, purity, weights and selling gold.`
+    : "Practical guides to selling gold, understanding purity and weights, gold rates and pledged gold. Read the Aryan Gold Buyers knowledge centre.";
+  return { title: `${page > 1 ? `Page ${page} | ` : ""}Gold Guides & Insights | Aryan Gold Buyers`, description, alternates: { canonical: page > 1 ? `/blogs?page=${page}` : "/blogs", types: { "application/rss+xml": "https://aryangoldbuyers.com/feed.xml" } }, ...(query.q || query.category ? { robots: { index: false, follow: true } } : {}) };
 }
 export default async function BlogsPage({ searchParams }) {
   const query = await searchParams;
@@ -39,6 +43,7 @@ export default async function BlogsPage({ searchParams }) {
         {pages > 1 && <nav className={styles.pagination} aria-label="Article pages">{page > 1 && <Link href={href(page - 1)} rel="prev">← Previous</Link>}<span>Page {page} of {pages}</span>{page < pages && <Link href={href(page + 1)} rel="next">Next →</Link>}</nav>}
       </section>
       <aside className={styles.sidebar}>
+        <a href="/feed.xml">Subscribe via RSS</a>
         <form action="/blogs" className={styles.search}><label htmlFor="blog-search">Find an article</label><div><input id="blog-search" name="q" defaultValue={search} placeholder="Search the journal…" type="search" />{category && <input type="hidden" name="category" value={category} />}<button aria-label="Search articles">↗</button></div></form>
         <div className={styles.topics}><span className={styles.eyebrow}>BROWSE TOPICS</span><h2>A guide for<br />every question.</h2><nav aria-label="Article topics"><Link href={href(1, "")} aria-current={!category ? "page" : undefined}>All articles <span>{posts.length}</span></Link>{categories.map(name => <Link key={name} href={href(1, name)} aria-current={category === name ? "page" : undefined}>{name}<span>{posts.filter(post => post.category === name).length}</span></Link>)}</nav></div>
         <div className={styles.help}><span className={styles.eyebrow}>LET’S TALK GOLD</span><h3>Your questions.<br />Our attention.</h3><p>Speak to our team about your gold or plan a branch visit.</p><Link href="/contact-us">Get in touch ↗</Link></div>

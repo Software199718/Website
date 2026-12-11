@@ -7,4 +7,7 @@ export async function generateMetadata() {
   return getPageSeoMetadata("/branches", defaultMetadata);
 }
 export const dynamic = "force-dynamic";
-export default async function Page() { return <BranchLocations standalone initialBranches={await getPublicBranches()} />; }
+export default async function Page({ searchParams }) {
+  const { city } = await searchParams;
+  return <BranchLocations standalone initialBranches={await getPublicBranches()} initialCity={city === "Chennai" ? "Chennai" : undefined} />;
+}

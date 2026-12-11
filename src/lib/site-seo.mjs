@@ -1,4 +1,13 @@
 export const SITE_URL = "https://aryangoldbuyers.com";
+
+export const SOCIAL_PROFILES = [
+  { label: "Instagram", url: "https://www.instagram.com/aryangoldbuyers/" },
+  { label: "Facebook", url: "https://www.facebook.com/aryangoldbuyers/" },
+  { label: "Facebook profile", url: "https://www.facebook.com/profile.php?id=61594555074024" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/aryan-gold-buyers-68448b444/" },
+  { label: "YouTube", url: "https://www.youtube.com/@Aryangoldbuyers" },
+];
+
 export const PAGE_DEFAULTS = {
 "/privacy-policy": {title:"Privacy Policy | Aryan Gold Attendance",description:"Read the Aryan Gold Attendance privacy policy covering attendance data, permissions, security and your rights."},
 "/": {title:"Gold Buyers in Bangalore & Chennai | Aryan Gold Buyers",description:"Explore gold selling, pledged gold assistance and valuation services. Find a branch and understand your offer before selling."},

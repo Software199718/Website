@@ -1,4 +1,5 @@
 import Image from "next/image";
+import valuationPhoto from "../../public/sell-old-gold-valuation.webp";
 import styles from "./experience.module.css";
 
 const benefits = [
@@ -28,7 +29,7 @@ export default function ExperienceSection() {
   return <section className={styles.section} aria-labelledby="experience-title">
     <div className={styles.hero}>
       <div className={styles.heroImage}>
-        <Image src="/sell-old-gold-valuation.webp" alt="Customer selling her old gold jewellery to a gold buyer after weighing and valuation" fill sizes="100vw" />
+        <Image src={valuationPhoto} quality={65} alt="Customer selling her old gold jewellery to a gold buyer after weighing and valuation" fill sizes="100vw" />
       </div>
       <div className={styles.heroCopy}>
         <span className={styles.eyebrow}>A Better Gold Selling Experience</span>

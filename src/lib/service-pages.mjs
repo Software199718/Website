@@ -2,19 +2,19 @@ export const SERVICE_PAGES = {
   "sell-gold": {
     title: "Sell Gold", image: "/service-sell-gold.webp",
     alt: "Gold necklace and earrings on emerald velvet", button: "Request Gold Valuation",
-    description: "Turn your old, unused or unwanted gold into value with a clear evaluation process. Our team will explain the weight, purity and offer before you decide.",
+    description: "Sell old gold in Bangalore at Aryan Gold Buyers. Bring your jewellery, coins or other eligible gold items for a valuation. We explain the weight, purity and offer before you decide.",
     points: ["Evaluation explained at every step", "Gold jewellery, coins and eligible gold articles", "Share your details for a call from our team"],
   },
   "release-pledged-gold": {
     title: "Release Pledged Gold", image: "/service-pledged-gold.webp",
     alt: "Gold jewellery beside a pledge document", button: "Request Pledged Gold Assistance",
-    description: "Get assistance with gold pledged at a bank or NBFC. Tell us where your gold is pledged so our team can discuss eligibility, the release process and settlement details with you.",
-    points: ["Help understanding the release process", "Assistance for eligible bank and NBFC pledges", "A clear discussion of your next steps"],
+    description: "Looking for pledged gold buyers in Bangalore? Aryan Gold Buyers can help you understand how to release gold pledged with a bank or NBFC. Tell us your lender and the outstanding amount so our team can explain eligibility, documents and next steps.",
+    points: ["Pledged gold release assistance for eligible bank and NBFC loans", "Help understanding gold loan closure and the lender’s requirements", "Gold valuation if you choose to sell after release"],
   },
   "doorstep-valuation": {
     title: "Doorstep Valuation", image: "/valuation-weight.webp",
     alt: "Gold jewellery on a digital weighing scale", button: "Request Doorstep Valuation",
-    description: "Request a gold valuation from the comfort of your home. Our team will call to confirm your location, availability in your area and a convenient time for a visit.",
-    points: ["A convenient valuation enquiry from home", "Availability confirmed by our team", "Choose a visit time during your callback"],
+    description: "Looking to sell gold from home? Request a doorstep gold valuation. Share your area or PIN code and our team will confirm whether a home visit is available and arrange a time. You can decide whether to sell after reviewing the valuation.",
+    points: ["Ask about home visit availability in your area", "Have the weight, purity and valuation explained during the visit", "Decide whether to sell after reviewing the offer"],
   },
 };

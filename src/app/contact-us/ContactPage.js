@@ -78,7 +78,7 @@ export default function ContactPage() {
             <p className={styles.intro}>We are here to help. Reach out to us for any<br className={styles.desktopBreak} /> queries, branch information or assistance.</p>
             <div className={styles.contactStrip}>
               <a href="tel:+919117125555" className={styles.contactItem}><span className={styles.icon}><Icon name="phone" /></span><span><strong>Call Us</strong><span>9117 125 555</span></span></a>
-              <a href="#office-address" className={styles.contactItem}><span className={styles.icon}><Icon name="pin" /></span><span><strong>Head Office</strong><span>Bengaluru, Karnataka</span></span></a>
+              <a href="#office-address" className={styles.contactItem}><span className={styles.icon}><Icon name="pin" /></span><span><strong>Head Office</strong><span>Jalahalli, Bengaluru</span></span></a>
               <Link href="/" className={styles.contactItem}><span className={styles.icon}><Icon name="globe" /></span><span><strong>Our Website</strong><span>www.aryangoldbuyers.com</span></span></Link>
             </div>
           </div>
@@ -104,8 +104,8 @@ export default function ContactPage() {
           </div>
 
           <aside className={styles.officeSide} aria-label="Office information">
-            <div className={styles.officeDetail} id="office-address"><span className={styles.icon}><Icon name="pin" /></span><div><h3>Our Office Address</h3><address><strong>Aryan Gold Buyers</strong><br />1, 2, 18th Cross Rd, opposite CET Cell,<br />Malleshwaram, Bengaluru,<br />Karnataka 560003</address><Link href="/#branches" className={styles.textLink}>Explore our branches <span aria-hidden="true">↗</span></Link></div></div>
-            <div className={styles.officeDetail}><span className={styles.icon}><Icon name="clock" /></span><div><h3>Business Hours</h3><dl className={styles.hours}><dt>Monday – Saturday</dt><dd>10:00 AM – 7:00 PM</dd><dt>Sunday</dt><dd>10:00 AM – 5:00 PM</dd></dl></div></div>
+            <div className={styles.officeDetail} id="office-address"><span className={styles.icon}><Icon name="pin" /></span><div><h3>Head Office Address</h3><address><strong>Aryan Gold Buyers</strong><br />No. 15, 1st Floor, Siddhi Nilaya, 4th Cross, North,<br />Jalahalli, Bengaluru,<br />Karnataka 560013</address><Link href="/branches/karnataka/bengaluru/head-office" className={styles.textLink}>View head office and directions <span aria-hidden="true">↗</span></Link></div></div>
+            <div className={styles.officeDetail}><span className={styles.icon}><Icon name="clock" /></span><div><h3>Business Hours</h3><dl className={styles.hours}><dt>Head Office</dt><dd>9:30 AM – 6:00 PM</dd></dl></div></div>
             <div className={styles.visitCard}><Icon name="pin" /><span>A friendly face, close to you.<small>Visit a branch for a personal gold valuation.</small></span></div>
           </aside>
         </section>

@@ -94,6 +94,7 @@
   font-weight: 850;
   line-height: 1.25;
 }
+.section .shell .aside > p { color: #405650; }
 .actions { display: grid; gap: 10px; }
 .section .actions a {
   display: flex;
@@ -112,6 +113,7 @@
 .actions a:hover { transform: translateY(-2px); filter: brightness(1.04); }
 .actions svg { width: 20px; height: 20px; flex: none; }
 .call { border: 1px solid #e4ad23; background: #ffd046; }
+.section .actions a.call { color: #005550; }
 .message { border: 1px solid #006A64; background: #006A64; }
 .section .actions a.message { color: #fff; }
 .section :focus-visible { outline: 3px solid #bd801c; outline-offset: 3px; }

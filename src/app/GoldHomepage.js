@@ -19,17 +19,23 @@ import StorySection from "./StorySection";
 import FaqSection from "./FaqSection";
 import GoldCalculator from "./GoldCalculator";
 import Image from "next/image";
+import goldJewellery from "../../public/buy-gold-jewellery.webp";
+import oldGold from "../../public/buy-old-gold.webp";
+import brokenGold from "../../public/buy-broken-gold.webp";
+import goldCoins from "../../public/buy-gold-coins.webp";
+import goldBars from "../../public/buy-gold-bars.webp";
+import silverArticles from "../../public/buy-silver-articles.webp";
 import GoldHeroBanner, { HeroBenefitIcon } from "./GoldHeroBanner";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const FALLBACK_RATES = {24: 14250, 22: 13062, 18: 10688};
 const BUY_ITEMS = [
-  {title: "Gold Jewellery", description: "Chains, rings, bangles and more", image: "/buy-gold-jewellery.webp", alt: "Traditional gold jewellery on emerald velvet"},
-  {title: "Old Gold", description: "Unused and outdated jewellery", image: "/buy-old-gold.webp", alt: "Collection of old gold chains and rings"},
-  {title: "Broken Gold", description: "Damaged and broken articles", image: "/buy-broken-gold.webp", alt: "Broken gold rings and jewellery pieces"},
-  {title: "Gold Coins", description: "All eligible gold coins", image: "/buy-gold-coins.webp", alt: "Stack of gold coins"},
-  {title: "Gold Bars / Biscuits", description: "Investment gold, subject to verification", image: "/buy-gold-bars.webp", alt: "Stack of gold bars"},
-  {title: "Silver Articles", description: "Silver jewellery, coins and more", image: "/buy-silver-articles.webp", alt: "Silver vessels and jewellery"},
+  {title: "Gold Jewellery", description: "Chains, rings, bangles and more", image: goldJewellery, alt: "Traditional gold jewellery on emerald velvet"},
+  {title: "Old Gold", description: "Unused and outdated jewellery", image: oldGold, alt: "Collection of old gold chains and rings"},
+  {title: "Broken Gold", description: "Damaged and broken articles", image: brokenGold, alt: "Broken gold rings and jewellery pieces"},
+  {title: "Gold Coins", description: "All eligible gold coins", image: goldCoins, alt: "Stack of gold coins"},
+  {title: "Gold Bars / Biscuits", description: "Investment gold, subject to verification", image: goldBars, alt: "Stack of gold bars"},
+  {title: "Silver Articles", description: "Silver jewellery, coins and more", image: silverArticles, alt: "Silver vessels and jewellery"},
 ];
 const VALUATION_FACTORS = [
   {title: "Weight", description: "See the weight of the old gold you bring to sell.", icon: "scale"},
@@ -263,7 +269,7 @@ export default function GoldHomepage({ initialBranches = [] }) {
         <div className="buy-grid">
           {BUY_ITEMS.map((item, index) => (
             <article className="buy-card reveal" key={item.title} style={{transitionDelay: `${Math.min(index, 3) * 70}ms`}}>
-              <div className="buy-card-image"><Image src={item.image} alt={item.alt} fill sizes="(max-width: 650px) 47vw, (max-width: 1200px) 31vw, 16vw" /></div>
+              <div className="buy-card-image"><Image src={item.image} alt={item.alt} fill sizes="(max-width: 650px) calc(50vw - 26px), (max-width: 1200px) calc(33.33vw - 25px), calc(16.67vw - 17px)" /></div>
               <div className="buy-card-copy"><h3>{item.title}</h3><span aria-hidden="true" /><p>{item.description}</p></div>
             </article>
           ))}

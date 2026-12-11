@@ -1,5 +1,11 @@
 "use client";
 import Image from "next/image";
+import HomeResponsiveImage from "./HomeResponsiveImage";
+import sellGoldSmall from "../../public/home-mobile/sell-gold-360.webp";
+import sellGoldLarge from "../../public/home-mobile/sell-gold-520.webp";
+import sellGold from "../../public/service-sell-gold.webp";
+import pledgedGold from "../../public/service-pledged-gold.webp";
+import doorstep from "../../public/valuation-weight.webp";
 export default function ServicesSection({ standalone = false, onDoorstep }) {
  const Heading = standalone ? "h1" : "h2";
  return (
@@ -11,7 +17,7 @@ export default function ServicesSection({ standalone = false, onDoorstep }) {
         </div>
         <div className="services-layout">
           <article className="service-offer service-sell reveal">
-            <div className="offer-image"><Image src="/service-sell-gold.webp" alt="Ornate gold necklace and earrings on emerald velvet" fill sizes="(max-width: 700px) 100vw, (max-width: 1200px) 35vw, 33vw" /></div>
+            <div className="offer-image"><HomeResponsiveImage mobileImages={[sellGoldSmall, sellGoldLarge]} src={sellGold} quality={65} alt="Ornate gold necklace and earrings on emerald velvet" fill sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 1200px) calc(35vw - 15px), calc(12.67vw - 11px)" /></div>
             <div className="offer-content">
               <span className="offer-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="24" cy="24" r="17"/><path d="M17 15h15M17 21h15M19 15c10 0 10 10 0 10l12 10"/></svg></span>
               <h3>Sell Gold</h3>
@@ -20,7 +26,7 @@ export default function ServicesSection({ standalone = false, onDoorstep }) {
             </div>
           </article>
           <article className="service-offer service-pledged reveal delay-1">
-            <div className="offer-image"><Image src="/service-pledged-gold.webp" alt="Gold necklace on a jewelry case beside a loan document" fill sizes="(max-width: 700px) 100vw, (max-width: 1200px) 35vw, 33vw" /></div>
+            <div className="offer-image"><Image src={pledgedGold} alt="Gold necklace on a jewelry case beside a loan document" fill sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 1200px) calc(35vw - 15px), calc(12.67vw - 11px)" /></div>
             <div className="offer-content">
               <span className="offer-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 17 24 6l19 11H5ZM8 39h32M11 20v16m8-16v16m10-16v16m8-16v16M5 43h38"/></svg></span>
               <h3>Release Pledged Gold</h3>
@@ -29,7 +35,7 @@ export default function ServicesSection({ standalone = false, onDoorstep }) {
             </div>
           </article>
           <article className="service-offer service-doorstep reveal delay-2">
-            <div className="offer-image"><Image src="/valuation-weight.webp" alt="Gold jewellery on a digital weighing scale" fill sizes="(max-width: 700px) 100vw, (max-width: 1200px) 35vw, 33vw" /></div>
+            <div className="offer-image"><Image src={doorstep} alt="Gold jewellery on a digital weighing scale" fill sizes="(max-width: 700px) calc(100vw - 42px), (max-width: 1200px) calc(35vw - 15px), calc(12.67vw - 11px)" /></div>
             <div className="offer-content">
               <span className="offer-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 22 24 6l19 16M10 19v23h28V19M19 42V28h10v14"/><path d="M31 9V5h7v10"/></svg></span>
               <h3>Doorstep Valuation</h3>

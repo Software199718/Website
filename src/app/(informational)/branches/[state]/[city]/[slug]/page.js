@@ -1,4 +1,3 @@
-import { getPageSeoMetadata } from "@/lib/seo-metadata";
 import BusinessSchema from "@/app/BusinessSchema";
 import { SITE_URL, jsonLd } from "@/lib/site-seo.mjs";
 import { cache } from "react";
@@ -25,7 +24,7 @@ async function resolveBranch(params) {
 export async function generateMetadata({ params }) {
   const { branch } = await resolveBranch(params);
   const title = `Gold Buyers in ${branch.area}, ${branch.city} | Aryan Gold Buyers`;
-  const description = `Visit Aryan Gold Buyers in ${branch.area}, ${branch.city} for transparent gold valuation. Find the branch address, opening hours, directions and request a callback.`;
+  const description = `Visit Aryan Gold Buyers in ${branch.area}, ${branch.city} for an old gold valuation. Check the branch address, opening hours and directions before visiting.`;
   return {
     title, description,
     keywords: [`gold buyers in ${branch.area}`, `sell gold in ${branch.city}`, "free gold valuation", "Aryan Gold Buyers"],
@@ -68,7 +67,7 @@ export default async function BranchDetailPage({ params }) {
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
             <span className={styles.eyebrow}>YOUR NEIGHBOURHOOD GOLD BUYERS · {branch.area}</span>
-            <h1 id="branch-title">Your gold.<br />Its true value.<br /><em>Right here in {branch.area}.</em></h1>
+            <h1 id="branch-title">{branch.slug === "head-office" ? "Aryan Gold Buyers Head Office" : "Old Gold Buyers"}<br /><em>in {branch.area}</em></h1>
             <p>A clear valuation. A confident decision. Visit Aryan Gold Buyers in {branch.city} for a personal evaluation, with every step explained in front of you.</p>
             <div className={styles.heroBenefits}><span><Icon type="shield" /> Non-destructive testing</span><span><Icon type="check" /> No obligation to sell</span></div>
             <div className={styles.heroLocation}><Icon type="pin" /><span><strong>{branch.name}</strong><small>{branch.city}, {branch.state} · {branch.pincode}</small></span></div>

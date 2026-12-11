@@ -1,6 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import HomeResponsiveImage from "./HomeResponsiveImage";
+import calculatorSmall from "../../public/home-mobile/calculator-gold-bars-360.webp";
+import calculatorLarge from "../../public/home-mobile/calculator-gold-bars-560.webp";
+import goldBars from "../../public/buy-gold-bars.webp";
 import { useEffect, useRef, useState } from "react";
 
 const rupees = new Intl.NumberFormat("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 0});
@@ -48,11 +51,11 @@ export default function GoldCalculator({ rates, live = false, standalone = false
     <section className="gold-calc-section" id="calculator" aria-labelledby="gold-calc-title">
       <div className="gold-calc-inner">
         <div className="gold-calc-image">
-          <Image src="/buy-gold-bars.webp" alt="Gold bars stacked on deep green velvet" fill priority={standalone} sizes="(max-width: 760px) 100vw, 50vw" />
+          <HomeResponsiveImage mobileImages={[calculatorSmall, calculatorLarge]} src={goldBars} quality={65} alt="Gold bars stacked on deep green velvet" fill loading={standalone ? "eager" : "lazy"} fetchPriority={standalone ? "high" : undefined} sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
         <div className="gold-calc-content">
           <div className="gold-calc-intro reveal">
-            <Heading id="gold-calc-title">What Could Your<br /><span>Gold Be Worth?</span></Heading>
+            <Heading id="gold-calc-title">{standalone ? <>How to Calculate<br /><span>Old Gold Value</span></> : <>What Could Your<br /><span>Gold Be Worth?</span></>}</Heading>
             <p>Get an indicative estimate before visiting us.</p>
           </div>
           <div className="gold-calc-panel reveal delay-1">

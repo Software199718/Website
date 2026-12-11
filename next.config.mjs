@@ -1,14 +1,26 @@
+import { blogRedirects } from "./src/lib/blog-redirects.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
  // Keep metadata in the initial head for scanners that do not execute JavaScript.
  htmlLimitedBots: /.*/,
  images: {
+  qualities: [65, 75],
   localPatterns: [
    { pathname: "/**", search: "" },
    { pathname: "/blog-import/**", search: "?v=photo-v2" },
   ],
  },
- async redirects() { return [{source:"/:path*",has:[{type:"host",value:"www.aryangoldbuyers.com"}],destination:"https://aryangoldbuyers.com/:path*",permanent:true}]; },
+ async redirects() {
+  return [
+   { source: "/:path*", has: [{ type: "host", value: "www.aryangoldbuyers.com" }], destination: "https://aryangoldbuyers.com/:path*", permanent: true },
+   ...Array.from(blogRedirects, ([source, destination]) => ({
+    source: `/blogs/${source}`,
+    destination: `/blogs/${destination}`,
+    permanent: true,
+   })),
+  ];
+ },
  async headers() {
   const isDevelopment = process.env.NODE_ENV === "development";
   // Static Next.js pages and the existing tracking snippets require inline scripts.

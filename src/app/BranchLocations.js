@@ -65,12 +65,12 @@ function BranchCard({ branch }) {
   </article>;
 }
 
-export default function BranchLocations({ standalone = false, initialBranches = [] }) {
+export default function BranchLocations({ standalone = false, initialBranches = [], initialCity = "All Branches" }) {
   const [branches, setBranches] = useState(initialBranches);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [selectedCity, setSelectedCity] = useState("All Branches");
+  const [selectedCity, setSelectedCity] = useState(initialCity);
   const [searchDraft, setSearchDraft] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -168,7 +168,7 @@ export default function BranchLocations({ standalone = false, initialBranches = 
         <div className={styles.intro}>
           <p className={styles.eyebrow}>OUR LOCATIONS</p>
           <Heading id="branches-title">Find Aryan Gold Buyers<br /><span>Near You</span></Heading>
-          <p className={styles.subtitle}>Find a nearby branch for a personal gold valuation.</p>
+          <p className={styles.subtitle}>{standalone ? "Find Aryan Gold Buyers branches in Bengaluru (Bangalore), Chennai and Hosur for old gold sales and valuations." : "Find a nearby branch for a personal gold valuation."}</p>
           <div className={styles.cityTabs} aria-label="Filter branches by city">
             {cities.map(option => <button key={option} type="button" className={option === city ? styles.cityActive : styles.cityTab} onClick={() => selectCity(option)} aria-pressed={option === city}>{option}</button>)}
           </div>

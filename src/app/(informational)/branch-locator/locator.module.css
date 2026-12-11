@@ -41,3 +41,11 @@
 
 .copyToast { position: absolute; z-index: 1; inset-inline: 12px; bottom: 12px; padding: 9px 12px; border-radius: 8px; background: #075e58; box-shadow: 0 4px 14px #173f3c33; text-align: center; pointer-events: none; }
 .page .results .copyToast p { margin: 0; color: #fff; font-size: .875rem; font-weight: 700; }
+
+.areaSearch { position: relative; flex: 1 1 240px; min-width: 0; }
+.areaSearch input { width: 100%; }
+.areaSuggestions { position: absolute; z-index: 5; inset-inline: 0; top: calc(100% + 4px); max-height: 310px; overflow-y: auto; list-style: none; padding: 4px; margin: 0; border: 1px solid #80a6a2; border-radius: 8px; background: #fff; box-shadow: 0 8px 24px #173f3c24; }
+.search .areaSuggestions button { display: block; width: 100%; text-align: left; color: #193a36; background: #fff; border: 0; padding: 8px 11px; line-height: 1.25; }
+.search .areaSuggestions button:hover, .search .areaSuggestions button:focus-visible { background: #eaf5f1; outline-offset: -2px; }
+.areaSuggestions span { display: block; margin-top: 3px; color: #49605a; font-size: .8rem; font-weight: 500; }
+.areaAttribution { padding: 5px 11px; color: #3b5650; text-align: right; font: 600 .8rem Roboto, Arial, sans-serif; }

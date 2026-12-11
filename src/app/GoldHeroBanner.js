@@ -1,4 +1,12 @@
 import Image from "next/image";
+import HomeResponsiveImage from "./HomeResponsiveImage";
+import necklaceSmall from "../../public/home-mobile/hero-necklace-360.webp";
+import necklaceLarge from "../../public/home-mobile/hero-necklace-600.webp";
+import siddhiSmall from "../../public/home-mobile/siddhi-360.webp";
+import siddhiLarge from "../../public/home-mobile/siddhi-560.webp";
+import heroGold from "../../public/hero-gold-cutout.webp";
+import jewellery from "../../public/buy-gold-jewellery.webp";
+import siddhi from "../../public/siddhi-banner.png";
 
 export function HeroBenefitIcon({type}) {
   const paths = {
@@ -19,9 +27,9 @@ export default function GoldHeroBanner({
   return (
     <section className="hero section-shell" id="hero" aria-labelledby="hero-title">
       <div className="hero-gold-flow" aria-hidden="true">
-        <Image className="hero-gold-pile" src="/hero-gold-cutout.webp" alt="Gold jewellery for valuation" width={600} height={400} sizes="40vw" />
+        <Image className="hero-gold-pile" src={heroGold} alt="Gold jewellery for valuation" width={600} height={400} sizes="(max-width: 782px) 360px, (max-width: 1652px) 46vw, 760px" />
         <div className="hero-gold-right">
-          <Image src="/buy-gold-jewellery.webp" alt="Gold necklace and matching jewellery" width={1254} height={1254} sizes="(max-width: 1200px) 440px, 42vw" />
+          <HomeResponsiveImage mobileImages={[necklaceSmall, necklaceLarge]} src={jewellery} quality={65} alt="Gold necklace and matching jewellery" width={1254} height={1254} sizes="(max-width: 1048px) 440px, (max-width: 1810px) 42vw, 760px" />
         </div>
       </div>
       <div className="container hero-grid">
@@ -79,7 +87,7 @@ export default function GoldHeroBanner({
             </g>
           </svg>
           {mirrorMandala && <svg className="hero-mandala hero-mandala-right" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><use href="#hero-mandala-design" /></svg>}
-          {portrait ?? <Image src="/siddhi-banner.png" alt="Siddhi welcoming you to Aryan Gold" width={1087} height={1446} sizes="(max-width: 1200px) 80vw, 32vw" preload />}
+          {portrait ?? <HomeResponsiveImage mobileImages={[siddhiSmall, siddhiLarge]} src={siddhi} quality={65} alt="Siddhi welcoming you to Aryan Gold" width={1087} height={1446} sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1200px) 520px, 32vw" loading="eager" fetchPriority="high" />}
         </div>
 
         {children}

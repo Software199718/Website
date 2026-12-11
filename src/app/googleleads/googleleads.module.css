@@ -366,3 +366,52 @@
 /* Let the cream and gold page gradient show through every section. */
 .page .banner[data-theme="light"] { background: transparent; }
 .footer { color: #006a64; background: transparent; }
+
+.page[data-palette="ivory"] {
+  --ivory: #fff9ed;
+  --ivory-shade: #f8efd9;
+  --ivory-border: #d9c69e;
+  --ink: #403023;
+  --teal-950: var(--ink);
+  --teal-900: var(--ink);
+  --teal-700: #795525;
+  background: var(--ivory);
+}
+.page[data-palette="ivory"] :is(.header .brand, .headerPromise, .headerActions > a, .heroCopy, .benefits strong, .benefits small, .benefits > div > span, .branchLink, .steps li p, .footer),
+.page[data-palette="ivory"] .banner :global(#hero) .heroCopy h1,
+.page[data-palette="ivory"] .banner :global(#hero) .heroLead,
+.page[data-palette="ivory"] .banner :global(#hero #lead-form) .field,
+.page[data-palette="ivory"] .banner :global(#hero :is(.banner-form h2, .banner-form-intro, .banner-form-note, .banner-consent, .banner-submit)) {
+  color: var(--ink);
+}
+.page[data-palette="ivory"] :is(.benefits > div, .steps li, .field input, .field select, .phoneField, .phoneField b, .branchLink),
+.page[data-palette="ivory"] .banner :global(#hero #lead-form) {
+  background: var(--ivory);
+  border-color: var(--ivory-border);
+}
+.page[data-palette="ivory"] .banner :global(#hero #lead-form) {
+  border-top-color: var(--gold-500);
+  box-shadow: 8px 8px 0 #79552517;
+}
+.page[data-palette="ivory"] :is(.field input, .field select, .phoneField b) {
+  color: var(--ink);
+}
+.page[data-palette="ivory"] :is(.headerActions > a:hover, .branchLink:hover),
+.page[data-palette="ivory"] .banner :global(#hero .banner-submit:hover) {
+  color: var(--ink);
+  background: var(--ivory-shade);
+  border-color: #a68349;
+}
+.page[data-palette="ivory"] :is(.field input:focus, .field select:focus, .phoneField:focus-within) {
+  border-color: #795525;
+}
+.page[data-palette="ivory"] .banner :global(#hero .hero-mandala) {
+  color: #b28a49;
+}
+
+.page[data-palette="ivory"] .banner :global(#hero) .heroCopy h1 {
+  font-size: clamp(2.25rem, 11cqw, 3.9rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.goldWord { color: #946216; }

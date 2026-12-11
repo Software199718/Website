@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SOCIAL_PROFILES } from "@/lib/site-seo.mjs";
 import Brand from "./Brand";
 
 export default function SiteFooter({ homePage = false }) {
@@ -10,6 +11,12 @@ export default function SiteFooter({ homePage = false }) {
         <div className="footer-brand">
           <Brand href="/" className="brand footer-wordmark" />
           <p>Transparent gold buying, pledged-gold assistance and convenient valuation services.</p>
+          <nav className="footer-social" aria-label="Follow Aryan Gold Buyers">
+            <h4>Follow Us</h4>
+            {SOCIAL_PROFILES.map(({ label, url }) => (
+              <a key={url} href={url}>{label}</a>
+            ))}
+          </nav>
         </div>
         <div>
           <h4>Services</h4>
@@ -28,6 +35,7 @@ export default function SiteFooter({ homePage = false }) {
           <Link href={`${home}#faq`}>FAQs</Link>
           <Link href="/about-us">Our Story</Link>
           <Link href="/blogs">Blog</Link>
+          {homePage && <a href="/feed.xml">Subscribe via RSS</a>}
           <Link href="/contact-us">Contact Us</Link>
         </div>
         <div>

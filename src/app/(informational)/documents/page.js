@@ -15,8 +15,8 @@ const requirements = [
     service: "/services/sell-gold", serviceLabel: "About selling physical gold",
   },
   {
-    id: "release-pledged-gold", title: "Release pledged gold", icon: "document",
-    description: "Bring these documents for pledged gold release.",
+    id: "release-pledged-gold", title: "Documents required to release pledged gold", icon: "document",
+    description: "For pledged gold release assistance, bring your pledge slip, cheque leaf, bank passbook, PAN card and Aadhaar card. Check with your bank or NBFC for any additional gold loan closure documents.",
     items: [
       { label: "Pledge slip", icon: "pledge" },
       { label: "Cheque leaf", icon: "cheque" },
@@ -42,7 +42,7 @@ export default function DocumentsPage() {
         <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Documents</span></nav>
         <p className={styles.eyebrow}>BEFORE YOUR VISIT</p>
         <h1 id="documents-title">Documents required<br />to sell gold</h1>
-        <p className={styles.intro}>Check the documents and items to bring for selling physical gold or releasing pledged gold.</p>
+        <p className={styles.intro}>To sell old gold at Aryan Gold Buyers, bring your PAN card, Aadhaar card and the gold you want to sell. For pledged-gold assistance, bring your pledge slip, cheque leaf, bank passbook, PAN card and Aadhaar card.</p>
       </div>
     </section>
 
@@ -56,6 +56,11 @@ export default function DocumentsPage() {
           <ul className={styles.documentGrid}>{items.map(({ label, icon }) => <li className={styles.documentCard} key={icon}><span className={styles.documentIcon}><DocumentIcon type={icon} /></span><h3>{label}</h3></li>)}</ul>
         </section>)}
       </div>
+
+      <section className={styles.group} aria-labelledby="missing-bill-title">
+        <h2 id="missing-bill-title">What if I don’t have the original purchase bill?</h2>
+        <p className={styles.description}>Call <a href="tel:+919117125555">+91 9117 125 555</a> before visiting. Tell us what you want to sell and whether you have any records for it. Our team can confirm what to bring and whether we can assess your gold without the original bill.</p>
+      </section>
 
       <section className={styles.help} aria-labelledby="visit-title">
         <div><h2 id="visit-title">Ready for your visit?</h2><p>Find your nearest branch or speak with our team.</p></div>

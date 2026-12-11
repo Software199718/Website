@@ -15,7 +15,7 @@ function keepNameCharacters(event) {
   event.currentTarget.value = event.currentTarget.value.replace(/[^\p{L}\s]/gu, "").slice(0, 255);
 }
 
-export default function GoogleLeadForm() {
+export default function GoogleLeadForm({ chennai = false }) {
   const lock = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState({ type: "", message: "" });
@@ -54,8 +54,8 @@ export default function GoogleLeadForm() {
     <form className="banner-form" id="lead-form" aria-labelledby="google-lead-form-title" aria-busy={submitting} onSubmit={submitLead}>
       <div className={styles.formHeading}>
         <span className="banner-form-kicker">FREE GOLD VALUATION</span>
-        <h2 id="google-lead-form-title">Request a free valuation</h2>
-        <p className="banner-form-intro">Fill in the details and our team will call you.</p>
+        <h2 id="google-lead-form-title">{chennai ? "Talk to a gold expert" : "Request a free valuation"}</h2>
+        <p className="banner-form-intro">{chennai ? "Tell us what you need help with, and our team will call you back." : "Fill in the details and our team will call you."}</p>
       </div>
 
       <label className={styles.field} htmlFor="google-lead-name">
@@ -70,7 +70,7 @@ export default function GoogleLeadForm() {
 
       <label className={styles.field} htmlFor="google-lead-area">
         <span>Area</span>
-        <input id="google-lead-area" name="area" autoComplete="address-level3" placeholder="e.g. Jayanagar" maxLength={160} required />
+        <input id="google-lead-area" name="area" autoComplete="address-level3" placeholder={chennai ? "e.g. T. Nagar" : "e.g. Jayanagar"} maxLength={160} required />
       </label>
 
       <label className={styles.field} htmlFor="google-lead-service">
@@ -79,7 +79,7 @@ export default function GoogleLeadForm() {
           <option value="" disabled>Select a service</option>
           <option>Sell Gold</option>
           <option>Release Pledged Gold</option>
-          <option>Door Step Service</option>
+          {!chennai && <option>Door Step Service</option>}
         </select>
       </label>
 
@@ -89,17 +89,17 @@ export default function GoogleLeadForm() {
       </label>
 
       <button className="banner-submit" type="submit" disabled={submitting || feedback.type === "success"}>
-        <span>{submitting ? "Submitting…" : "Get Free Valuation"}</span>
+        <span>{submitting ? "Submitting…" : chennai ? "Request a Callback" : "Get Free Valuation"}</span>
         <span aria-hidden="true">→</span>
       </button>
 
       <p className="banner-form-note">No fees. No obligation to sell. Your details stay private.</p>
-      <Link className={styles.branchLink} href="/branches">
+      <Link className={styles.branchLink} href={chennai ? "/branches?city=Chennai" : "/branches"}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
           <circle cx="12" cy="10" r="2.5" />
         </svg>
-        <span>Find your nearest branch</span>
+        <span>{chennai ? "Find a Chennai Branch" : "Find your nearest branch"}</span>
         <span aria-hidden="true">→</span>
       </Link>
       {feedback.type === "error" && <p className={`${styles.feedback} ${styles.error}`} role="alert">{feedback.message}</p>}

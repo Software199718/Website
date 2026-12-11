@@ -20,6 +20,7 @@ const displayFont = Playfair_Display({
 });
 
 const defaultMetadata = {
+  alternates: { types: { "application/rss+xml": "https://aryangoldbuyers.com/feed.xml" } },
   title: "Aryan Gold | Sell Gold for Instant Cash",
   description: "Aryan Gold — cash for gold, pledged gold release and doorstep valuation services.",
 };

@@ -53,7 +53,6 @@ const services = [
 
 export default async function BranchDetailPage({ params }) {
   const { branch } = await resolveBranch(params);
-  const image = branch.image ? `/api/branch-images/${encodeURIComponent(branch.image)}` : "/branches-storefront.webp";
 
   return <article className={styles.page}>
     <BusinessSchema branch={{ ...branch, path: branchPath(branch) }} />
@@ -64,7 +63,7 @@ export default async function BranchDetailPage({ params }) {
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
             <span className={styles.eyebrow}>YOUR NEIGHBOURHOOD GOLD BUYERS · {branch.area}</span>
-            <h1 id="branch-title">{branch.slug === "head-office" ? "Aryan Gold Buyers Head Office" : "Old Gold Buyers"}<br /><em>in {branch.area}</em></h1>
+            <h1 id="branch-title">{branch.slug === "head-office" ? "Aryan Gold Buyers Head Office" : "Sell Gold Buyers"}<br /><em>in {branch.area}</em></h1>
             <p>A clear valuation. A confident decision. Visit Aryan Gold Buyers in {branch.city} for a personal evaluation, with every step explained in front of you.</p>
             <div className={styles.heroBenefits}><span><Icon type="shield" /> Non-destructive testing</span><span><Icon type="check" /> No obligation to sell</span></div>
             <div className={styles.heroLocation}><Icon type="pin" /><span><strong>{branch.name}</strong><small>{branch.city}, {branch.state} · {branch.pincode}</small></span></div>
@@ -74,7 +73,7 @@ export default async function BranchDetailPage({ params }) {
               <a className={styles.outlineButton} href={branchDirections(branch)} target="_blank" rel="noopener noreferrer">Directions</a>
             </div>
             <div className={styles.heroImage}>
-              <Image src="/ornaments/branches-bracelet.webp" alt="" fill sizes="(max-width: 800px) 92vw, 55vw" priority />
+              <Image src={branch.image ? `/api/branch-images/${encodeURIComponent(branch.image)}` : "/branches-storefront.webp"} alt={`Aryan Gold Buyers ${branch.name} branch`} fill sizes="(max-width: 800px) 92vw, 55vw" priority />
             </div>
           </div>
           <BranchEnquiry branch={{ name: branch.name, area: branch.area, city: branch.city, branchId: branch.branchId }} />
@@ -86,16 +85,9 @@ export default async function BranchDetailPage({ params }) {
       {[["Free valuation", "Know what your gold is worth"], ["Clear process", "Purity, weight and rate explained"], ["Quick payment", "After verification and formalities"], ["Personal service", `Your local ${branch.city} team`]].map(([title, text]) => <div key={title}><strong>{title}</strong><span>{text}</span></div>)}
     </div></div>
 
-    <section className={styles.section} id="branch-map" aria-labelledby="branch-map-title">
-      <div className={styles.shell}>
-        <div className={styles.sectionHeading}><span className={styles.eyebrow}>OUR BRANCH NETWORK</span><h2 id="branch-map-title">A familiar face.<br />A location close to you.</h2><p>Find our {branch.name} branch on the map and plan your visit.</p></div>
-        <BranchMap branch={branch} />
-      </div>
-    </section>
-
-    <section className={`${styles.section} ${styles.whiteSection}`} aria-labelledby="visit-title">
+    <section className={`${styles.section} ${styles.whiteSection}`} id="branch-map" aria-labelledby="visit-title">
       <div className={`${styles.shell} ${styles.visitGrid}`}>
-        <div className={styles.branchPhoto}><Image src={image} alt={branch.image ? `Aryan Gold Buyers ${branch.name} branch` : "Aryan Gold Buyers storefront"} fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+        <BranchMap branch={branch} />
         <div className={styles.visitCopy}><span className={styles.eyebrow}>COME SAY HELLO</span><h2 id="visit-title">Aryan Gold Buyers<br />in {branch.area}</h2><p>{branch.address}<br />{branch.city}, {branch.state} — {branch.pincode}</p>
           <ul><li><Icon type="pin" /><span>Branch ID: <strong>{branch.branchId}</strong></span></li><li><Icon type="clock" /><span>{branch.timings}</span></li></ul>
           <div className={styles.heroButtons}><a className={styles.tealButton} href={branchDirections(branch)} target="_blank" rel="noopener noreferrer">Get directions ↗</a><Link className={styles.textLink} href="/branches">Explore all branches →</Link></div>

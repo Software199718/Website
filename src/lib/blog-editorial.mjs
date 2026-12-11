@@ -2,6 +2,71 @@ import { parseHTML } from "linkedom";
 import { prepareArticle } from "./blog-content.mjs";
 
 const guides = {
+  "gold-valuation-process": {
+    title: "How Gold Valuation Works When You Sell Old Jewellery",
+    metaTitle: "Gold Valuation Process: Weight, Purity and Buying Rate",
+    description: "See how a buyer checks gold weight and purity, applies the buying rate, and explains the final amount offered for your jewellery.",
+    category: "Selling gold",
+    keywords: ["gold valuation", "gold valuation process", "old gold selling price"],
+    body: `
+      <p>When you take old gold to a buyer, the valuation starts with three things: the weight of the gold-bearing part of the item, the tested purity, and the buying rate used for that purity. Ask the evaluator to show you each figure and explain any adjustments before you decide whether to sell.</p>
+      <h2>1. Check what went on the scale</h2>
+      <p>Gross weight is the weight of the whole item. The weight used for the offer can be lower if the jewellery contains stones, threads, wax, or other non-gold components. Ask which parts were included, especially if you bring an item with a detachable pendant or a stone-set ring.</p>
+      <h2>2. Check how the purity was measured</h2>
+      <p>Look at the hallmark if you have one and ask the evaluator to explain the test result. If a piece has a replacement clasp or an older repair, ask whether the components were tested separately. For mixed items, ask for the reading and weight for each group instead of one average across the whole lot.</p>
+      <p>Read <a href="/blogs/how-to-read-xrf-gold-testing-report">how to read a gold purity test result</a> if the evaluator shows you an XRF screen.</p>
+      <h2>3. Confirm the rate basis before doing the maths</h2>
+      <p>If a buyer quotes a rate per gram for the assessed purity, start with the weight used for the offer and multiply it by that rate. For example, at a hypothetical 22K buying rate of ₹8,000 per gram, 9 grams of assessed 22K jewellery gives a reference value of ₹72,000 before any listed adjustments. The 22K rate already accounts for that purity, so applying a separate 22K factor to the same rate would count it twice.</p>
+      <p>If the quote starts from a 24K reference rate, ask the evaluator to show how they adjusted it for purity. Check the <a href="/gold-rate">published reference rates</a> and use the <a href="/gold-rate-calculation">calculator</a> to understand the estimate before your visit. The rate above is an example, and an actual offer depends on the branch assessment.</p>
+      <h2>What to ask before accepting</h2>
+      <p>Ask for a breakdown of the net weight, tested karat, rate, adjustments and amount you would receive. Confirm the payment method and check which documents the branch needs to complete the transaction. If you want to compare offers, <a href="/blogs/compare-gold-valuation-offers">compare the same items and figures</a>.</p>
+      <p>See <a href="/services/sell-gold">what to bring when selling gold</a> or <a href="/branch-locator">find an Aryan Gold Buyers branch</a>.</p>`,
+  },
+  "how-to-read-xrf-gold-testing-report": {
+    title: "How to Read an XRF Gold Purity Test Result",
+    metaTitle: "XRF Gold Purity Test: How to Read Au% and Karat",
+    description: "Understand gold percentages, parts per thousand and karat on an XRF screen, and what to confirm before comparing an offer.",
+    category: "Gold purity",
+    keywords: ["gold purity test", "XRF gold testing report", "how to test gold purity"],
+    body: `
+      <p>On an XRF gold purity screen, <strong>Au</strong> is the symbol for gold. A reading of 91.6% Au means the instrument reported 91.6% gold at the point tested. Some reports express the same figure as 916 parts per thousand, which is associated with the 22K hallmark grade.</p>
+      <h2>Read the unit before comparing figures</h2>
+      <table>
+        <thead><tr><th scope="col">Example Au reading</th><th scope="col">Parts per thousand</th><th scope="col">Corresponding hallmark grade</th></tr></thead>
+        <tbody><tr><td>91.6%</td><td>916</td><td>22K</td></tr><tr><td>75.0%</td><td>750</td><td>18K</td></tr><tr><td>58.5%</td><td>585</td><td>14K</td></tr></tbody>
+      </table>
+      <p>Other symbols, such as Ag for silver and Cu for copper, show other elements detected in the sample area. If the screen shows several readings, ask which reading belongs to each piece and which unit the evaluator is using.</p>
+      <h2>Ask where the item was tested</h2>
+      <p>XRF measures the surface at the point scanned. A soldered joint, a coating or a different component can affect a reading. For a pendant and chain, ask whether each component needs its own reading. If the result differs from the hallmark, ask the evaluator to explain the difference and whether another suitable spot can be checked.</p>
+      <p>The <a href="https://www.bis.gov.in/hallmarking-overview/consumer-protection/?lang=en">BIS consumer guidance</a> explains how to get jewellery purity tested at a recognised centre. If you need an independent report, ask the centre what method it will use and how that method may affect the item.</p>
+      <h2>Use the reading alongside the weight and rate</h2>
+      <p>A purity reading tells you one part of the valuation. The quote also depends on the weight the buyer uses and the buying rate for the assessed purity. Ask to see all three figures, plus any adjustments, before comparing offers.</p>
+      <p>Read <a href="/blogs/gold-hallmark-and-xrf-results-differ">what to do if the hallmark and test result differ</a> or <a href="/how-it-works">see how gold testing works at Aryan Gold Buyers</a>.</p>`,
+  },
+  "gold-valuation-certificate": {
+    title: "Gold Valuation Certificate, Assay Report or Buyer Quote?",
+    metaTitle: "Gold Valuation Certificate vs Assay Report and Quote",
+    description: "Compare an appraisal, a purity test report and an offer to buy. Learn which document to request for selling, insurance or a loan.",
+    category: "Selling gold",
+    keywords: ["gold valuation certificate", "gold valuation report", "gold purity test certificate"],
+    body: `
+      <p>A gold valuation certificate usually refers to a written appraisal for a stated purpose. Before paying for one, ask the organisation requesting it which document it accepts and who needs to issue it. A purity report and a buyer’s offer answer different questions.</p>
+      <h2>Which document do you need?</h2>
+      <table>
+        <thead><tr><th scope="col">Document</th><th scope="col">What it tells you</th><th scope="col">Who to ask</th></tr></thead>
+        <tbody>
+          <tr><td>Valuation or appraisal</td><td>An assessed value as of a date, for a specified purpose.</td><td>The organisation requesting it can tell you the issuer and report format it accepts.</td></tr>
+          <tr><td>Assay or purity report</td><td>What was tested, how it was tested and the purity result.</td><td>Ask a BIS-recognised assaying and hallmarking centre about consumer testing.</td></tr>
+          <tr><td>Gold buyer’s quote</td><td>The amount a buyer offers for particular items after assessment.</td><td>Ask the buyer for the weight, purity, rate and adjustments used.</td></tr>
+          <tr><td>Lender’s collateral assessment</td><td>The lender’s record of the pledged item and how it was valued for the loan.</td><td>Ask the lender which records it issues and whether it accepts a third-party report.</td></tr>
+        </tbody>
+      </table>
+      <h2>What to check on a written appraisal</h2>
+      <p>Check the item description, weight, purity, valuation date and purpose. If the value includes stones or workmanship, ask how those were treated. For insurance or estate paperwork, confirm what the recipient requires before sharing or paying for a report.</p>
+      <h2>If your goal is to sell old gold</h2>
+      <p>Ask the buyer what documents to bring and have the item assessed for a current offer. An older appraisal can be useful background, but rates and the basis of valuation may differ. Compare the final offers, not the appraisal value alone.</p>
+      <p>For a separate purity check, see the <a href="https://www.bis.gov.in/hallmarking-overview/consumer-protection/?lang=en">BIS guidance on consumer testing</a>. To prepare for a sale, see the <a href="/blogs/gold-valuation-process">Aryan Gold Buyers valuation guide</a> and the <a href="/documents">document checklist</a>.</p>`,
+  },
   "how-to-sell-old-gold-jewellery-without-a-bill": {
     title: "Can You Sell Old Gold Without the Purchase Bill?",
     metaTitle: "How to Sell Gold Without a Bill | Aryan Gold Buyers",

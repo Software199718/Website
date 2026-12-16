@@ -1,3 +1,4 @@
+import Link from "next/link";
 import VisitGuidance from "../../VisitGuidance";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 import styles from "./page.module.css";
@@ -42,6 +43,7 @@ export default function HowItWorksPage() {
         </li>)}
       </ol>
     </section>
+    <div className="container"><p><Link href="/blogs/bormala-necklace-valuation-checklist">See how a bormala necklace is assessed</Link></p></div>
     <VisitGuidance topic="testing" />
   </div>;
 }

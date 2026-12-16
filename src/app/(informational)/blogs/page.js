@@ -10,9 +10,12 @@ export async function generateMetadata({ searchParams }) {
   const query = await searchParams;
   const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
   const firstArticle = (page - 1) * BLOG_PAGE_SIZE + 1;
+  const hasArticles = (await publishedBlogs()).length > 0;
   const description = page > 1
     ? `Browse page ${page} of the Aryan Gold Journal, starting with article ${firstArticle}. Find guides on gold valuation, purity, weights and selling gold.`
-    : "Practical guides to selling gold, understanding purity and weights, gold rates and pledged gold. Read the Aryan Gold Buyers knowledge centre.";
+    : hasArticles
+      ? "Practical guides to selling gold, understanding purity and weights, gold rates and pledged gold."
+      : "Prepare for a gold valuation with Aryan Gold Buyers. Check what to bring, how gold is weighed and tested, and what to ask before accepting an offer.";
   return { title: `${page > 1 ? `Page ${page} | ` : ""}Gold Guides & Insights | Aryan Gold Buyers`, description, alternates: { canonical: page > 1 ? `/blogs?page=${page}` : "/blogs", types: { "application/rss+xml": "https://aryangoldbuyers.com/feed.xml" } }, ...(query.q || query.category ? { robots: { index: false, follow: true } } : {}) };
 }
 export default async function BlogsPage({ searchParams }) {
@@ -25,6 +28,19 @@ export default async function BlogsPage({ searchParams }) {
   const pages = Math.max(1, Math.ceil(filtered.length / BLOG_PAGE_SIZE));
   const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
   if (page > pages) notFound();
+  if (!posts.length) return <div className={styles.page}><div className={styles.shell}>
+    <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Journal</span></nav>
+    <header className={styles.intro}><div><h1>Gold guides &amp; insights</h1><p>What to check before getting your jewellery valued or selling it.</p></div></header>
+    <section className={styles.prose} aria-labelledby="valuation-preparation">
+      <h2 id="valuation-preparation">Prepare for a branch valuation</h2>
+      <p>Bring the jewellery you want assessed and check the <Link href="/documents">list of documents to bring</Link> before leaving. If your purchase invoice is missing, call the branch first and explain what records you have. Use the <Link href="/branch-locator">branch locator</Link> to confirm opening hours and get directions.</p>
+      <h2>Use the rate and weight for an estimate</h2>
+      <p>Check the time shown on the <Link href="/gold-rate">published gold rates</Link> and choose the rate for your item’s purity. For example, a 916 hallmark indicates 22-karat gold. If a bill lists the weight in pavan, one pavan equals eight grams. The <Link href="/gold-rate-calculation">gold calculator</Link> accepts grams or pavan. Where an item has stones or non-gold fittings, the gold weight used in the offer may be lower than the total weight on a scale.</p>
+      <h2>Compare offers using the same details</h2>
+      <p>Ask each buyer what weight, purity and rate they used. Confirm any adjustments, the final amount you would receive and when payment would be made. Read <Link href="/how-it-works">how an Aryan Gold Buyers valuation works</Link> before your visit. If a lender still holds your jewellery, ask for the current payoff amount and release requirements before making a <Link href="/services/release-pledged-gold">pledged-gold enquiry</Link>.</p>
+      <p><a href="/feed.xml">Subscribe via RSS</a></p>
+    </section>
+  </div></div>;
   const start = (page - 1) * BLOG_PAGE_SIZE;
   const href = (nextPage, nextCategory = category) => {
     const params = new URLSearchParams();
@@ -35,20 +51,45 @@ export default async function BlogsPage({ searchParams }) {
   };
   return <div className={styles.page}><div className={styles.shell}>
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Journal</span></nav>
-    <header className={styles.intro}><div><span className={styles.eyebrow}>THE ARYAN GOLD JOURNAL</span><h1>Gold guides<br /><em>& insights.</em></h1><p>Understand your gold before you sell.<br />Explore purity, valuation, weights and more.</p></div><div className={styles.introNote}><span aria-hidden="true">✦</span><p>Knowledge for<br />your next step.</p></div></header>
-    <div className={styles.listLayout}>
-      <section aria-labelledby="articles-heading">
-        <div className={styles.listHeading}><h2 id="articles-heading">{category || "All articles"}</h2><span>{filtered.length ? `Showing ${start + 1}–${Math.min(start + BLOG_PAGE_SIZE, filtered.length)} of ${filtered.length} articles` : "No matching articles"}</span></div>
-        {filtered.length ? <div className={styles.grid}>{filtered.slice(start, start + BLOG_PAGE_SIZE).map(post => <BlogCard key={post.slug} post={post} image={blogImage(post, images)} />)}</div> : <div className={styles.empty}><h3>{posts.length ? "No articles found" : "Articles coming soon"}</h3><p>{posts.length ? "Try a different search or browse all topics." : "Our gold guides will be available here soon."}</p><Link href={posts.length ? "/blogs" : "/contact-us"}>{posts.length ? "View all articles →" : "Contact our team →"}</Link></div>}
-        {pages > 1 && <nav className={styles.pagination} aria-label="Article pages">{page > 1 && <Link href={href(page - 1)} rel="prev">← Previous</Link>}<span>Page {page} of {pages}</span>{page < pages && <Link href={href(page + 1)} rel="next">Next →</Link>}</nav>}
-      </section>
-      <aside className={styles.sidebar}>
-        <a href="/feed.xml">Subscribe via RSS</a>
-        {page === 1 && !category && !search && pages > 2 && <p><Link href={href(pages)}>Go to the last journal page →</Link></p>}
-        <form action="/blogs" className={styles.search}><label htmlFor="blog-search">Find an article</label><div><input id="blog-search" name="q" defaultValue={search} placeholder="Search the journal…" type="search" />{category && <input type="hidden" name="category" value={category} />}<button aria-label="Search articles">↗</button></div></form>
-        <div className={styles.topics}><span className={styles.eyebrow}>BROWSE TOPICS</span><h2>A guide for<br />every question.</h2><nav aria-label="Article topics"><Link href={href(1, "")} aria-current={!category ? "page" : undefined}>All articles <span>{posts.length}</span></Link>{categories.map(name => <Link key={name} href={href(1, name)} aria-current={category === name ? "page" : undefined}>{name}<span>{posts.filter(post => post.category === name).length}</span></Link>)}</nav></div>
-        <div className={styles.help}><span className={styles.eyebrow}>LET’S TALK GOLD</span><h3>Your questions.<br />Our attention.</h3><p>Speak to our team about your gold or plan a branch visit.</p><Link href="/contact-us">Get in touch ↗</Link></div>
-      </aside>
+    <header className={styles.intro}>
+      <h1>Gold guides <em>&amp; insights.</em></h1>
+      <p>Explore gold rates, valuation, selling and local branch guides.</p>
+    </header>
+    {page === 1 && !category && !search && <nav className={styles.topics} aria-label="Popular gold guides">
+      <Link href="/blogs/sell-gold-in-bangalore">Selling gold in Bengaluru</Link>
+      <Link href="/blogs/sell-gold-in-chennai">Selling gold in Chennai</Link>
+      <Link href="/blogs/gold-weight-conversion-chart">Gold weight conversion chart</Link>
+      <Link href="/blogs/tola-to-gram-converter">Tola to gram converter</Link>
+      <Link href="/blogs/how-to-release-pledged-gold">How to release pledged gold</Link>
+    </nav>}
+    <div className={styles.filters}>
+      <form action="/blogs" className={styles.search}>
+        <label htmlFor="blog-search">Find an article</label>
+        <div>
+          <input id="blog-search" name="q" defaultValue={search} placeholder="Search the journal…" type="search" />
+          {category && <input type="hidden" name="category" value={category} />}
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <a className={styles.rssLink} href="/feed.xml">Subscribe via RSS</a>
+      <nav className={styles.topics} aria-label="Article topics">
+        <Link href={href(1, "")} aria-current={!category ? "page" : undefined}>All articles</Link>
+        {categories.map(name => <Link key={name} href={href(1, name)} aria-current={category === name ? "page" : undefined}>{name}</Link>)}
+      </nav>
     </div>
+
+    <section aria-labelledby="articles-heading">
+      <div className={styles.listHeading}>
+        <h2 id="articles-heading">{category || "All articles"}</h2>
+        <span>{filtered.length ? `Showing ${start + 1}–${Math.min(start + BLOG_PAGE_SIZE, filtered.length)} of ${filtered.length} articles` : "No matching articles"}</span>
+      </div>
+      {filtered.length ? <div className={styles.grid}>{filtered.slice(start, start + BLOG_PAGE_SIZE).map(post => <BlogCard key={post.slug} slug={post.slug} title={post.title} excerpt={post.excerpt} category={post.category} readMinutes={post.readMinutes} image={blogImage(post, images)} />)}</div> : <div className={styles.empty}><h3>No articles found</h3><p>Try a different search or browse all topics.</p><Link href="/blogs">View all articles →</Link></div>}
+      {pages > 1 && <nav className={styles.pagination} aria-label="Article pages">
+        {page > 1 && <Link href={href(page - 1)} rel="prev">← Previous</Link>}
+        <span>Page {page} of {pages}</span>
+        {page < pages && <Link href={href(page + 1)} rel="next">Next →</Link>}
+        {page === 1 && !category && !search && pages > 2 && <Link href={href(pages)}>Last page</Link>}
+      </nav>}
+    </section>
   </div></div>;
 }

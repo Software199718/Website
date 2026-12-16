@@ -1,4 +1,4 @@
-import { SITE_URL } from "./site-seo.mjs";
+import { SITE_URL, X_HANDLE } from "./site-seo.mjs";
 
 export function completeSocialMetadata(metadata) {
   const openGraph = {
@@ -12,7 +12,7 @@ export function completeSocialMetadata(metadata) {
     url: metadata.alternates?.canonical || SITE_URL,
   };
   return { ...metadata, openGraph, twitter: {
-    card: "summary_large_image", title: openGraph.title,
+    card: "summary_large_image", site: X_HANDLE, title: openGraph.title,
     description: openGraph.description, images: openGraph.images,
     ...metadata.twitter,
   } };

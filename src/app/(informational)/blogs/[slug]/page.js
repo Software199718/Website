@@ -1,9 +1,10 @@
+import TolaConverter from "../TolaConverter";
 import { formatBlogArticle } from "@/lib/blog-reading-format.mjs";
 import PledgedGoldChecklist from "../../PledgedGoldChecklist";
 import { articleDates } from "@/lib/article-dates.mjs";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 import Link from "next/link";
-import Image from "next/image";
+import BlogImage from "../BlogImage";
 import { notFound } from "next/navigation";
 import { findBlog, publishedBlogs, blogImages, blogImage } from "@/lib/blogs";
 import { SITE_URL, jsonLd } from "@/lib/site-seo.mjs";
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }) {
   const override = articleMetadata[post.slug];
   let title = override?.title ?? post.seoTitle;
   let description = override?.description ?? post.description;
-  if (weightGuide) {
+  if (weightGuide && !post.quickAnswer) {
     const grams = weightGuide[1];
     title = `${grams} Grams of Gold: Jewellery Weights & Resale Value`;
     description = `See which jewellery can weigh around ${grams} grams, compare values by purity and learn how to estimate the resale value of your gold.`;
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }) {
     const pavans = Number(pavanGuide[1]);
     description = `Convert ${pavans} pavan to ${pavans * 8} grams of gold, compare values by purity and see how to estimate resale value before visiting a buyer.`;
   }
-  return getPageSeoMetadata(`/blogs/${post.slug}`, { title, description, keywords: post.source.keywords.map(item => item.keyword), alternates: { canonical: `/blogs/${post.slug}` }, openGraph: { ...articleDates(post), authors: [`${SITE_URL}/about-us`], type: "article", title: post.title, description: post.description, url: `/blogs/${post.slug}`, images: [image] } });
+  return getPageSeoMetadata(`/blogs/${post.slug}`, { title, description, keywords: post.source.keywords.map(item => item.keyword), alternates: { canonical: `/blogs/${post.slug}` }, openGraph: { ...articleDates(post), authors: [`${SITE_URL}/about-us`], type: "article", title, description, url: `/blogs/${post.slug}`, images: [image] } });
 }
 export default async function ArticlePage({ params }) {
   const post = await resolve(params);
@@ -88,14 +89,36 @@ export default async function ArticlePage({ params }) {
       <aside className={styles.toc}><span className={styles.eyebrow}>IN THIS ARTICLE</span><nav aria-label="Table of contents">{post.headings.slice(0, 18).map(heading => <a href={`#${heading.id}`} key={heading.id}>{heading.title}</a>)}<a href="#article-next-step">Your next step</a></nav><Link className={styles.back} href="/blogs">← Back to the journal</Link></aside>
       <div className={styles.articleCenter}>
         <article className={styles.article}>
-          <span className={styles.eyebrow}>{post.category}</span><h1>{post.title}</h1><p className={styles.standfirst}>{post.excerpt}</p><div className={styles.byline}><span>Published by <Link href="/about-us" rel="author">Aryan Gold Buyers</Link></span>{dates.publishedTime && <span>Published <time dateTime={dates.publishedTime}>{new Date(dates.publishedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}{dates.modifiedTime && <span>Updated <time dateTime={dates.modifiedTime}>{new Date(dates.modifiedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}<span>{post.readMinutes} min read</span></div>
+          <span className={styles.eyebrow}>{post.category}</span><h1>{post.title}</h1><p className={styles.standfirst}>{post.quickAnswer ?? post.excerpt}</p>
+          {post.slug === "sell-gold-in-bangalore" && (
+            <nav aria-label="Plan a Bengaluru branch visit">
+              <p>Choose a branch for directions and opening hours: <Link href="/branches/karnataka/bengaluru/head-office">Jalahalli head office</Link>, <Link href="/branches/karnataka/bengaluru/jayanagar">Jayanagar</Link>, or <Link href="/branches/karnataka/bengaluru/vijayanagar">Vijayanagar</Link>.</p>
+              <p><Link href="/documents">Check what to bring</Link> · <Link href="/services/sell-gold">Request a gold valuation</Link></p>
+            </nav>
+          )}
+          {post.slug === "sell-gold-in-chennai" && (
+            <nav aria-label="Plan a Chennai branch visit">
+              <p><Link href="/branches/tamil-nadu/chennai/t-nagar">T. Nagar hours and directions</Link> · <Link href="/documents">Check what to bring</Link></p>
+              <p><Link href="/gold-rate">Check published gold rates</Link> · <Link href="/services/sell-gold">Request a gold valuation</Link></p>
+            </nav>
+          )}
+          {post.slug === "live-chennai-gold-rate" && (
+            <nav aria-label="Check rates and plan a Chennai visit">
+              <p><Link href="/gold-rate">Check the latest 22K and 24K rates</Link> · <Link href="/branches/tamil-nadu/chennai/t-nagar">T. Nagar hours and directions</Link></p>
+              <p><Link href="/blogs/sell-gold-in-chennai">Read the Chennai selling checklist</Link></p>
+            </nav>
+          )}
+          {post.slug === "22-karat-gold" && <p><Link href="/gold-rate">Check today’s 22K rate per gram</Link></p>}
+          {post.quickAnswer && <p><Link href="/gold-rate-calculation">Estimate your gold value in grams or pavan</Link></p>}{post.slug === "tola-to-gram-converter" && <TolaConverter />}<div className={styles.byline}><span>Published by <Link href="/about-us" rel="author">Aryan Gold Buyers</Link></span>{dates.publishedTime && <span>Published <time dateTime={dates.publishedTime}>{new Date(dates.publishedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}{dates.modifiedTime && <span>Updated <time dateTime={dates.modifiedTime}>{new Date(dates.modifiedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}<span>{post.readMinutes} min read</span></div>
           {post.slug === "how-to-release-pledged-gold" && <div className={styles.prose}>
             <PledgedGoldChecklist />
             <h2>Can you sell pledged gold?</h2>
             <p>Once your lender releases the jewellery, you can ask for a gold valuation and decide whether to sell. If you need help before the release, check your lender’s payoff amount and ask our team about eligibility and the terms of assistance.</p>
             <p>Need help with gold loan closure in Bengaluru? <Link href="/services/release-pledged-gold">Request pledged-gold release assistance</Link> for eligible bank or NBFC pledges.</p>
           </div>}
-          <div className={styles.heroImage}><Image src={blogImage(post, images)} alt={post.title} fill sizes="(max-width: 800px) 90vw, (max-width: 1200px) 65vw, 55vw" priority /></div>
+          <figure className={styles.articleCover}><div className={styles.heroImage}><BlogImage src={blogImage(post, images)} alt={post.imageAlt ?? post.title} sizes="(max-width: 800px) 90vw, (max-width: 1200px) 65vw, 55vw" hero /></div>
+          {post.imageCreditUrl && <figcaption><a href={post.imageCreditUrl}>Illustrative photo via Pexels</a></figcaption>}
+          </figure>
           <p className={styles.rateNote}>Rates and calculations in this guide are illustrative. <Link href="/gold-rate">Check our published rates</Link> and confirm your offer after physical evaluation.</p>
           <div className={styles.prose} dangerouslySetInnerHTML={{ __html: formatBlogArticle(post.html) }} />
           {resource && post.slug !== "how-to-release-pledged-gold" && <p className={styles.rateNote}><Link href={resource[0]}>{resource[1]}</Link>.</p>}

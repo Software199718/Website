@@ -20,6 +20,9 @@ import FaqSection from "./FaqSection";
 import GoldCalculator from "./GoldCalculator";
 import Image from "next/image";
 import goldJewellery from "../../public/buy-gold-jewellery.webp";
+import guptaGoldCoin from "../../public/gupta-gold-coin.webp";
+import branchVisitPhoto from "../../public/old-gold-consultation.webp";
+import doorstepPhoto from "../../public/old-gold-assessment.webp";
 import oldGold from "../../public/buy-old-gold.webp";
 import brokenGold from "../../public/buy-broken-gold.webp";
 import goldCoins from "../../public/buy-gold-coins.webp";
@@ -37,6 +40,13 @@ const BUY_ITEMS = [
   {title: "Gold Bars / Biscuits", description: "Investment gold, subject to verification", image: goldBars, alt: "Stack of gold bars"},
   {title: "Silver Articles", description: "Silver jewellery, coins and more", image: silverArticles, alt: "Silver vessels and jewellery"},
 ];
+const GOLD_SALE_STORIES = [
+  { label: "Business", title: "A sewing machine for a growing tailoring business", slug: "sell-gold-to-fund-business-equipment", alt: "A tailor’s workshop with spools of thread" },
+  { label: "Medical expenses", title: "A contribution toward a family hospital bill", slug: "sell-gold-to-cover-part-of-medical-expenses", alt: "Stethoscope and notebook on a desk" },
+  { label: "Education", title: "Part of an admission fee paid from a gold sale", slug: "sell-gold-for-education-fees", alt: "Calculator and notebook on a study desk" },
+  { label: "Dream home", title: "Adding to savings for a home deposit", slug: "sell-gold-to-build-home-deposit", alt: "A miniature house and keys on a table" },
+];
+
 const VALUATION_FACTORS = [
   {title: "Weight", description: "See the weight of the old gold you bring to sell.", icon: "scale"},
   {title: "Purity", description: "Understand the purity measured during your gold assessment.", icon: "gem"},
@@ -55,20 +65,23 @@ function ValuationIcon({type}) {
   return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>;
 }
 
-export default function GoldHomepage({ initialBranches = [] }) {
+export default function GoldHomepage({ initialBranches = [], initialPublication }) {
   const root = useRef(null);
   const scrollProgress = useRef(null);
   const pending = useRef(null);
   const submitLock = useRef({booking: false, contact: false, banner: false});
-  const [rates, setRates] = useState(FALLBACK_RATES);
+  const [rates, setRates] = useState(initialPublication?.rates ?? FALLBACK_RATES);
   const [serviceMode, setServiceMode] = useState("Branch Visit");
+  const [bannerMode, setBannerMode] = useState("Sell Gold");
+  const bookingIsDoorstep = serviceMode === "Doorstep Service";
+  const bannerIsDoorstep = bannerMode === "Doorstep Service";
   const [messages, setMessages] = useState({booking: "", contact: "", banner: ""});
   const [submitting, setSubmitting] = useState({booking: false, contact: false, banner: false});
   const [toast, setToast] = useState(null);
   const closeToast = useCallback(() => setToast(null), []);
   const [loading, setLoading] = useState(false);
-  const [live, setLive] = useState(false);
-  const [rateStatus, setRateStatus] = useState("Loading published gold rates…");
+  const [live, setLive] = useState(initialPublication?.status.fresh ?? false);
+  const [rateStatus, setRateStatus] = useState(initialPublication?.status.label ?? "Loading published gold rates…");
 
   const fetchRates = useCallback(async () => {
     pending.current?.abort();
@@ -100,9 +113,7 @@ export default function GoldHomepage({ initialBranches = [] }) {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      fetchRates();
-    }, 0);
+    const timer = initialPublication ? undefined : setTimeout(fetchRates, 0);
     const interval = setInterval(fetchRates, 60000);
     const container = root.current;
     container.dataset.motion = "ready";
@@ -124,7 +135,7 @@ export default function GoldHomepage({ initialBranches = [] }) {
       pending.current = null;
       controller?.abort();
     };
-  }, [fetchRates]);
+  }, [fetchRates, initialPublication]);
 
   useEffect(() => {
     const container = root.current;
@@ -170,14 +181,16 @@ export default function GoldHomepage({ initialBranches = [] }) {
 
     const fields = Object.fromEntries(new FormData(form));
     const appointment = kind === "booking";
+    const banner = kind === "banner";
+    const requestMode = appointment ? serviceMode : banner && bannerIsDoorstep ? "Doorstep Service" : undefined;
     const payload = {
       ...getContactAttribution(),
       name: fields.name,
       mobile: fields.mobile,
       area: fields.area || "",
-      weight: appointment || kind === "banner" ? fields.weight : "",
-      services: appointment ? serviceMode : fields.services,
-      businessType: appointment ? serviceMode : kind === "banner" ? "Banner Form" : "Quick Contact",
+      weight: appointment || banner ? fields.weight : "",
+      services: requestMode ?? fields.services,
+      businessType: requestMode ?? (banner ? "Banner Form" : "Quick Contact"),
     };
 
     setMessages((previous) => ({...previous, [kind]: ""}));
@@ -188,7 +201,8 @@ export default function GoldHomepage({ initialBranches = [] }) {
       setMessages((previous) => ({...previous, [kind]: data.message}));
       setToast({ message: data.message, error: false });
       form.reset();
-      if (kind === "booking") setServiceMode("Branch Visit");
+      if (appointment) setServiceMode("Branch Visit");
+      if (banner) setBannerMode("Sell Gold");
     } catch (error) {
       setToast({ message: error.message || "Unable to submit your request. Please try again.", error: true });
       setMessages((previous) => ({...previous, [kind]: error.message || "Unable to submit your request. Please try again."}));
@@ -203,11 +217,16 @@ export default function GoldHomepage({ initialBranches = [] }) {
   <SiteHeader progressRef={scrollProgress} />
 
   <main>
-    <GoldHeroBanner valuationHref="#banner-form" branchesHref="#branches" animateCopy>
+    <GoldHeroBanner valuationHref="#banner-form" branchesHref="/branch-locator">
         <form className="banner-form" id="banner-form" aria-labelledby="banner-form-title" aria-busy={submitting.banner} onSubmit={(event) => submitContact(event, "banner")}>
           <span className="banner-form-kicker">FREE GOLD VALUATION</span>
           <h2 id="banner-form-title">Know your gold’s worth.</h2>
-          <p className="banner-form-intro">Share your details and we’ll call you back.</p>
+          <fieldset className="banner-visit-choice">
+            <legend>Valuation type</legend>
+            <label><input type="radio" name="bannerMode" value="Sell Gold" checked={!bannerIsDoorstep} onChange={() => setBannerMode("Sell Gold")} /><span>Sell Gold</span></label>
+            <label><input type="radio" name="bannerMode" value="Doorstep Service" checked={bannerIsDoorstep} onChange={() => setBannerMode("Doorstep Service")} /><span>Doorstep Valuation</span></label>
+          </fieldset>
+          <p className="banner-form-intro">{bannerIsDoorstep ? "Share your area so we can confirm home visit availability." : "Share your details and we’ll call you back."}</p>
           <label className="banner-field" htmlFor="banner-name">
             <span>Name</span>
             <input id="banner-name" name="name" autoComplete="name" placeholder="Your full name" minLength={2} maxLength={255} onInput={keepNameCharacters} required />
@@ -218,14 +237,14 @@ export default function GoldHomepage({ initialBranches = [] }) {
           </label>
           <label className="banner-field" htmlFor="banner-area"><span>Area</span><input id="banner-area" name="area" autoComplete="address-level3" placeholder="Your area" maxLength={160} required /></label>
           <label className="banner-field" htmlFor="banner-weight">
-            <span>Gold weight <small>(grams)</small></span>
-            <input id="banner-weight" name="weight" type="number" inputMode="decimal" placeholder="Approx. weight in grams" min="0.01" max="100000" step="0.01" required />
+            <span>Gold weight <small>{bannerIsDoorstep ? "(grams, optional)" : "(grams)"}</small></span>
+            <input id="banner-weight" name="weight" type="number" inputMode="decimal" placeholder="Approx. weight in grams" min="0.01" max="100000" step="0.01" required={!bannerIsDoorstep} />
           </label>
           <label className="banner-consent" htmlFor="banner-consent">
             <input id="banner-consent" name="consent" type="checkbox" defaultChecked required />
             <span>I authorise Aryan Gold to contact me.</span>
           </label>
-          <button className="banner-submit" type="submit" disabled={submitting.banner}><SubmitLabel loading={submitting.banner}>Get Free Valuation</SubmitLabel><span aria-hidden="true">→</span></button>
+          <button className="banner-submit" type="submit" disabled={submitting.banner}><SubmitLabel loading={submitting.banner}>{bannerIsDoorstep ? "Request Doorstep Valuation" : "Get Free Valuation"}</SubmitLabel><span aria-hidden="true">→</span></button>
           <p className="banner-form-note">Free valuation. No obligation to sell.</p>
           <p className="banner-form-message" role="status" aria-live="polite">{messages.banner}</p>
         </form>
@@ -277,6 +296,32 @@ export default function GoldHomepage({ initialBranches = [] }) {
       </div>
     </section>
 
+    <section className="section gold-history" id="gold-selling-history" aria-labelledby="gold-history-title">
+      <div className="container gold-history-grid">
+        <div className="gold-history-copy">
+          <h2 id="gold-history-title">Gold in India and its value today</h2>
+          <p>Gold has been part of Indian trade and family life for centuries. The <a href="https://rbi.org.in/Scripts/mc_ancient.aspx">RBI Monetary Museum</a> records Gupta gold coins with images of rulers and deities. Gold jewellery continues to mark <a href="https://www.gold.org/goldhub/research/jewellery-demand-and-trade-india-gold-market-series">weddings and festivals</a>, and families may pass pieces down as heirlooms.</p>
+          <h3>What determines the value when you sell?</h3>
+          <p>For a metal-value estimate, multiply the eligible gold weight by the per-gram rate for the tested purity. If 10 grams of an ornament includes stones and the evaluator measures 8 grams of eligible 22K gold, use 8 grams and the 22K rate. Ask what weight was used and how the final offer was calculated.</p>
+          <p>If a coin or heirloom may have collector value, consider a specialist appraisal before accepting an offer based on its gold content.</p>
+          <ul className="gold-history-links">
+            <li><a href="/gold-rate">Check published gold rates →</a></li>
+            <li><a href="/gold-rate-calculation">Estimate your gold’s value →</a></li>
+            <li><a href="#gold-selling-stories">See gold-selling examples →</a></li>
+          </ul>
+        </div>
+        <figure className="gold-history-figure">
+          <Image
+            src={guptaGoldCoin}
+            alt="Front and back of a Gupta gold coin from the reign of Chandragupta II"
+            sizes="(max-width: 800px) calc(100vw - 48px), (max-width: 1350px) 44vw, 590px"
+            quality={75}
+          />
+          <figcaption>Gold coin of Chandragupta II, c. 400 CE. <a href="https://www.clevelandart.org/art/1977.62">The Cleveland Museum of Art</a>, Cornelia Blakemore Warner Fund.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section className="valuation-section" id="transparent-valuation" aria-labelledby="valuation-title">
       <div className="valuation-overview">
         <div className="container valuation-overview-inner">
@@ -297,19 +342,64 @@ export default function GoldHomepage({ initialBranches = [] }) {
       </div>
     </section>
 
+    <section className="section gold-sale-stories" id="gold-selling-stories" aria-labelledby="gold-stories-title">
+      <div className="container">
+        <h2 id="gold-stories-title">What could a gold sale help pay for?</h2>
+        <p className="gold-stories-intro">Four illustrative stories show how selling selected pieces could contribute toward an expense or savings goal.</p>
+        <ul className="gold-stories-grid">
+          {GOLD_SALE_STORIES.map(({ label, title, slug, alt }) => (
+            <li key={slug}>
+              <a className="gold-story-card" href={`/blogs/${slug}`}>
+                <div className="gold-story-photo">
+                  <Image src={`/journal-pexels/${slug}.webp`} alt={alt} fill sizes="(max-width: 540px) calc(100vw - 48px), (max-width: 1024px) 44vw, 23vw" quality={65} />
+                </div>
+                <div className="gold-story-copy">
+                  <span>{label}</span>
+                  <h3>{title}</h3>
+                  <span className="gold-story-action" aria-hidden="true">Read the story →</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
     <PaymentSection />
     <BranchLocations initialBranches={initialBranches} />
+    <section className="section" aria-labelledby="nearby-valuation-title">
+      <div className="container">
+        <h2 id="nearby-valuation-title">Finding a gold buyer near you</h2>
+        <p>Start with your neighbourhood or PIN code in the <a href="/branch-locator">Aryan Gold Buyers branch locator</a>. Open the branch page to check its address and opening hours. This is especially helpful if you are comparing locations in Bengaluru, Chennai or Hosur. If travelling is difficult, <a href="/services/doorstep-valuation">request a doorstep valuation</a> and wait for the team to confirm coverage for your PIN code and the appointment time.</p>
+        <h3>What to compare when you get more than one quote</h3>
+        <p>Bring the same items to each valuation and write down the weight used, the tested purity and the rate applied. If a chain has a detachable pendant, ask whether the pieces were tested separately. If a ring contains a stone, ask how its weight was accounted for. Two quotes can start from a similar gram rate and produce different amounts because the buyers used different weights or purity readings.</p>
+        <h3>Check the documents before you travel</h3>
+        <p>Use the <a href="/documents">gold-selling document checklist</a> and call the branch if your purchase bill is missing or you are unsure what proof to bring. If the jewellery is with a lender, ask the lender what it takes to collect it and contact our team about <a href="/services/release-pledged-gold">pledged-gold assistance</a>. If you already have the gold, check the <a href="/gold-rate">published gold rate</a> and use the calculator to prepare an estimate for your visit.</p>
+        <p>Before accepting an offer, confirm the amount you will receive, the payment method and when payment is expected. If you bring several items and want to sell only some of them, ask for each item’s valuation separately so you can decide which pieces to keep.</p>
+      </div>
+    </section>
+
     <StorySection />
     <FaqSection />
 
     <section className="booking-section booking-refresh" id="booking">
       <div className="container booking-grid">
         <div className="booking-copy reveal">
-          <span className="kicker light">BOOK A FREE VALUATION</span>
-          <h2>Branch visit or doorstep service—your choice.</h2>
-          <p>Share a few details. The Aryan Gold team can confirm service availability and your appointment.</p>
-          <div className="booking-note"><span>✓</span><div><strong>No obligation</strong><small>Getting a valuation does not require you to sell.</small></div></div>
-          <div className="booking-note"><span>✓</span><div><strong>Your privacy matters</strong><small>Use only the details needed to arrange your appointment.</small></div></div>
+          <div className={`booking-photo${bookingIsDoorstep ? " booking-photo-doorstep" : ""}`}>
+            <Image
+              src={bookingIsDoorstep ? doorstepPhoto : branchVisitPhoto}
+              alt={bookingIsDoorstep ? "An evaluator weighing gold jewellery on a portable scale" : "A customer discussing gold jewellery with an evaluator"}
+              sizes="(max-width: 700px) min(calc(100vw - 24px), 620px), (max-width: 960px) calc(100vw - 44px), min(54vw, 820px)"
+              quality={65}
+              fill
+            />
+          </div>
+          <div className="booking-copy-content">
+            <span className="kicker light">FREE GOLD VALUATION</span>
+            <h2>{bookingIsDoorstep ? "Gold valuation at your doorstep" : "Visit an Aryan Gold Buyers branch"}</h2>
+            <p>{bookingIsDoorstep ? "Tell us your area and we’ll confirm whether a home visit is available. Review the weight, purity and offer before deciding whether to sell." : "Bring your jewellery for a valuation. Our team will explain the tested purity, weight and offer before you decide."}</p>
+            {bookingIsDoorstep ? <a href="/services/doorstep-valuation">How doorstep valuation works →</a> : <a href="/branch-locator">Find a branch near you →</a>}
+          </div>
         </div>
 
         <form className="form-card reveal delay-1" id="booking-form" aria-busy={submitting.booking} onSubmit={(event) => submitContact(event, "booking")}>
@@ -323,7 +413,7 @@ export default function GoldHomepage({ initialBranches = [] }) {
           </div>
           <div className="mode-switch" role="group" aria-label="Service mode">
             <button className={serviceMode === "Branch Visit" ? "active" : ""} type="button" aria-pressed={serviceMode === "Branch Visit"} onClick={() => setServiceMode("Branch Visit")}>Branch Visit</button>
-            <button className={serviceMode === "Doorstep Service" ? "active" : ""} type="button" aria-pressed={serviceMode === "Doorstep Service"} onClick={() => setServiceMode("Doorstep Service")}>Doorstep Service</button>
+            <button className={serviceMode === "Doorstep Service" ? "active" : ""} type="button" aria-pressed={serviceMode === "Doorstep Service"} onClick={() => setServiceMode("Doorstep Service")}>Doorstep Valuation</button>
           </div>
           <div className="field-grid two">
             <label className="field"><span>Full name</span><input name="name" autoComplete="name" required minLength="2" maxLength="255" onInput={keepNameCharacters} placeholder="Enter your name" /></label>
@@ -331,7 +421,7 @@ export default function GoldHomepage({ initialBranches = [] }) {
             <label className="field"><span>Area</span><input name="area" autoComplete="address-level3" maxLength={160} required placeholder="e.g. Jayanagar" /></label>
             <label className="field"><span>Approx. gold weight</span><div className="input-unit"><input name="weight" type="number" min="0.1" step="0.1" placeholder="Optional" /><b>grams</b></div></label>
           </div>
-          <button className="btn btn-gold btn-block" type="submit" disabled={submitting.booking}><SubmitLabel loading={submitting.booking}>Request Appointment</SubmitLabel></button>
+          <button className="btn btn-gold btn-block" type="submit" disabled={submitting.booking}><SubmitLabel loading={submitting.booking}>{bookingIsDoorstep ? "Request Doorstep Valuation" : "Request Appointment"}</SubmitLabel></button>
           <p className="form-message" id="booking-message" role="status">{messages.booking}</p>
         </form>
       </div>

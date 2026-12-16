@@ -57,7 +57,7 @@ function BranchCard({ branch }) {
         <p className={styles.timings}><Icon name="clock" /><span><strong>Opening hours</strong>{branch.timings}</span></p>
       </div>
       <div className={styles.actions}>
-        <Link className={styles.actionPrimary} href={path}>Read More <span aria-hidden="true">→</span></Link>
+        <Link className={styles.actionPrimary} href={path}>View {branch.area} branch <span aria-hidden="true">→</span></Link>
         <a className={styles.actionLight} href={mapLink} target="_blank" rel="noopener noreferrer"><Icon name="pin" /> Map</a>
         {branch.phone && <a className={styles.actionLight} href={`tel:${branch.phone}`}><Icon name="phone" /> Call Branch</a>}
       </div>
@@ -80,7 +80,8 @@ export default function BranchLocations({ standalone = false, initialBranches = 
   const autoScrollPaused = hoverPaused || focusPaused || manuallyPaused;
   const trackRef = useRef(null);
   const loopResetRef = useRef(null);
-  const visibleCount = useSyncExternalStore(subscribeToCardLayout, visibleCardCount, () => 4);
+  // Add carousel loop copies after hydration, when the viewport size is known.
+  const visibleCount = useSyncExternalStore(subscribeToCardLayout, visibleCardCount, () => 0);
   const cities = useMemo(() => [
     "All Branches",
     "Bangalore",
@@ -167,8 +168,9 @@ export default function BranchLocations({ standalone = false, initialBranches = 
       <div className="container">
         <div className={styles.intro}>
           <p className={styles.eyebrow}>OUR LOCATIONS</p>
-          <Heading id="branches-title">Find Aryan Gold Buyers<br /><span>Near You</span></Heading>
-          <p className={styles.subtitle}>{standalone ? "Find Aryan Gold Buyers branches in Bengaluru (Bangalore), Chennai and Hosur for old gold sales and valuations." : "Find a nearby branch for a personal gold valuation."}</p>
+          <Heading id="branches-title">{standalone ? <>Find Aryan Gold Buyers<br /><span>Near You</span></> : <>Where to Sell Gold<br /><span>Near You</span></>}</Heading>
+          <p className={styles.subtitle}>{standalone ? "Find Aryan Gold Buyers branches in Bengaluru (Bangalore), Chennai and Hosur for old gold sales and valuations." : "Search by area or PIN code to find a branch in Bengaluru, Chennai or Hosur. Open the branch page for directions and opening hours."}</p>
+          <p className={styles.visitLinks}><Link href="/services/sell-gold">See what to bring to sell gold</Link><Link href="/branches?city=Bangalore">Plan a Bengaluru branch visit</Link></p>
           <div className={styles.cityTabs} aria-label="Filter branches by city">
             {cities.map(option => <button key={option} type="button" className={option === city ? styles.cityActive : styles.cityTab} onClick={() => selectCity(option)} aria-pressed={option === city}>{option}</button>)}
           </div>

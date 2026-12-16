@@ -3,7 +3,7 @@
 .actions svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .actions a span { max-width: 0; overflow: hidden; opacity: 0; transform: translateX(5px); transition: max-width .28s ease, opacity .18s ease, transform .28s ease; }
 .actions .whatsapp { width: 56px; height: 56px; padding-inline: 12px; background: #1ed263; font-size: 15px; }
-.actions .whatsapp svg { width: 31px; height: 31px; fill: currentColor; stroke: none; }
+.whatsappIcon { flex: none; width: 31px; height: 31px; background: currentColor; mask: url("/whatsapp-icon.svg") center / contain no-repeat; }
 .actions a:is(:hover,:focus-visible) { width: 188px; gap: 10px; filter: brightness(.94); }
 .actions .whatsapp:is(:hover,:focus-visible) { width: 257px; gap: 9px; }
 .actions a:is(:hover,:focus-visible) span { max-width: 190px; opacity: 1; transform: translateX(0); }

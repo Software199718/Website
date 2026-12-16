@@ -40,7 +40,7 @@ export default function ServicesSection({ standalone = false, onDoorstep }) {
               <span className="offer-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 22 24 6l19 16M10 19v23h28V19M19 42V28h10v14"/><path d="M31 9V5h7v10"/></svg></span>
               <h3>Doorstep Valuation</h3>
               <p>Request a gold valuation from the comfort of your home. Our team will confirm availability in your area and arrange a convenient visit.</p>
-              <a className="offer-button" href="/services/doorstep-valuation" onClick={() => onDoorstep?.()}>Book Doorstep Valuation <span aria-hidden="true">→</span></a>
+              <a className="offer-button" href={onDoorstep ? "#booking" : "/services/doorstep-valuation"} onClick={onDoorstep}>Book Doorstep Valuation <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>

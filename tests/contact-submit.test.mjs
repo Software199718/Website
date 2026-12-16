@@ -41,3 +41,16 @@ test("failed requests can be retried and changed details are submitted", async (
   await submit({ name: "Other" });
   assert.equal(calls, 3);
 });
+
+test("only a created lead records success and concurrent duplicates record it once", async () => {
+  let recorded = 0;
+  const statuses = [201, 409];
+  const submit = createContactSubmitter(async () => {
+    const status = statuses.shift();
+    return { status, ok: status === 201, json: async () => ({ message: "response" }) };
+  }, () => { recorded++; });
+  const payload = { name: "Test", mobile: "1234567890" };
+  await Promise.all([submit(payload), submit(payload)]);
+  await assert.rejects(submit(payload), /response/);
+  assert.equal(recorded, 1);
+});

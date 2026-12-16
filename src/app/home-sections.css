@@ -1,0 +1,405 @@
+/* Styles for sections rendered only on the homepage. */
+
+
+.aryan-home[data-theme="light"] #hero.hero.section-shell{
+  min-height:calc(80vh - 67.2px);
+  min-height:calc(80svh - 67.2px);
+  padding:54px 0 38px;
+  display:flex;
+  align-items:center;
+  color:#fffaf2;
+  background-color:#006A64 !important;
+  background-image:linear-gradient(90deg,#006A64 0%,rgba(0,106,100,.95) 28%,rgba(0,106,100,.55) 48%,transparent 72%),url("/hero-jewellery-v2.webp") !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
+.aryan-home[data-theme="light"] #hero.hero.section-shell:before{background:linear-gradient(90deg,rgba(0,41,40,.26) 0%,rgba(0,52,49,.06) 46%,transparent 73%) !important;mix-blend-mode:normal;opacity:1}
+@media(max-width:800px){
+  .aryan-home[data-theme="light"] #hero.hero.section-shell{min-height:calc(80vh - 57.6px);min-height:calc(80svh - 57.6px);padding:54px 0 34px;background-position:64% center !important}
+  .aryan-home[data-theme="light"] #hero.hero.section-shell:before{background:linear-gradient(90deg,rgba(0,42,40,.86),rgba(0,46,43,.53)) !important}
+}
+.aryan-home[data-theme="light"] #why-aryan.why-section{padding:52px 0 58px;background:#fffaf3 !important;background-image:none !important;color:#173d3b}
+.aryan-home #why-aryan .why-shell{width:calc(100% - 40px);max-width:none}
+.aryan-home #why-aryan .why-layout{display:grid;grid-template-columns:minmax(400px,.9fr) minmax(0,3fr);gap:30px;align-items:stretch}
+.aryan-home #why-aryan .why-intro{display:flex;flex-direction:column;justify-content:center;padding:10px 12px 10px 4px}
+.aryan-home[data-theme="light"] #why-aryan .why-intro .kicker{display:block;color:#a43231 !important;font-size:.9rem;font-weight:800;letter-spacing:.055em;text-transform:uppercase;line-height:1.25;margin-bottom:18px}
+.aryan-home #why-aryan .why-intro .kicker:before{content:"";display:inline-block;vertical-align:middle;width:31px;height:4px;margin-right:13px;border-radius:3px;background:#c81b33}
+.aryan-home #why-aryan .why-intro h2{margin:0 0 18px;font-family:var(--serif);font-size:clamp(3rem,2.8vw,3.5rem);font-weight:800;line-height:1.01;letter-spacing:-.04em;color:#006A64}
+.aryan-home #why-aryan .why-intro h2 span{color:#ffd35c}
+.aryan-home[data-theme="light"] #why-aryan .why-intro h2 span{color:#825509}
+.aryan-home #why-aryan .why-intro p{max-width:480px;margin:0;color:#535c5c;font-size:1.05rem;line-height:1.5}
+.aryan-home #why-aryan .why-features{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.aryan-home #why-aryan .why-feature{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:310px;padding:25px 16px;text-align:center;background:#fffcf7;border:1px solid #eee7dc;border-radius:14px;box-shadow:0 8px 22px rgba(62,47,24,.035)}
+.aryan-home #why-aryan .why-feature-icon{display:grid;place-items:center;width:82px;height:82px;margin:0 0 19px;border-radius:50%}
+.aryan-home #why-aryan .why-feature-icon svg{width:48px;height:48px;stroke-width:1.8}
+.aryan-home #why-aryan .tone-teal{background:#006A64;color:#e9bc39}
+.aryan-home #why-aryan .tone-red{background:#b40426;color:#e9ba38}
+.aryan-home #why-aryan .why-feature h3{margin:0 0 13px;font-family:var(--sans);font-size:clamp(.98rem,1vw,1.18rem);font-weight:800;line-height:1.2;color:#17232b}
+.aryan-home #why-aryan .why-feature p{margin:0;color:#626a6d;font-size:clamp(.8rem,.82vw,.96rem);line-height:1.45}
+@media(max-width:1550px){
+  .aryan-home #why-aryan .why-shell{width:calc(100% - 40px)}
+  .aryan-home #why-aryan .why-layout{grid-template-columns:1fr;gap:24px}
+  .aryan-home #why-aryan .why-intro{display:block;padding:0}
+  .aryan-home #why-aryan .why-intro p{max-width:760px}
+  .aryan-home #why-aryan .why-features{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .aryan-home #why-aryan .why-feature{min-height:250px;padding:20px}
+}
+@media(max-width:600px){
+  .aryan-home[data-theme="light"] #why-aryan.why-section{padding:42px 0 48px}
+  .aryan-home #why-aryan .why-shell{width:calc(100% - 40px)}
+  .aryan-home #why-aryan .why-intro h2{font-size:clamp(2.2rem,9vw,3rem)}
+  .aryan-home #why-aryan .why-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .aryan-home #why-aryan .why-feature{min-height:230px;padding:18px 10px}
+  .aryan-home #why-aryan .why-feature-icon{width:68px;height:68px;margin-bottom:13px}
+  .aryan-home #why-aryan .why-feature-icon svg{width:40px;height:40px}
+  .aryan-home #why-aryan .why-feature h3{font-size:.93rem}
+  .aryan-home #why-aryan .why-feature p{font-size:.74rem}
+}
+.aryan-home[data-theme="light"] #what-we-buy.buy-section{position:relative;isolation:isolate;overflow:hidden;padding:48px 0 70px;background:#006A64 !important;background-image:none !important;color:#fffaf2}
+.aryan-home #what-we-buy:before{content:"";position:absolute;z-index:-1;inset:0 0 auto 0;height:365px;background:linear-gradient(90deg,#006A64 0%,rgba(0,106,100,.95) 28%,rgba(0,106,100,.55) 48%,transparent 72%),url("/ornaments/services-bangles.webp") right center / cover no-repeat;mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);pointer-events:none}
+.aryan-home #what-we-buy .buy-shell{width:calc(100% - 40px);max-width:none;position:relative}
+.aryan-home #what-we-buy .buy-intro{max-width:850px;margin:0 0 25px 16px}
+.aryan-home[data-theme="light"] #what-we-buy .buy-intro .kicker{display:block;margin-bottom:17px;color:#fffaf2 !important;font-size:1.08rem;font-weight:800;letter-spacing:.07em;line-height:1.2;text-transform:uppercase}
+.aryan-home #what-we-buy .buy-intro .kicker:before{content:"";display:inline-block;vertical-align:middle;width:50px;height:6px;margin-right:17px;border-radius:5px;background:#ffd35c}
+.aryan-home #what-we-buy .buy-intro h2{margin:0 0 14px;font-family:var(--serif);font-size:clamp(3.5rem,4.5vw,4.8rem);font-weight:800;line-height:.98;letter-spacing:-.035em;color:#fffaf2}
+.aryan-home #what-we-buy .buy-intro h2 span{color:#ffd35c}
+.aryan-home #what-we-buy .buy-intro p{max-width:730px;margin:0;color:#f9f7f0;font-size:clamp(1.15rem,1.55vw,1.5rem);line-height:1.35}
+.aryan-home #what-we-buy .buy-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:stretch}
+.aryan-home #what-we-buy .buy-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #ece7dd;border-radius:16px;background:#fffaf3;box-shadow:0 5px 18px rgba(57,45,25,.035)}
+.aryan-home #what-we-buy .buy-card-image{position:relative;flex:none;aspect-ratio:1.05;overflow:hidden;background:#033b37}
+.aryan-home #what-we-buy .buy-card-image img{object-fit:cover;transition:transform .35s ease}
+.aryan-home #what-we-buy .buy-card:hover .buy-card-image img{transform:scale(1.045)}
+.aryan-home #what-we-buy .buy-card-copy{display:flex;flex:1;flex-direction:column;align-items:center;min-height:165px;padding:20px 12px 18px;text-align:center}
+.aryan-home #what-we-buy .buy-card-copy h3{margin:0;color:#006A64;font-family:var(--serif);font-size:clamp(1.22rem,1.6vw,1.7rem);font-weight:800;line-height:1.12;letter-spacing:-.035em}
+.aryan-home #what-we-buy .buy-card-copy>span{display:block;flex:none;width:46px;height:5px;margin:15px 0 14px;border-radius:4px;background:#ffcb3f}
+.aryan-home #what-we-buy .buy-card-copy p{margin:0;color:#52616b;font-size:clamp(.88rem,1.06vw,1.1rem);line-height:1.42}
+.aryan-home #what-we-buy .buy-cta{display:flex;align-items:center;justify-content:center;gap:24px;width:min(445px,100%);min-height:74px;margin:28px auto 0;padding:14px 24px;border:1px solid #efbd31;border-radius:10px;background:linear-gradient(135deg,#ffc83a,#ffd65d);box-shadow:0 7px 17px rgba(110,65,0,.1);color:#152823;font-size:clamp(1.15rem,1.5vw,1.5rem);font-weight:800;transition:transform .2s ease,box-shadow .2s ease}
+.aryan-home #what-we-buy .buy-cta span{font-size:1.45em;font-weight:400;line-height:1}
+.aryan-home #what-we-buy .buy-cta:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 11px 22px rgba(110,65,0,.17)}
+@media(max-width:1200px){
+  .aryan-home #what-we-buy .buy-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .aryan-home #what-we-buy .buy-card-image{aspect-ratio:1.25}
+}
+@media(max-width:650px){
+  .aryan-home[data-theme="light"] #what-we-buy.buy-section{padding:42px 0 54px}
+  .aryan-home #what-we-buy:before{height:310px;background-position:65% center;opacity:.45}
+  .aryan-home #what-we-buy .buy-shell{width:calc(100% - 40px)}
+  .aryan-home #what-we-buy .buy-intro{margin:0 0 25px}
+  .aryan-home[data-theme="light"] #what-we-buy .buy-intro .kicker{font-size:.8rem}
+  .aryan-home #what-we-buy .buy-intro .kicker:before{width:32px;height:4px;margin-right:9px}
+  .aryan-home #what-we-buy .buy-intro h2{font-size:clamp(2.45rem,10vw,4rem)}
+  .aryan-home #what-we-buy .buy-intro p{font-size:1rem}
+  .aryan-home #what-we-buy .buy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .aryan-home #what-we-buy .buy-card-image{aspect-ratio:1.03}
+  .aryan-home #what-we-buy .buy-card-copy{min-height:145px;padding:15px 7px}
+  .aryan-home #what-we-buy .buy-card-copy h3{font-size:1.2rem}
+  .aryan-home #what-we-buy .buy-card-copy>span{width:37px;height:4px;margin:11px 0}
+  .aryan-home #what-we-buy .buy-card-copy p{font-size:.82rem}
+  .aryan-home #what-we-buy .buy-cta{min-height:62px;margin-top:24px;font-size:1.1rem}
+}
+.aryan-home[data-theme] main > section:is(#hero,#services,#why-aryan,#what-we-buy,#testing,#transparent-valuation,#faq,#branches,#booking){padding-block:120px}
+@media(max-width:760px){
+  .aryan-home[data-theme] main > section:is(#hero,#services,#why-aryan,#what-we-buy,#testing,#transparent-valuation,#faq,#branches,#booking){padding-block:72px}
+}
+.aryan-home[data-theme] main > #transparent-valuation.valuation-section{padding-block:32px 40px}
+.aryan-home #transparent-valuation .valuation-overview{min-height:520px}
+.aryan-home #transparent-valuation .valuation-overview-inner{min-height:520px;grid-template-columns:minmax(0,480px) minmax(0,355px) minmax(0,1fr);gap:32px}
+.aryan-home #transparent-valuation .valuation-heading{padding-top:44px;padding-bottom:28px}
+.aryan-home #transparent-valuation .valuation-heading h2{font-size:clamp(3.25rem,4.35vw,5rem)}
+@media(max-width:1200px){
+  .aryan-home #transparent-valuation .valuation-overview-inner{grid-template-columns:minmax(0,1fr) minmax(0,330px) minmax(0,.35fr);gap:24px}
+  .aryan-home #transparent-valuation .valuation-heading h2{font-size:clamp(3.15rem,5vw,4.2rem)}
+}
+@media(max-width:1000px){
+  .aryan-home #transparent-valuation .valuation-overview-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+}
+@media(max-width:700px){
+  .aryan-home[data-theme] main > #transparent-valuation.valuation-section{padding-block:24px}
+  .aryan-home #transparent-valuation .valuation-overview-inner{display:block;min-height:0}
+  .aryan-home #transparent-valuation .valuation-heading{padding-top:28px;padding-bottom:12px}
+  .aryan-home #transparent-valuation .valuation-heading h2{font-size:clamp(2.7rem,9vw,3.8rem)}
+}
+.aryan-home #transparent-valuation .valuation-overview{
+  aspect-ratio:auto;
+  background-size:auto 100%;
+  background-position:right center;
+}
+@media(min-width:1001px){
+  .aryan-home #transparent-valuation .valuation-overview:before{
+    inset:0;
+    width:100%;
+    height:100%;
+    aspect-ratio:auto;
+    background:linear-gradient(90deg,#fffaf3 0%,#fffaf3 48%,rgba(255,250,243,.88) 55%,rgba(255,250,243,.3) 65%,transparent 76%);
+  }
+}
+@media(max-width:700px){
+  .aryan-home #transparent-valuation .valuation-overview{
+    aspect-ratio:auto;
+    padding-bottom:56.28vw;
+    background-size:100% auto;
+    background-position:center bottom;
+  }
+}
+.aryan-home #testing,
+.aryan-home #testing .testing-main{background:#fff;color:#006A64}
+.aryan-home #testing .testing-image:after{background:linear-gradient(270deg,#fff 0%,rgba(255,255,255,.95) 12%,rgba(255,255,255,.55) 30%,transparent 56%)}
+.aryan-home #testing .testing-kicker{color:#b21727}
+.aryan-home #testing .testing-kicker:before{background:#bf112b}
+.aryan-home #testing .testing-copy h2,
+.aryan-home #testing .testing-benefit h3{color:#006A64}
+.aryan-home #testing .testing-copy h2 span{color:#ffd35c}
+.aryan-home #testing .testing-copy>p,
+.aryan-home #testing .testing-benefit p{color:#536875}
+.aryan-home #testing .testing-benefit{border-right-color:#dce5e1}
+@media(max-width:1100px){
+  .aryan-home #testing .testing-image:after{background:linear-gradient(180deg,transparent,#fff)}
+}
+.aryan-home[data-theme] main > section:is(#hero,#rates,#services,#calculator,#testing,#why-aryan,#what-we-buy,#transparent-valuation,#branches,#our-story,#faq,#booking,[aria-labelledby]) {
+  /* Override the older section-specific padding shorthands consistently. */
+  padding-block:80px !important;
+}
+@media(max-width:760px){
+  .aryan-home[data-theme] main > section:is(#hero,#rates,#services,#calculator,#testing,#why-aryan,#what-we-buy,#transparent-valuation,#branches,#our-story,#faq,#booking,[aria-labelledby]) {
+    padding-block:48px !important;
+  }
+}
+.aryan-home.ivory-home {
+  --site-ivory: #fdf4e6;
+  --site-ink: #403023;
+  --site-gold: #8a5b12;
+}
+.aryan-home.ivory-home[data-theme="light"] .topbar {
+  background: var(--site-ivory);
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home[data-theme="light"] #hero.hero.section-shell {
+  background-color: var(--site-ivory) !important;
+  background-image: linear-gradient(90deg, #fdf4e6 0%, #fdf4e6 37%, #fdf4e6ed 49%, #fdf4e633 73%), url("/hero-jewellery-v2.webp") !important;
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home[data-theme="light"] #hero.hero.section-shell::before { background: none !important; }
+.aryan-home.ivory-home[data-theme="light"] #hero :is(h1, .eyebrow, .hero-lead, .hero-motto, .trust-row span) {
+  color: var(--site-ink) !important;
+  text-shadow: none;
+}
+.aryan-home.ivory-home[data-theme="light"] #hero h1 span,
+.aryan-home.ivory-home #hero .trust-row svg { color: var(--site-gold) !important; }
+.aryan-home.ivory-home[data-theme="light"] #hero .trust-row>div { border-right-color: #b79e74; }
+.aryan-home.ivory-home[data-theme="light"] #hero .btn-outline,
+.aryan-home.ivory-home[data-theme="light"] .btn.btn-dark,
+.aryan-home.ivory-home[data-theme="light"] .mode-switch button.active,
+.aryan-home.ivory-home .weight-presets button[aria-pressed="true"] {
+  background: var(--site-ivory);
+  border-color: #a9864b;
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home[data-theme="light"] #hero .btn-outline:hover { background: #f2e3c5; }
+.aryan-home.ivory-home[data-theme="light"] #what-we-buy.buy-section {
+  background: var(--site-ivory) !important;
+  color: var(--site-ink);
+}
+.aryan-home.ivory-home #what-we-buy::before {
+  background: linear-gradient(90deg, #fdf4e6 30%, #fdf4e6da 65%, #fdf4e640), url("/ornaments/services-bangles.webp") right center / cover no-repeat;
+}
+.aryan-home.ivory-home #what-we-buy .buy-intro :is(.kicker,h2,p),
+.aryan-home.ivory-home #services .service-doorstep .offer-content :is(h3,p) { color: var(--site-ink) !important; }
+.aryan-home.ivory-home #what-we-buy .buy-intro h2 span { color: var(--site-gold); }
+.aryan-home.ivory-home #services .service-doorstep,
+.aryan-home.ivory-home #why-aryan .tone-teal {
+  background: var(--site-ivory);
+  border: 1px solid #d8c4a2;
+  color: var(--site-gold);
+}
+.aryan-home.ivory-home #services .service-doorstep .offer-icon { color: var(--site-gold); }
+@media (max-width: 760px) {
+  .aryan-home.ivory-home[data-theme="light"] #hero.hero.section-shell {
+    background-image: linear-gradient(180deg, #fdf4e6 0%, #fdf4e6 70%, #fdf4e640), url("/home-mobile/hero-jewellery-800.webp") !important;
+    background-size: cover, 100% auto !important;
+    background-position: center, center bottom !important;
+  }
+}
+
+/* Skip initial layout and paint for long sections below the mobile viewport. */
+@media (max-width: 760px) {
+  .ivory-home main > :is(#why-aryan, #what-we-buy, #transparent-valuation) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 700px;
+  }
+}
+
+
+/* Historical context and a practical guide to estimating resale value. */
+.aryan-home .gold-history {
+  background: #f7f0e4;
+  color: #403023;
+}
+
+.aryan-home .gold-history-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 80px);
+}
+
+.aryan-home .gold-history-copy h2 {
+  max-width: 16ch;
+  margin: 0 0 18px;
+  color: #006a64;
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4.15vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+
+.aryan-home .gold-history-copy h3 {
+  margin: 22px 0 8px;
+  color: #403023;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.aryan-home .gold-history-copy p {
+  max-width: 64ch;
+  margin: 0 0 13px;
+  color: #514338;
+  line-height: 1.65;
+}
+
+.aryan-home .gold-history a {
+  color: #005d56;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+.aryan-home .gold-history-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 750;
+}
+
+.aryan-home .gold-history-figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #e1d1b8;
+  border-radius: 16px;
+  background: #fffaf3;
+}
+
+.aryan-home .gold-history-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.aryan-home .gold-history-figure figcaption {
+  padding: 13px 16px;
+  color: #514338;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .aryan-home .gold-history-grid { grid-template-columns: minmax(0, 1fr); }
+  .aryan-home .gold-history-copy h2 { max-width: none; }
+}
+
+
+.aryan-home .gold-sale-stories {
+  background: #f7f0e4;
+  color: #403023;
+}
+
+.aryan-home .gold-sale-stories h2 {
+  margin: 0 0 12px;
+  color: #006a64;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.7vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.aryan-home .gold-stories-intro {
+  max-width: 63ch;
+  margin: 0 0 24px;
+  color: #514338;
+}
+
+.aryan-home .gold-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aryan-home .gold-story-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e1d1b8;
+  border-radius: 14px;
+  background: #fffaf3;
+  color: #403023;
+}
+
+.aryan-home .gold-story-card:is(:hover, :focus-visible) {
+  border-color: #006a64;
+  outline-offset: 3px;
+}
+
+.aryan-home .gold-story-photo {
+  position: relative;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  background: #eadfcf;
+}
+
+.aryan-home .gold-story-photo img {
+  object-fit: cover;
+}
+
+.aryan-home .gold-story-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(15px, 2vw, 23px);
+}
+
+.aryan-home .gold-story-copy > span:first-child {
+  color: #8a5b12;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.aryan-home .gold-story-copy h3 {
+  margin: 7px 0 14px;
+  color: #403023;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.65vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.aryan-home .gold-story-action {
+  margin-top: auto;
+  color: #006a64;
+  font-size: .82rem;
+  font-weight: 750;
+}
+
+@media (max-width: 1024px) {
+  .aryan-home .gold-stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  .aryan-home .gold-stories-grid { grid-template-columns: 1fr; }
+}

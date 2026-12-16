@@ -102,6 +102,7 @@ export default function GoogleLeadForm({ chennai = false }) {
         <span>{chennai ? "Find a Chennai Branch" : "Find your nearest branch"}</span>
         <span aria-hidden="true">→</span>
       </Link>
+      {chennai && <Link className={styles.branchLink} href="/branches/tamil-nadu/chennai/t-nagar">T. Nagar branch hours and directions <span aria-hidden="true">→</span></Link>}
       {feedback.type === "error" && <p className={`${styles.feedback} ${styles.error}`} role="alert">{feedback.message}</p>}
     </form>
   );

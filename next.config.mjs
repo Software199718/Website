@@ -1,24 +1,21 @@
-import { blogRedirects } from "./src/lib/blog-redirects.mjs";
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+ distDir: process.env.NEXT_DIST_DIR || ".next",
  // Keep metadata in the initial head for scanners that do not execute JavaScript.
  htmlLimitedBots: /.*/,
  images: {
   qualities: [65, 75],
+  // Keep mobile, desktop and high-density choices without emitting near-duplicate widths.
+  deviceSizes: [640, 828, 1080, 1440, 1920, 2560],
+  imageSizes: [32, 64, 128, 256, 384],
   localPatterns: [
    { pathname: "/**", search: "" },
-   { pathname: "/blog-import/**", search: "?v=photo-v2" },
   ],
  },
  async redirects() {
   return [
+   { source: "/", has: [{ type: "host", value: "www.aryangoldbuyers.com" }], destination: "https://aryangoldbuyers.com/", permanent: true },
    { source: "/:path*", has: [{ type: "host", value: "www.aryangoldbuyers.com" }], destination: "https://aryangoldbuyers.com/:path*", permanent: true },
-   ...Array.from(blogRedirects, ([source, destination]) => ({
-    source: `/blogs/${source}`,
-    destination: `/blogs/${destination}`,
-    permanent: true,
-   })),
   ];
  },
  async headers() {

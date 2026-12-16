@@ -30,6 +30,60 @@
 .aryan-home #hero .banner-form-kicker { font-size: .7rem; font-weight: 800; letter-spacing: .13em; color: #995520; }
 .aryan-home #hero .banner-form h2 { margin: 10px 0; font-size: 2rem; line-height: 1.12; color: #006a64; }
 .aryan-home #hero .banner-form-intro { margin-bottom: 22px; font-size: .88rem; color: #61716b; }
+
+.aryan-home #hero .banner-visit-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.aryan-home #hero .banner-visit-choice legend {
+  margin-bottom: 6px;
+  font-size: .79rem;
+  font-weight: 750;
+}
+
+.aryan-home #hero .banner-visit-choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.aryan-home #hero .banner-visit-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.aryan-home #hero .banner-visit-choice span {
+  display: grid;
+  min-height: 42px;
+  padding: 5px 7px;
+  place-items: center;
+  border: 1px solid #e1d7c4;
+  border-radius: 7px;
+  background: #fff;
+  color: #164c46;
+  font-size: .75rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+.aryan-home #hero .banner-visit-choice input:checked + span {
+  border-color: #006a64;
+  background: #e8f4ef;
+  color: #064a43;
+}
+
+.aryan-home #hero .banner-visit-choice input:focus-visible + span {
+  outline: 2px solid #006a64;
+  outline-offset: 2px;
+}
+
 .aryan-home #hero .banner-field { display: grid; gap: 7px; margin-bottom: 16px; font-size: .85rem; font-weight: 700; }
 .aryan-home #hero .banner-field small { font-weight: 400; }
 .aryan-home #hero .banner-field input { width: 100%; min-width: 0; min-height: 48px; padding: 11px 13px; border: 1px solid #d9dfd6; border-radius: 7px; background: #fff; color: #173f38; font-size: 1rem; font-weight: 400; }

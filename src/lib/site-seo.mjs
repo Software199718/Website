@@ -1,6 +1,9 @@
 export const SITE_URL = "https://aryangoldbuyers.com";
 
+export const X_HANDLE = "@aryangoldbuyers";
+
 export const SOCIAL_PROFILES = [
+  { label: "X", url: `https://x.com/${X_HANDLE.slice(1)}` },
   { label: "Instagram", url: "https://www.instagram.com/aryangoldbuyers/" },
   { label: "Facebook", url: "https://www.facebook.com/aryangoldbuyers/" },
   { label: "Facebook profile", url: "https://www.facebook.com/profile.php?id=61594555074024" },

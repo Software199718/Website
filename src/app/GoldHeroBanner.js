@@ -1,10 +1,11 @@
-import Image from "next/image";
 import HomeResponsiveImage from "./HomeResponsiveImage";
 import necklaceSmall from "../../public/home-mobile/hero-necklace-360.webp";
 import necklaceLarge from "../../public/home-mobile/hero-necklace-600.webp";
 import siddhiSmall from "../../public/home-mobile/siddhi-360.webp";
-import siddhiLarge from "../../public/home-mobile/siddhi-560.webp";
+import siddhiLarge from "../../public/home-mobile/siddhi-560-optimized.webp";
 import heroGold from "../../public/hero-gold-cutout.webp";
+import heroGoldSmall from "../../public/home-mobile/hero-gold-pile-360.webp";
+import heroGoldLarge from "../../public/home-mobile/hero-gold-pile-540.webp";
 import jewellery from "../../public/buy-gold-jewellery.webp";
 import siddhi from "../../public/siddhi-banner.png";
 
@@ -27,21 +28,21 @@ export default function GoldHeroBanner({
   return (
     <section className="hero section-shell" id="hero" aria-labelledby="hero-title">
       <div className="hero-gold-flow" aria-hidden="true">
-        <Image className="hero-gold-pile" src={heroGold} alt="Gold jewellery for valuation" width={600} height={400} sizes="(max-width: 782px) 360px, (max-width: 1652px) 46vw, 760px" />
+        <HomeResponsiveImage mobileImages={[heroGoldSmall, heroGoldLarge]} className="hero-gold-pile" src={heroGold} alt="Gold jewellery for valuation" width={600} height={400} fetchPriority="low" sizes="(max-width: 782px) 360px, (max-width: 1652px) 46vw, 760px" />
         <div className="hero-gold-right">
-          <HomeResponsiveImage mobileImages={[necklaceSmall, necklaceLarge]} src={jewellery} quality={65} alt="Gold necklace and matching jewellery" width={1254} height={1254} sizes="(max-width: 1048px) 440px, (max-width: 1810px) 42vw, 760px" />
+          <HomeResponsiveImage mobileImages={[necklaceSmall, necklaceLarge]} src={jewellery} quality={65} fetchPriority="low" alt="Gold necklace and matching jewellery" width={1254} height={1254} sizes="(max-width: 1048px) 440px, (max-width: 1810px) 42vw, 760px" />
         </div>
       </div>
       <div className="container hero-grid">
         {copy ?? <div className={animateCopy ? "hero-copy reveal" : "hero-copy"}>
           <div className="eyebrow">Gold buyers in Bangalore &amp; Chennai</div>
           <h1 id="hero-title">Your Gold Deserves<br /><span>Its True Value.</span></h1>
-          <p className="hero-lead">Sell your gold with confidence at Aryan Gold Buyers. Get your gold evaluated in front of you using advanced, non-destructive testing technology — without scratching, cutting or damaging your ornaments.</p>
+          <p className="hero-lead">Looking to sell gold near you? Visit Aryan Gold Buyers in Bangalore, Chennai or Hosur. We explain the weight, tested purity and offer before you decide.</p>
 
           {(valuationHref || branchesHref) && (
             <div className="hero-actions">
               {valuationHref && <a className="btn btn-gold btn-lg" href={valuationHref}>Get Free Gold Valuation <span aria-hidden="true">→</span></a>}
-              {branchesHref && <a className="btn btn-outline btn-lg" href={branchesHref}><span aria-hidden="true">⌖</span> Find Nearest Branch</a>}
+              {branchesHref && <a className="btn btn-outline btn-lg" href={branchesHref}><span aria-hidden="true">⌖</span> Find a Branch Near You</a>}
             </div>
           )}
 

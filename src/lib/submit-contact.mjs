@@ -1,5 +1,7 @@
+import { trackWebsiteEvent } from "./website-analytics.mjs";
+
 // Share only in-flight requests; completed attempts must reach the server-side daily guard.
-export function createContactSubmitter(send = (...args) => fetch(...args)) {
+export function createContactSubmitter(send = (...args) => fetch(...args), onCreated = () => trackWebsiteEvent("valuation_request_success")) {
   const requests = new Map();
   return function submitContact(payload) {
     const key = JSON.stringify(Object.entries(payload).sort(([a], [b]) => a.localeCompare(b)));
@@ -13,6 +15,7 @@ export function createContactSubmitter(send = (...args) => fetch(...args)) {
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "Unable to submit your request. Please try again.");
+        if (response.status === 201) onCreated();
         return data;
       } finally {
         requests.delete(key);

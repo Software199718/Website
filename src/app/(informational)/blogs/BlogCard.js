@@ -1,14 +1,17 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
+import BlogImage from "./BlogImage";
 import styles from "./blogs.module.css";
-export default function BlogCard({ post, image }) {
+
+export default function BlogCard({ slug, title, excerpt, category, readMinutes, image }) {
   return <article className={styles.card}>
-    <Link href={`/blogs/${post.slug}`} className={styles.cardImage} tabIndex={-1} aria-hidden="true"><Image src={image} alt={post.title} fill sizes="(max-width: 600px) 90vw, (max-width: 1050px) 45vw, 30vw" /></Link>
+    <div className={styles.cardImage}><BlogImage src={image} alt="" sizes="(max-width: 500px) calc(100vw - 36px), (max-width: 1000px) calc(50vw - 30px), (max-width: 1624px) calc(33.33vw - 36px), 506px" /></div>
     <div className={styles.cardCopy}>
-      <span className={styles.tag}>{post.category}</span>
-      <h2><Link href={`/blogs/${post.slug}`}>{post.title}</Link></h2>
-      <p>{post.excerpt}</p>
-      <div className={styles.cardMeta}><span>{post.readMinutes} min read</span><Link href={`/blogs/${post.slug}`}>Read article <span aria-hidden="true">↗</span></Link></div>
+      <span className={styles.tag}>{category}</span>
+      <h2><Link href={`/blogs/${slug}`} className={styles.cardLink}>{title}</Link></h2>
+      <p>{excerpt}</p>
+      <div className={styles.cardMeta}><span>{readMinutes} min read</span><span className={styles.cardAction} aria-hidden="true">Read article ↗</span></div>
     </div>
   </article>;
 }

@@ -8,7 +8,7 @@ const displayFont = Playfair_Display({ subsets: ["latin"], variable: "--font-ary
 
 const defaultMetadata = {
   title: "Gold Calculator | Aryan Gold Buyers",
-  description: "Estimate your gold’s value by weight using the current 24K gold rate at Aryan Gold Buyers.",
+  description: "Estimate gold value in grams or pavan by purity using Aryan Gold Buyers’ published rates.",
 };
 
 export async function generateMetadata() {

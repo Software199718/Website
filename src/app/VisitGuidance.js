@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 const guidance = {
@@ -10,10 +12,11 @@ const guidance = {
     next: ["/branches", "View branch addresses and hours"],
   },
   locator: {
-    title: "Plan your branch visit",
+    title: "Find a gold buyer near you",
     first: "Search using your area, city or PIN code, then open the branch page for the full address and directions. Check the hours shown for the specific branch before leaving, especially around holidays. If two branches have similar names, confirm the locality and city on the branch page.",
     second: "Bring the gold you want to have valued and check the document list before you travel. If your original bill is missing or the gold is still pledged to a lender, call first so the team can explain what applies to your visit.",
     href: "/documents", label: "Check which documents to bring",
+    next: ["/branches?city=Bangalore", "Plan your Bengaluru gold-selling visit"],
   },
   contact: {
     title: "What to include in your enquiry",
@@ -22,18 +25,19 @@ const guidance = {
     href: "/branch-locator", label: "Find a branch near you",
   },
   rate: {
-    title: "How to use the published gold rate",
-    first: "Choose the rate for the purity you want to check and read the update status before comparing prices. A 22K rate and a 24K rate refer to different purity levels, so use the same karat when comparing figures from two sources.",
+    title: "How today’s gold rate relates to your selling price",
+    first: "For an estimate on 22 carat jewellery marked 916, start with the 22K rate and check when it was updated. Use the matching rate or purity setting for 18K jewellery or 24K items. To compare a gold exchange with a sale, ask for the exchange credit and the final amount you would receive from an outright sale.",
     second: "The rate and calculator provide an estimate. A branch valuation uses the measured gold weight and tested purity of the item. If jewellery contains stones or non-gold parts, its total weight can be higher than the weight used for the offer.",
-    href: "/how-it-works", label: "See how a branch checks gold purity",
+    href: "/gold-rate-calculation", label: "Estimate how much your gold could sell for",
+    next: ["/how-it-works", "See how a branch checks gold purity"],
   },
   calculator: {
-    title: "How to estimate the value of your gold",
-    first: "Enter the weight in grams and choose the closest known purity. If you have items of different purities, calculate each group separately and add the estimates. A hallmark can help you select a starting purity if you have not had the item tested.",
+    title: "How much could you get for selling your gold?",
+    first: "Choose grams or pavan / savaran in the weight-unit menu, then enter the weight and select the closest known purity. One pavan is 8 grams, so 1.5 pavan equals 12 grams. If you have items of different purities, calculate each group separately and add the estimates. A hallmark can help you select a starting purity if you have not had the item tested.",
     second: "Use the gold weight where you know it. If you only know the total weight including stones, the estimate may differ from the branch offer. Check the published rate status and use the estimate to prepare for a physical valuation.",
     third: "For example, if you have two 22K items weighing 6 grams and 4 grams, you can enter 10 grams once. If one item is 18K, enter each weight separately with its own purity. If the calculator shows a demo rate, check the published rate before using that estimate to compare offers.",
     href: "/gold-rate", label: "Check the published gold rates",
-    next: ["/blogs/how-gold-weight-measured", "Read how gold weight is measured"],
+    next: ["/how-it-works", "See how branches weigh and test gold"],
   },
   testing: {
     title: "What to review before accepting an offer",
@@ -41,7 +45,6 @@ const guidance = {
     second: "Check how the team applied the gold buying rate and ask which payment method is available before you decide. Bring the documents for your transaction so the branch can explain the steps if you choose to proceed.",
     third: "A hallmark can give you a starting point for estimating purity. If the reading differs from the hallmark, ask the evaluator to show you which part was tested. For a chain with a detachable pendant, for example, ask whether the two pieces should be weighed and tested separately. For a ring with a stone, ask how the stone was accounted for in the weight shown on the offer. Write down the weight, karat and rate used for each piece if you want to compare offers later.",
     href: "/documents", label: "Check the document list",
-    next: ["/blogs/how-to-check-gold-purity", "Compare gold purity testing methods"],
   },
   services: {
     title: "Which gold valuation service should you choose?",

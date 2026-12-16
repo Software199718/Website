@@ -3,6 +3,9 @@
 .hero h1 { margin: 0 0 12px; color: #fff; font: 700 clamp(2rem, 5vw, 3.8rem)/1.12 var(--font-aryan-display), Georgia, serif; }
 .hero p { margin: 0 auto; max-width: 36rem; color: #514338; line-height: 1.6; }
 .content { position: relative; max-width: 1210px; margin: -30px auto 0; padding: 0 clamp(16px, 4vw, 38px) clamp(32px, 6vw, 64px); }
+.contactActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.contactActions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #a9864b; border-radius: 8px; background: #fffdf5; color: #403023; font-weight: 700; }
+.contactActions a:focus-visible { outline: 2px solid #403023; outline-offset: 2px; }
 .search { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; padding: 16px; background: #fff; border: 1px solid #e3ded0; border-radius: 16px; box-shadow: 0 8px 24px #173f3c12; }
 .search label { flex-basis: 100%; font-weight: 700; }
 .search input, .search button { padding: 10px 16px; border: 1px solid #80a6a2; border-radius: 8px; min-height: 46px; font: inherit; }

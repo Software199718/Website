@@ -105,7 +105,7 @@ export default function ContactPage() {
           </div>
 
           <aside className={styles.officeSide} aria-label="Office information">
-            <div className={styles.officeDetail} id="office-address"><span className={styles.icon}><Icon name="pin" /></span><div><h3>Head Office Address</h3><address><strong>Aryan Gold Buyers</strong><br />No. 15, 1st Floor, Siddhi Nilaya, 4th Cross, North,<br />Jalahalli, Bengaluru,<br />Karnataka 560013</address><Link href="/branches/karnataka/bengaluru/head-office" className={styles.textLink}>View head office and directions <span aria-hidden="true">↗</span></Link></div></div>
+            <div className={styles.officeDetail} id="office-address"><span className={styles.icon}><Icon name="pin" /></span><div><h3>Head Office Address</h3><address><strong>Aryan Gold Buyers</strong><br />1st Floor, No. 15, Siddhi Nilaya, 4th Cross,<br />R Chandrappa Layout, Ramachandrapura Main Road,<br />Near CANS Multi Specialty Hospital, Jalahalli,<br />Bengaluru, Karnataka 560013</address><Link href="/branches/karnataka/bengaluru/head-office" className={styles.textLink}>View head office and directions <span aria-hidden="true">↗</span></Link></div></div>
             <div className={styles.officeDetail}><span className={styles.icon}><Icon name="clock" /></span><div><h3>Business Hours</h3><dl className={styles.hours}><dt>Head Office</dt><dd>9:30 AM – 6:00 PM</dd></dl></div></div>
             <div className={styles.visitCard}><Icon name="pin" /><span>A friendly face, close to you.<small>Visit a branch for a personal gold valuation.</small></span></div>
           </aside>

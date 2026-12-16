@@ -58,7 +58,7 @@ export default function DocumentsPage() {
       </div>
 
       <section className={styles.group} aria-labelledby="missing-bill-title">
-        <h2 id="missing-bill-title">What if I don’t have the original purchase bill?</h2>
+        <h2 id="missing-bill-title">Can I sell gold without the original purchase bill?</h2>
         <p className={styles.description}>Call <a href="tel:+919117125555">+91 9117 125 555</a> before visiting. Tell us what you want to sell and whether you have any records for it. Our team can confirm what to bring and whether we can assess your gold without the original bill.</p>
       </section>
 

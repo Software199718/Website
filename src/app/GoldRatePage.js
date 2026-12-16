@@ -6,11 +6,11 @@ import GoldRateSection from "./GoldRateSection";
 import GoldCalculator from "./GoldCalculator";
 import { validateRates } from "@/lib/rate-values";
 const FALLBACK_RATES = {24: 14250, 22: 13062, 18: 10688};
-export default function GoldRatePage() {
-  const [rates, setRates] = useState(FALLBACK_RATES);
-  const [publishedStatus, setPublishedStatus] = useState("");
-  const [live, setLive] = useState(false);
-  const [loading, setLoading] = useState(true);
+export default function GoldRatePage({ initialPublication }) {
+  const [rates, setRates] = useState(initialPublication?.rates ?? FALLBACK_RATES);
+  const [publishedStatus, setPublishedStatus] = useState(initialPublication?.status.label ?? "");
+  const [live, setLive] = useState(initialPublication?.status.fresh ?? false);
+  const [loading, setLoading] = useState(!initialPublication);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let controller;
@@ -49,10 +49,12 @@ export default function GoldRatePage() {
   return (
     <>
       <GoldRateSection standalone rates={rates} live={live} loading={loading}
-        rateStatus={loading ? "Loading published gold rates..." : publishedStatus ? publishedStatus : "Published rates unavailable - showing demo fallback rates"}
+        rateStatus={publishedStatus || (loading ? "Loading published gold rates..." : "Published rates unavailable - showing demo fallback rates")}
         fetchRates={() => setAttempt(value => value + 1)} />
       <div className="container">
-        <p><Link href="/blogs/gold-rate-weekends-bank-holidays">Does the gold rate change on Saturday and Sunday in India?</Link></p>
+        <p><Link href="/branch-locator">Find a branch to confirm your gold selling price</Link> before visiting.</p>
+        <p><Link href="/branches">Check branch hours before a weekend or holiday visit</Link></p>
+        <p><Link href="/blogs/weekend-gold-valuation-india">How weekend gold rates work in India</Link> · <Link href="/blogs/gold-fixing-benchmark-vs-jewellery-quote">How gold fixing relates to your quote</Link></p>
       </div>
       <GoldCalculator rates={rates} live={live} bookingHref="/#booking" />
     </>

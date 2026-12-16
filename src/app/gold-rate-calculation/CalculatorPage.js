@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import VisitGuidance from "../VisitGuidance";
 import { publishedRateStatus } from "@/lib/rate-freshness.mjs";
 
@@ -55,7 +56,17 @@ export default function CalculatorPage() {
   return (
     <div className="aryan-home" data-theme="light">
       <SiteHeader calculatorPage />
-      <main>{!live && <p role="status">{status}</p>}<GoldCalculator rates={rates} live={live} standalone /><VisitGuidance topic="calculator" /></main>
+      <main>
+        {!live && <p role="status">{status}</p>}
+        <GoldCalculator rates={rates} live={live} standalone />
+        <section className="container" aria-labelledby="calculator-units">
+          <h2 id="calculator-units">Convert jewellery weight before estimating value</h2>
+          <p>One pavan or savaran is 8 grams. Enter the number of pavan in the calculator in pavan mode.</p>
+          <p>If your bill uses tola, confirm the unit weight shown on the bill. A standard tola is about 11.664 grams. Convert the weight, then enter it in grams.</p>
+        </section>
+        <div className="container"><p><Link href="/blogs/70-gram-gold-resale-estimate">See a worked 70 gram gold resale estimate</Link></p></div>
+        <VisitGuidance topic="calculator" />
+      </main>
       <SiteFooter />
     </div>
   );

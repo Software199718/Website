@@ -9,9 +9,6 @@
     "lint": "eslint",
     "migrate:meta-leads": "node scripts/migrate-meta-leads.mjs",
     "migrate:contact-branch-visits": "node scripts/migrate-contact-branch-visits.mjs",
-    "import:blogs": "node scripts/import-blog-content.mjs",
-    "import:website-blogs": "node scripts/import-website-blogs.mjs",
-    "blogs:covers": "node scripts/rebuild-blog-covers.mjs",
     "migrate:contact-blog": "node scripts/migrate-contact-blog.mjs",
     "migrate:blog-images": "node scripts/migrate-blog-images.mjs"
   },

@@ -21,6 +21,9 @@
 }
 
 .intro { max-width: 620px; }
+.visitLinks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 20px; }
+.section .visitLinks a { color: #006a64; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
 .section .intro .eyebrow {
   margin: 0 0 16px;
   color: #006a64;

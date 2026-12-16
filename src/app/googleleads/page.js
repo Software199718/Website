@@ -1,5 +1,6 @@
 import GoldHeroBanner from "../GoldHeroBanner";
 import "../home.css";
+import "../home-sections.css";
 import "../banner-form.css";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 import { Manrope, Playfair_Display } from "next/font/google";

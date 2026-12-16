@@ -759,17 +759,20 @@ export const editorialPosts = [
   article({
     id: 20007,
     slug: "white-gold-ring-valuation-guide",
-    title: "What Determines the Selling Price of a White Gold Ring?",
-    seoTitle: "White Gold Selling Price and Ring Valuation | Aryan Gold Buyers",
+    title: "White Gold Selling Rate: How to Estimate What Your Ring Is Worth",
+    seoTitle: "White Gold Selling Rate and Resale Value | Aryan",
     category: "Gold purity",
-    description: "Learn how a white gold ring’s tested karat, metal weight, plating and stones affect the resale estimate.",
+    description: "Find out how to estimate the white gold selling rate for a ring using tested purity, eligible gold weight and a matching per-gram buying rate.",
     excerpt: "A white gold ring is valued using its tested gold purity and the weight used in the quote. Its colour, surface finish and original retail price do not tell you how much gold the buyer can value.",
     readMinutes: 3,
     image: "/journal-pexels/white-gold-ring-valuation-guide.webp",
     imageAlt: "Gemstone rings shown for illustration",
     imageCreditUrl: "https://www.pexels.com/photo/elegant-gold-and-diamond-rings-in-minimalist-setting-30541187/",
-    keywords: ["white gold selling price", "sell gold ring", "18k gold selling price today"],
+    keywords: ["white gold selling rate", "white gold resale value", "sell white gold jewellery", "18k gold selling price today"],
     sections: [
+      ["white-gold-selling-rate", "Is there a separate white gold selling rate?", `
+        <p>For a plain white gold ring, start with the buying rate for the ring’s tested karat and multiply it by the eligible metal weight. In a stone-set ring, ask whether the weight used in the quote excludes stones and other non-gold parts. Compare the final amount payable after any adjustments. The <a href="/gold-rate">published gold rates</a> are a reference. Ask for the rate and offer for your actual item.</p>
+        <p>If you are weighing offers from gold buyers near you, use our <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">guide to comparing gold-buying quotes</a>. Use the <a href="/branch-locator">Aryan branch locator</a> to check where you can ask about a valuation.</p>`],
       ["white-gold-colour", "Start with karat and fineness", `
         <p>White gold is a gold alloy. Some pieces have a rhodium finish, and appearance alone cannot establish karat or distinguish it from another pale metal. Show the evaluator any marking or invoice, and mention if the ring was resized or replated. Ask how the material and purity are confirmed. <a href="https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/">GIA’s guide to gold alloys and finishes</a></p>
         <p>A verified 750 grade means 750 parts gold per thousand, the fineness used for 18K under BIS hallmarking. Two pieces of the same tested purity and eligible weight contain the same estimated amount of gold, whether the alloy looks white or yellow. <a href="https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en">BIS gold hallmarking FAQ</a></p>`],
@@ -807,17 +810,21 @@ export const editorialPosts = [
   article({
     id: 20009,
     slug: "compare-old-gold-buyers-with-itemised-quotes",
-    title: "How to Compare Gold Buyers Using Itemised Quotes",
-    seoTitle: "How to Compare Gold Buyers and Their Quotes | Aryan",
+    title: "How to Compare Gold Buyers Near You Before Selling",
+    seoTitle: "Compare Gold Buyers Near You and Selling Rates | Aryan",
     category: "Selling gold",
-    description: "Compare offers for the same old gold using the tested purity, eligible weight, rate, adjustments and final amount.",
+    description: "Comparing Benaka Gold, White Gold or Muthoot Gold Point? Check the tested purity, eligible weight, buying rate and final amount for the same jewellery.",
     excerpt: "When comparing nearby gold buyers, ask each one to show the weight, tested purity, buying rate and final amount for the same items. An advertised per-gram rate alone does not tell you which offer pays more.",
     readMinutes: 3,
     image: "/journal-pexels/compare-old-gold-buyers-with-itemised-quotes.webp",
     imageAlt: "Hand comparing or recording figures on paper",
     imageCreditUrl: "https://www.pexels.com/photo/person-writing-on-white-paper-8927687/",
-    keywords: ["best gold buyer", "best place to sell gold near me", "gold jewellery buyers"],
+    keywords: ["compare gold buyers near me", "gold selling rate today", "Benaka Gold selling rate", "White Gold Company sell gold", "Muthoot Gold Point sell gold"],
     sections: [
+      ["compare-gold-buyers-near-you", "What to ask Benaka Gold, White Gold or Muthoot Gold Point", `
+        <p>If you are checking Benaka Gold’s rate today, looking for a White Gold Company branch or asking about Muthoot Gold Point’s gold buyback, confirm that the location buys your type of jewellery. Ask each buyer for the time and date of the quote, the tested purity, the weight it will pay for and the amount you will receive. If an advertised offer mentions cash for gold, ask how and when payment is made.</p>
+        <p>If you searched “Can I sell my gold to Muthoot Finance?”, check the provider name before you visit. Muthoot Gold Point identifies itself as a gold-buying service of Muthoot Exim. If Muthoot Finance holds your gold against a loan, ask the lender for the closure amount and how to collect the jewellery. Our <a href="/blogs/how-to-release-pledged-gold">pledged-gold release guide</a> explains what to ask.</p>
+        <p>Aryan Gold Buyers is an independent option for a second valuation. <a href="/services/sell-gold">See how to sell old gold with Aryan</a> or <a href="/branch-locator">find an Aryan branch near you</a> to compare an offer for the same pieces.</p>`],
       ["compare-like-for-like", "Get both quotes for the same items", `
         <p>If you bring two chains and a ring, ask each buyer to quote the same three pieces. Keep a note of any item excluded from an offer. Ask whether every piece was tested and whether any piece was assigned a different purity. These details matter even when the totals look close.</p>
         <p>Use the <a href="/branch-locator">Aryan Gold Buyers branch locator</a> to find a location and see <a href="/how-it-works">how the assessment is explained</a> before getting a second quote.</p>`],

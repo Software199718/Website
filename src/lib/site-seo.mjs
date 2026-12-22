@@ -12,7 +12,7 @@ export const SOCIAL_PROFILES = [
 ];
 
 export const PAGE_DEFAULTS = {
-"/privacy-policy": {title:"Privacy Policy | Aryan Gold Attendance",description:"Read the Aryan Gold Attendance privacy policy covering attendance data, permissions, security and your rights."},
+"/privacy-policy": {title:"Privacy Policy | Aryan Gold Buyers",description:"Learn how Aryan Gold Buyers handles personal information for enquiries, gold valuations, purchases and customer support."},
 "/": {title:"Gold Buyers Near Me | Bangalore, Chennai & Hosur | Aryan",description:"Find gold buyers in Bangalore, Chennai and Hosur. Check published gold rates, sell old gold, request pledged gold assistance or doorstep valuation."},
 "/about-us": {title:"About Aryan Gold Buyers | Gold Valuation",description:"Learn about Aryan Gold Buyers and our approach to gold valuation. Understand weight, purity and the offer before deciding to sell."},
 "/branches": {title:"Gold Buying Branches | Aryan Gold Buyers",description:"Find active branches, street addresses, opening hours and directions for a personal gold valuation with Aryan Gold Buyers."},

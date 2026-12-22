@@ -1,20 +1,16 @@
-import GoldHeroBanner from "../GoldHeroBanner";
-import "../home.css";
-import "../home-sections.css";
-import "../banner-form.css";
+import ServiceChoice from "./ServiceChoice";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import Brand from "@/app/Brand";
 import GoogleLeadForm from "./GoogleLeadForm";
 import styles from "./googleleads.module.css";
 import Script from "next/script";
 
-const bodyFont = Manrope({ subsets: ["latin"], variable: "--font-google-lead-body", display: "swap" });
-const displayFont = Playfair_Display({ subsets: ["latin"], variable: "--font-google-lead-display", display: "swap" });
+const bodyFont = Montserrat({ subsets: ["latin"], variable: "--font-google-lead-body", display: "swap" });
 
 const defaultMetadata = {
-  title: "Sell Gold for Instant Cash | Aryan Gold Buyers",
-  description: "Get a free, transparent gold valuation and quick payment from Aryan Gold Buyers. Share your details for a callback from our gold expert.",
+  title: "Sell Gold or Release Pledged Gold | Aryan Gold Buyers",
+  description: "Sell old gold or enquire about releasing pledged gold with Aryan Gold Buyers in Bengaluru, Chennai and Hosur. Request a free callback." ,
 };
 
 export async function generateMetadata() {
@@ -29,10 +25,19 @@ function BenefitIcon({ type }) {
 
 export default function GoogleLeadsPage({ chennai = false }) {
   return (
-    <div className={`${styles.page} ${bodyFont.variable} ${displayFont.variable}`} data-palette="ivory">
+    <div className={`${styles.page} ${bodyFont.variable}`} data-palette="ivory">
       {/* Meta Pixel Code — Google leads page only. */}
       <Script id="googleleads-meta-pixel" strategy="afterInteractive">
-        {`!function(f,b,e,v,n,t,s)
+        {`(() => {
+let started = false;
+let timer;
+const start = () => {
+if (started) return;
+started = true;
+clearTimeout(timer);
+document.removeEventListener("pointerdown", start, true);
+document.removeEventListener("keydown", start, true);
+!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
@@ -43,7 +48,20 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1476722997210919');
 fbq('init', '2194327534459621');
 fbq('trackSingle', '1476722997210919', 'Lead');
-fbq('trackSingle', '2194327534459621', 'Lead');`}
+fbq('trackSingle', '2194327534459621', 'Lead');
+};
+const schedule = () => {
+if (started) return;
+timer = window.setTimeout(() => {
+if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 500 });
+else start();
+}, 1800);
+};
+document.addEventListener("pointerdown", start, { capture: true, passive: true });
+document.addEventListener("keydown", start, { capture: true, passive: true });
+if (document.readyState === "complete") schedule();
+else window.addEventListener("load", schedule, { once: true });
+})();`}
       </Script>
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -64,56 +82,65 @@ fbq('trackSingle', '2194327534459621', 'Lead');`}
         />
       </noscript>
       <header className={styles.header}>
-        <div className={styles.headerInner}>
+        <div className={`${styles.shell} ${styles.headerInner}`}>
           <Brand className={styles.brand} />
-          <div className={styles.headerActions}>
-            <div className={styles.headerPromise}><span>✓</span> Trusted gold buyers</div>
-            <a href="#lead-form">{chennai ? "Get a Free Valuation" : "Free valuation"} <span aria-hidden="true">→</span></a>
-          </div>
+          <a className={styles.call} href="tel:+919117125555">
+            <span className={styles.callIcon} aria-hidden="true">☎</span>
+            <span><small>Talk to a gold specialist</small>+91 91171 25555</span>
+          </a>
         </div>
       </header>
 
       <main>
-        <div className={`aryan-home ${styles.banner}`} data-theme="light">
-          <div className={styles.glitter} aria-hidden="true">
-            {Array.from({ length: 9 }, (_, index) => <svg key={index} viewBox="0 0 32 32" fill="currentColor"><path d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z" /></svg>)}
-          </div>
-          <GoldHeroBanner
-            copy={
-              <div className={styles.heroCopy}>
-                <div className={styles.heroIntro}>
-                  <span className={styles.eyebrow}>{chennai ? "Aryan Gold Buyers · Chennai" : "Gold buyers in Bengaluru & Chennai"}</span>
-                  <h1 id="hero-title">{chennai ? <>Sell <span className={styles.goldWord}>Gold</span> or Release Pledged <span className={styles.goldWord}>Gold</span> in Chennai</> : <>Your gold.<br />Its true value.<br /><em>Paid quickly.</em></>}</h1>
-                  <p className={styles.heroLead}>{chennai ? "Get a free gold valuation at Aryan Gold Buyers. We check the weight and purity in front of you, explain the rate, and tell you the amount you’ll receive before you decide." : "A transparent gold valuation, completed in front of you. No cutting, no hidden steps, and no obligation to sell."}</p>
-                </div>
-
-                <div className={styles.benefits} aria-label="Aryan Gold Buyers benefits">
-                  <div><span><BenefitIcon type="shield" /></span><p><strong>Non-destructive testing</strong><small>Your jewellery stays intact</small></p></div>
-                  <div><span><BenefitIcon type="rate" /></span><p><strong>Transparent valuation</strong><small>Purity, weight and rate explained</small></p></div>
-                  <div><span><BenefitIcon type="cash" /></span><p><strong>Quick payment</strong><small>After verification and formalities</small></p></div>
-                </div>
-              </div>
-            }
-            portrait={false}
-            mandalaAspectRatio="xMidYMid meet"
-          >
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={`${styles.shell} ${styles.heroGrid}`}>
             <GoogleLeadForm chennai={chennai} />
-          </GoldHeroBanner>
-        </div>
+            <div className={styles.copy}>
+              <p className={styles.location}>{chennai ? "T. Nagar, Chennai" : "Bengaluru · Chennai · Hosur"}</p>
+              <h1 id="hero-title">Sell Gold.<br /><em>Release Pledged Gold.</em></h1>
+              <p className={styles.lead}>{chennai ? "Get a clear gold valuation in Chennai, or speak to our T. Nagar team about releasing gold pledged with your lender." : "Your gold can help you move forward. Get a clear valuation for unused jewellery or speak to our team about releasing gold pledged with your lender."}</p>
+              <ServiceChoice />
+              <div className={styles.benefits}>
+                {["Free enquiry", "Transparent assessment", "No obligation"].map(label => <span key={label}><i className={styles.check} aria-hidden="true">✓</i>{label}</span>)}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.trust} aria-label="Aryan Gold Buyers benefits">
+          <div className={`${styles.shell} ${styles.trustGrid}`}>
+            {[
+              ["shield", "Your jewellery stays intact", "Non-destructive purity assessment"],
+              ["rate", "Understand the offer", "Weight, purity and rate explained"],
+              ["cash", "Quick payment", "After verification and offer acceptance"],
+            ].map(([icon, heading, detail]) => <div className={styles.trustItem} key={heading}>
+              <span className={styles.trustIcon}><BenefitIcon type={icon} /></span>
+              <div><strong>{heading}</strong><small>{detail}</small></div>
+            </div>)}
+          </div>
+        </section>
 
         <section className={styles.steps} aria-labelledby="steps-title">
-          <div className={styles.stepsInner}>
-            <div className={styles.stepsHeading}><span>HOW IT WORKS</span><h2 id="steps-title">{chennai ? "From enquiry to offer in 3 simple steps" : "Your gold’s true value in 3 simple steps."}</h2></div>
-            <ol>
-              <li><span>01</span><div><h3>{chennai ? "Request a callback" : "Share your details"}</h3><p>{chennai ? "Share your name and mobile number. Our team will help you choose a branch." : "Tell us how to reach you and what service you need."}</p></div></li>
-              <li><span>02</span><div><h3>{chennai ? "Visit the branch" : "Get a transparent valuation"}</h3><p>{chennai ? "Bring your gold for a valuation, or your pledge receipt if you need help releasing pledged gold." : "Your gold is checked for purity and weight in front of you."}</p></div></li>
-              <li><span>03</span><div><h3>{chennai ? "Review the offer" : "Receive quick payment"}</h3><p>{chennai ? "We explain the amount payable and process payment after verification if you decide to proceed." : "Accept the offer and complete the required verification."}</p></div></li>
+          <div className={styles.shell}>
+            <h2 id="steps-title">A simpler way to get started.</h2>
+            <p className={styles.stepsSub}>Choose the support you need. We will explain what happens next.</p>
+            <ol className={styles.stepGrid}>
+              <li><span>1</span><h3>Tell us what you need</h3><p>Choose your service and share your number. We’ll help you {chennai ? "plan your T. Nagar visit." : "find the right branch or confirm doorstep availability."}</p></li>
+              <li><span>2</span><h3>Understand your options</h3><p>For a gold sale, we explain tested purity and weight. For pledged gold, we discuss your lender’s closure amount and release process.</p></li>
+              <li><span>3</span><h3>Proceed when you’re ready</h3><p>Review the valuation or the terms of release assistance. Proceed after confirming the documents and conditions.</p></li>
             </ol>
+          </div>
+        </section>
+
+        <section className={styles.bottom}>
+          <div className={styles.shell}>
+            <div><h2>Let’s talk about your gold.</h2><p>Speak with Aryan Gold Buyers today.</p></div>
+            <a href="#lead-form">Request a free callback →</a>
           </div>
         </section>
       </main>
 
-      <footer className={styles.footer}><p>© 2026 Aryan Gold Buyers. Free valuation. No obligation to sell.</p></footer>
+      <footer className={styles.footer}><p>© 2026 Aryan Gold Buyers · <a href="/privacy-policy">Privacy policy</a></p></footer>
     </div>
   );
 }

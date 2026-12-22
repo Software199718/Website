@@ -15,3 +15,7 @@
 @media (max-width: 760px) {
   .actions[data-branch-detail] { display: none; }
 }
+
+@media (max-width: 720px) {
+  .actions[data-lead-form-visible] { display: none; }
+}

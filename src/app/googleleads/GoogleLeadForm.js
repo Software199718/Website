@@ -6,6 +6,8 @@ import { getContactAttribution } from "@/lib/contact-attribution.mjs";
 import { GOOGLE_LEAD_TYPE } from "@/lib/contact-summary.mjs";
 import { submitContactRequest } from "@/lib/submit-contact.mjs";
 import styles from "./googleleads.module.css";
+import SubmitLabel from "../SubmitLabel";
+import ServiceChoice from "./ServiceChoice";
 
 function keepTenDigits(event) {
   event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "").slice(0, 10);
@@ -51,11 +53,11 @@ export default function GoogleLeadForm({ chennai = false }) {
   }
 
   return (
-    <form className="banner-form" id="lead-form" aria-labelledby="google-lead-form-title" aria-busy={submitting} onSubmit={submitLead}>
+    <form className={styles.formCard} id="lead-form" aria-labelledby="google-lead-form-title" aria-busy={submitting} onSubmit={submitLead}>
+      <div className={styles.mobileServiceChoice}><ServiceChoice compact /></div>
       <div className={styles.formHeading}>
-        <span className="banner-form-kicker">FREE GOLD VALUATION</span>
-        <h2 id="google-lead-form-title">{chennai ? "Talk to a gold expert" : "Request a free valuation"}</h2>
-        <p className="banner-form-intro">{chennai ? "Tell us what you need help with, and our team will call you back." : "Fill in the details and our team will call you."}</p>
+        <h2 id="google-lead-form-title">Get a free callback</h2>
+        <p className={styles.intro}>Choose your service and share your details. We’ll help you plan the next step.</p>
       </div>
 
       <label className={styles.field} htmlFor="google-lead-name">
@@ -69,31 +71,33 @@ export default function GoogleLeadForm({ chennai = false }) {
       </label>
 
       <label className={styles.field} htmlFor="google-lead-area">
-        <span>Area</span>
+        <span>Your area</span>
         <input id="google-lead-area" name="area" autoComplete="address-level3" placeholder={chennai ? "e.g. T. Nagar" : "e.g. Jayanagar"} maxLength={160} required />
       </label>
 
       <label className={styles.field} htmlFor="google-lead-service">
-        <span>How can we help?</span>
+        <span>I want to</span>
         <select id="google-lead-service" name="services" defaultValue="" required>
           <option value="" disabled>Select a service</option>
           <option>Sell Gold</option>
           <option>Release Pledged Gold</option>
-          {!chennai && <option>Door Step Service</option>}
+          {!chennai && <option value="Door Step Service">Doorstep Valuation</option>}
         </select>
       </label>
 
-      <label className="banner-consent" htmlFor="google-lead-consent">
-        <input id="google-lead-consent" type="checkbox" defaultChecked required />
+      <label className={styles.consent} htmlFor="google-lead-consent">
+        <input id="google-lead-consent" type="checkbox" required />
         <span>I authorise Aryan Gold Buyers to contact me about this enquiry.</span>
       </label>
 
-      <button className="banner-submit" type="submit" disabled={submitting || feedback.type === "success"}>
-        <span>{submitting ? "Submitting…" : chennai ? "Request a Callback" : "Get Free Valuation"}</span>
+      <button className={styles.submit} type="submit" disabled={submitting || feedback.type === "success"}>
+        <SubmitLabel loading={submitting}>Request My Free Callback</SubmitLabel>
         <span aria-hidden="true">→</span>
       </button>
 
-      <p className="banner-form-note">No fees. No obligation to sell. Your details stay private.</p>
+      <div className={styles.status} role="status" aria-live="polite">
+        {submitting ? "Please wait while we submit your enquiry…" : feedback.type === "success" ? "Enquiry received. Redirecting…" : "Free enquiry · No obligation to proceed"}
+      </div>
       <Link className={styles.branchLink} href={chennai ? "/branches?city=Chennai" : "/branches"}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />

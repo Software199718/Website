@@ -11,14 +11,11 @@ import { submitContactRequest } from "@/lib/submit-contact.mjs";
 import ServicesSection from "./ServicesSection";
 import GoldRateSection from "./GoldRateSection";
 import SiteHeader from "./SiteHeader";
-import SiteFooter from "./SiteFooter";
 import BranchLocations from "./BranchLocations";
-import PaymentSection from "./PaymentSection";
-import ExperienceSection from "./ExperienceSection";
-import StorySection from "./StorySection";
 import FaqSection from "./FaqSection";
 import GoldCalculator from "./GoldCalculator";
 import Image from "next/image";
+import Link from "next/link";
 import goldJewellery from "../../public/buy-gold-jewellery.webp";
 import guptaGoldCoin from "../../public/gupta-gold-coin.webp";
 import branchVisitPhoto from "../../public/old-gold-consultation.webp";
@@ -65,7 +62,9 @@ function ValuationIcon({type}) {
   return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>;
 }
 
-export default function GoldHomepage({ initialBranches = [], initialPublication }) {
+export default function GoldHomepage({
+  initialBranches = [], initialPublication, experience, payment, story, footer,
+}) {
   const root = useRef(null);
   const scrollProgress = useRef(null);
   const pending = useRef(null);
@@ -140,26 +139,32 @@ export default function GoldHomepage({ initialBranches = [], initialPublication 
   useEffect(() => {
     const container = root.current;
     let frame;
+    let distance = 0;
     const update = () => {
       frame = undefined;
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = distance > 0 ? Math.min(window.scrollY / distance, 1) : 0;
+      const scrollY = window.scrollY;
+      const progress = distance > 0 ? Math.min(Math.max(scrollY / distance, 0), 1) : 0;
       scrollProgress.current.style.transform = `scaleX(${progress})`;
-      container.dataset.scrolled = window.scrollY > 40 ? "true" : "false";
+      const scrolled = scrollY > 40 ? "true" : "false";
+      if (container.dataset.scrolled !== scrolled) container.dataset.scrolled = scrolled;
     };
     const schedule = () => {
       if (frame === undefined) frame = requestAnimationFrame(update);
     };
-    const observer = new ResizeObserver(schedule);
-    observer.observe(container);
+    const measure = () => {
+      distance = document.documentElement.scrollHeight - window.innerHeight;
+      schedule();
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    schedule();
+    window.addEventListener("resize", measure);
+    measure();
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 
@@ -256,7 +261,7 @@ export default function GoldHomepage({ initialBranches = [], initialPublication 
 
     <ServicesSection onDoorstep={() => setServiceMode("Doorstep Service")} />
 
-    <ExperienceSection />
+    {experience}
 
 
     <section className="section why-section" id="why-aryan" aria-labelledby="why-aryan-title">
@@ -365,21 +370,26 @@ export default function GoldHomepage({ initialBranches = [], initialPublication 
       </div>
     </section>
 
-    <PaymentSection />
+    {payment}
     <BranchLocations initialBranches={initialBranches} />
     <section className="section" aria-labelledby="nearby-valuation-title">
       <div className="container">
         <h2 id="nearby-valuation-title">Finding a gold buyer near you</h2>
-        <p>Start with your neighbourhood or PIN code in the <a href="/branch-locator">Aryan Gold Buyers branch locator</a>. Open the branch page to check its address and opening hours. This is especially helpful if you are comparing locations in Bengaluru, Chennai or Hosur. If travelling is difficult, <a href="/services/doorstep-valuation">request a doorstep valuation</a> and wait for the team to confirm coverage for your PIN code and the appointment time.</p>
+        <p>Explore <a href="/sell-gold-bengaluru">gold buyers in Bengaluru</a>, <a href="/sell-gold-chennai">gold buyers in Chennai</a> or <a href="/sell-gold-hosur">gold buyers in Hosur</a>. Start with your neighbourhood or PIN code in the <a href="/branch-locator">Aryan Gold Buyers branch locator</a>. Open the branch page to check its address and opening hours. This is especially helpful if you are comparing locations in Bengaluru, Chennai or Hosur. If travelling is difficult, <a href="/services/doorstep-valuation">request a doorstep valuation</a> and wait for the team to confirm coverage for your PIN code and the appointment time.</p>
+        <h3>Choose the closest location for the service you need</h3>
+        <p>If you are searching for a gold buyer in north-west Bengaluru, check the Jalahalli head office and T. Dasarahalli addresses. Customers in central or south Bengaluru can compare the Malleswaram, Jayanagar and Bommanahalli listings. For a trip from west Bengaluru, open the Vijayanagar or Kengeri branch listing and check the route. The Chennai and Hosur city pages show their local branch details. If you need help choosing an appointment, call our team with your neighbourhood and the type of gold you want assessed. You can ask about valuables in your possession, a pledge held by a lender or an at-home valuation enquiry.</p>
         <h3>What to compare when you get more than one quote</h3>
         <p>Bring the same items to each valuation and write down the weight used, the tested purity and the rate applied. If a chain has a detachable pendant, ask whether the pieces were tested separately. If a ring contains a stone, ask how its weight was accounted for. Two quotes can start from a similar gram rate and produce different amounts because the buyers used different weights or purity readings.</p>
+        <h3>How to compare a gold value estimate with your actual offer</h3>
+        <p>Suppose you know that one chain weighs around 8 grams and you also have a ring that includes a stone. Enter the chain separately in the gold calculator if you know its likely purity. Keep the ring’s gross weight separate, because the gold weight used for its valuation may differ. When you visit a branch, ask which measured grade and eligible gold weight were used for each piece. If you want to sell only the chain, request the corresponding figure rather than using the combined estimate for both items.</p>
+        <p>Check the date on a gold rate before comparing quotes at different branches or on different days. If you need more information, ask the evaluator to explain the amount payable for each item and review the details before making a decision. Our journal includes <Link href="/blogs/compare-old-gold-buyers-with-itemised-quotes">a guide to comparing buyers</Link> and a <Link href="/blogs/gold-weight-conversion-chart">weight conversion chart</Link> for customers who have older records written in pavan, grams or tola.</p>
         <h3>Check the documents before you travel</h3>
         <p>Use the <a href="/documents">gold-selling document checklist</a> and call the branch if your purchase bill is missing or you are unsure what proof to bring. If the jewellery is with a lender, ask the lender what it takes to collect it and contact our team about <a href="/services/release-pledged-gold">pledged-gold assistance</a>. If you already have the gold, check the <a href="/gold-rate">published gold rate</a> and use the calculator to prepare an estimate for your visit.</p>
         <p>Before accepting an offer, confirm the amount you will receive, the payment method and when payment is expected. If you bring several items and want to sell only some of them, ask for each item’s valuation separately so you can decide which pieces to keep.</p>
       </div>
     </section>
 
-    <StorySection />
+    {story}
     <FaqSection />
 
     <section className="booking-section booking-refresh" id="booking">
@@ -429,7 +439,7 @@ export default function GoldHomepage({ initialBranches = [], initialPublication 
 
   </main>
 
-  <SiteFooter homePage />
+  {footer}
 
   <FormToast notification={toast} onClose={closeToast} />
     </div>

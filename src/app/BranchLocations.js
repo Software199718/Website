@@ -36,7 +36,7 @@ function Icon({ name }) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-function BranchCard({ branch }) {
+export function BranchCard({ branch }) {
   const [failedImage, setFailedImage] = useState(null);
   const uploadedImage = branch.image ? `/api/branch-images/${encodeURIComponent(branch.image)}` : null;
   const image = uploadedImage && failedImage !== uploadedImage ? uploadedImage : "/branches-storefront.webp";

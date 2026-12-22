@@ -16,6 +16,18 @@ const nextConfig = {
   return [
    { source: "/", has: [{ type: "host", value: "www.aryangoldbuyers.com" }], destination: "https://aryangoldbuyers.com/", permanent: true },
    { source: "/:path*", has: [{ type: "host", value: "www.aryangoldbuyers.com" }], destination: "https://aryangoldbuyers.com/:path*", permanent: true },
+   { source: "/blogs/london-gold-fix-india", destination: "/blogs/gold-fixing-benchmark-vs-jewellery-quote", permanent: true },
+   { source: "/blogs/how-gold-prices-are-decided", destination: "/blogs/gold-fixing-benchmark-vs-jewellery-quote", permanent: true },
+   { source: "/blogs/1-sovereign-gold-to-grams", destination: "/blogs/gold-weight-conversion-chart", permanent: true },
+   { source: "/blogs/22-karat-gold", destination: "/blogs/22k-gold-selling-price-vs-exchange-credit", permanent: true },
+   { source: "/blogs/24-karat-gold", destination: "/blogs/18k-vs-24k-gold-selling-rate", permanent: true },
+   { source: "/blogs/3-pavan-gold-rate-today", destination: "/gold-rate-calculation", permanent: true },
+   { source: "/blogs/documents-required-to-sell-gold", destination: "/documents", permanent: true },
+   { source: "/blogs/gold-biscuit-selling-guide", destination: "/blogs/sell-gold-bars-biscuits-valuation-checklist", permanent: true },
+   { source: "/blogs/gold-curb-chain-resale", destination: "/blogs/sell-gold-chain-clasp-and-pendant-valuation", permanent: true },
+   { source: "/blogs/gold-sell-home-down-payment", destination: "/blogs/sell-gold-to-build-home-deposit", permanent: true },
+   { source: "/blogs/in-branch-vs-online-gold-selling", destination: "/blogs/sell-gold-from-home-or-visit-branch", permanent: true },
+   { source: "/blogs/services-sell-gold-for-cash", destination: "/services/sell-gold", permanent: true },
   ];
  },
  async headers() {

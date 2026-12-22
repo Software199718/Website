@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { formatRateUpdatedAtIst, publishedRateStatus } from '../src/lib/rate-freshness.mjs';
 import { jsonLd, PAGE_DEFAULTS } from '../src/lib/site-seo.mjs';
-test('publication status rejects missing, invalid, future and stale timestamps',()=>{
+test('publication status tracks freshness without exposing update metadata',()=>{
  const now=Date.parse('2026-10-31T10:00:00Z');
- for(const value of [null,'invalid','2026-11-01T10:00:00Z','2026-10-29T10:00:00Z']) assert.equal(publishedRateStatus(value,now).fresh,false);
- const status=publishedRateStatus('2026-10-31T09:00:00Z',now); assert.equal(status.fresh,true); assert.match(status.label,/IST/);
+ for(const value of [null,'invalid','2026-11-01T10:00:00Z','2026-10-29T10:00:00Z']) {
+  const status=publishedRateStatus(value,now); assert.equal(status.fresh,false); assert.equal(status.label,'');
+ }
+ const status=publishedRateStatus('2026-10-31T09:00:00Z',now); assert.equal(status.fresh,true); assert.equal(status.label,'');
 });
 test('rate update timestamps are displayed in IST',()=>{
  const formatted=formatRateUpdatedAtIst('2026-11-24T04:30:15.000Z');

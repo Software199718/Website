@@ -8,7 +8,7 @@
 .page .intro { max-width: 620px; margin: 0; color: #514338; font-size: 16px; line-height: 1.75; }
 .content { padding-block: 44px 80px; }
 .groups { display: grid; gap: 44px; }
-.group { min-width: 0; }
+.group { min-width: 0; scroll-margin-top: 120px; }
 .group + .group { padding-top: 36px; border-top: 1px solid #e5ddcc; }
 .groupHeader { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
 .count { display: inline-block; margin-bottom: 12px; padding: 6px 10px; border-radius: 999px; color: #5f6e65; background: #eeeade; font-size: 11px; font-weight: 700; }

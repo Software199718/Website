@@ -4,7 +4,7 @@ import { SERVICE_PAGES } from "@/lib/service-pages.mjs";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 
 export async function generateMetadata() {
-  return getPageSeoMetadata("/services/doorstep-valuation", { title: "Doorstep Gold Valuation and Online Enquiry | Aryan Gold Buyers", description: SERVICE_PAGES["doorstep-valuation"].description });
+  return getPageSeoMetadata("/services/doorstep-valuation", { title: "Sell Gold From Home | Doorstep Gold Valuation | Aryan", description: SERVICE_PAGES["doorstep-valuation"].description });
 }
 
 export default function Page() { return <ServicePage service="doorstep-valuation"><section>

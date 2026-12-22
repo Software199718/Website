@@ -81,8 +81,25 @@ export default function ActiveBranchMap() {
         setStatus({ loading: false, error: true });
       }
     }
-    load();
-    return () => { controller.abort(); observer?.disconnect(); map?.remove(); };
+    // Load the interactive map as it approaches the viewport, while addresses and
+    // contact actions remain available immediately above it.
+    let viewportObserver;
+    if ("IntersectionObserver" in window) {
+      viewportObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        viewportObserver.disconnect();
+        load();
+      }, { rootMargin: "300px" });
+      viewportObserver.observe(container.current);
+    } else {
+      load();
+    }
+    return () => {
+      controller.abort();
+      viewportObserver?.disconnect();
+      observer?.disconnect();
+      map?.remove();
+    };
   }, [attempt, router]);
 
   return <section className={styles.section} aria-labelledby="active-branches-title">

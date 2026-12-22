@@ -1,14 +1,15 @@
-import TolaConverter from "../TolaConverter";
+import ArticleContent from "./ArticleContent";
 import { formatBlogArticle } from "@/lib/blog-reading-format.mjs";
-import PledgedGoldChecklist from "../../PledgedGoldChecklist";
+import { articleSeoDescriptions } from "@/lib/article-seo-descriptions.mjs";
+import { articleSeoTitles } from "@/lib/article-seo-titles.mjs";
 import { articleDates } from "@/lib/article-dates.mjs";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 import Link from "next/link";
-import BlogImage from "../BlogImage";
 import { notFound } from "next/navigation";
 import { findBlog, publishedBlogs, blogImages, blogImage } from "@/lib/blogs";
 import { SITE_URL, jsonLd } from "@/lib/site-seo.mjs";
-import ServiceForm from "../../services/ServiceForm";
+import { getPublishedRates } from "@/lib/published-rates";
+import { formatRateUpdatedAtIst } from "@/lib/rate-freshness.mjs";
 import styles from "../blogs.module.css";
 
 const articleMetadata = {
@@ -39,6 +40,24 @@ const localBranchResources = {
   "sell-gold-in-chennai": ["/branches/tamil-nadu/chennai/t-nagar", "Check T. Nagar branch hours and directions"],
 };
 
+const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+
+async function WeightRateEstimate({ slug }) {
+  const match = /^(\d+)-gram-gold-(?:price|rate)(?:-today)?$/.exec(slug);
+  if (!match) return null;
+  const grams = Number(match[1]);
+  const publication = await getPublishedRates();
+  const updatedAt = formatRateUpdatedAtIst(publication?.updatedAt);
+  if (!publication || !updatedAt) return null;
+  return <section className={styles.prose} aria-labelledby="weight-rate-estimate">
+    <h2 id="weight-rate-estimate">{grams} gram gold value at our {publication.status.fresh ? "current" : "latest published"} reference rates</h2>
+    <p>Rate updated {updatedAt}. The table shows an indicative value for {grams} eligible grams of gold of a single tested purity. Each amount is calculated by multiplying the published rate for that karat by {grams}.</p>
+    <table><thead><tr><th scope="col">Purity</th><th scope="col">Rate per gram</th><th scope="col">Estimate for {grams} g</th></tr></thead><tbody>{[24, 22, 18].map(karat => <tr key={karat}><th scope="row">{karat}K</th><td>{currency.format(publication.rates[karat])}</td><td>{currency.format(grams * publication.rates[karat])}</td></tr>)}</tbody></table>
+    <p>{grams} grams is {grams / 8} pavan when one pavan is eight grams. To see how a different eligible weight or purity affects your estimate, use the <Link href="/gold-rate-calculation">gold value calculator</Link>. For a jewellery lot containing stones, different alloys or non-gold fittings, ask the branch to confirm each eligible weight before relying on a figure.</p>
+    <p>These are reference calculations. Compare the amount payable for your assessed items and confirm the buying rate directly at the time of valuation. <Link href="/branches">Find your nearest Aryan branch</Link> to discuss an individual offer.</p>
+  </section>;
+}
+
 export const dynamic = "force-dynamic";
 async function resolve(params) {
   const post = await findBlog((await params).slug);
@@ -52,7 +71,7 @@ export async function generateMetadata({ params }) {
   const weightRate = /^(60|70|75|80|90|110|150|250|300)-gram-gold-price-today$/.exec(post.slug);
   const pavanGuide = /^([1-9]\d*)-pavan-gold-price-today$/.exec(post.slug);
   const override = articleMetadata[post.slug];
-  let title = override?.title ?? post.seoTitle;
+  let title = override?.title ?? (post.seoTitle?.trim() || post.title);
   let description = override?.description ?? post.description;
   if (weightGuide && !post.quickAnswer) {
     const grams = weightGuide[1];
@@ -64,11 +83,14 @@ export async function generateMetadata({ params }) {
     const pavans = Number(pavanGuide[1]);
     description = `Convert ${pavans} pavan to ${pavans * 8} grams of gold, compare values by purity and see how to estimate resale value before visiting a buyer.`;
   }
-  return getPageSeoMetadata(`/blogs/${post.slug}`, { title, description, keywords: post.source.keywords.map(item => item.keyword), alternates: { canonical: `/blogs/${post.slug}` }, openGraph: { ...articleDates(post), authors: [`${SITE_URL}/about-us`], type: "article", title, description, url: `/blogs/${post.slug}`, images: [image] } });
+  if (title === post.title && articleSeoTitles[post.slug]) title = articleSeoTitles[post.slug];
+  if (articleSeoDescriptions[post.slug]) description = articleSeoDescriptions[post.slug];
+  return getPageSeoMetadata(`/blogs/${post.slug}`, { title, description, keywords: post.source.keywords.map(item => item.keyword), alternates: { canonical: `/blogs/${post.slug}` }, openGraph: { ...articleDates(post), authors: [`${SITE_URL}/about-us`], type: "article", title, description, url: `/blogs/${post.slug}`, ...(image ? { images: [image] } : {}) } });
 }
 export default async function ArticlePage({ params }) {
   const post = await resolve(params);
   const images = await blogImages();
+  const image = blogImage(post, images);
   const topicPosts = (await publishedBlogs()).filter(item => item.category === post.category);
   const topicIndex = topicPosts.findIndex(item => item.slug === post.slug);
   const firstRelated = Math.max(0, Math.min(topicIndex - 1, topicPosts.length - 4));
@@ -78,56 +100,25 @@ export default async function ArticlePage({ params }) {
   const url = `${SITE_URL}/blogs/${post.slug}`;
   const dates = articleDates(post);
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": `${SITE_URL}#organization`, name: "Aryan Gold Buyers", url: SITE_URL },
-    { "@type": "Article", "@id": `${url}#article`, datePublished: dates.publishedTime, dateModified: dates.modifiedTime, headline: post.title, description: post.description, mainEntityOfPage: url, image: new URL(blogImage(post, images), SITE_URL).href, publisher: { "@id": `${SITE_URL}#organization` }, author: { "@type": "Organization", name: "Aryan Gold Buyers", url: `${SITE_URL}/about-us` }, articleSection: post.category, inLanguage: "en-IN" },
+    { "@type": "Article", "@id": `${url}#article`, datePublished: dates.publishedTime, dateModified: dates.modifiedTime, headline: post.title, description: articleSeoDescriptions[post.slug] ?? post.description, mainEntityOfPage: url, ...(image ? { image: new URL(image, SITE_URL).href } : {}), publisher: { "@id": `${SITE_URL}#organization` }, author: { "@type": "Organization", name: "Aryan Gold Buyers", url: `${SITE_URL}/about-us` }, articleSection: post.category, inLanguage: "en-IN" },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE_URL}/blogs` }, { "@type": "ListItem", position: 3, name: post.title, item: url }] },
   ] };
-  return <div className={styles.page}><div className={styles.articleShell}>
+  const article = {
+    id: post.id, slug: post.slug, title: post.title, category: post.category,
+    quickAnswer: post.quickAnswer, excerpt: post.excerpt, readMinutes: post.readMinutes,
+    headings: post.headings.slice(0, 18), imageAlt: post.imageAlt,
+    imageCreditUrl: post.imageCreditUrl, html: formatBlogArticle(post.html),
+  };
+  return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
-    <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blogs">Journal</Link><span>/</span><span aria-current="page">{post.category}</span></nav>
-    <div className={styles.articleLayout}>
-      <aside className={styles.toc}><span className={styles.eyebrow}>IN THIS ARTICLE</span><nav aria-label="Table of contents">{post.headings.slice(0, 18).map(heading => <a href={`#${heading.id}`} key={heading.id}>{heading.title}</a>)}<a href="#article-next-step">Your next step</a></nav><Link className={styles.back} href="/blogs">← Back to the journal</Link></aside>
-      <div className={styles.articleCenter}>
-        <article className={styles.article}>
-          <span className={styles.eyebrow}>{post.category}</span><h1>{post.title}</h1><p className={styles.standfirst}>{post.quickAnswer ?? post.excerpt}</p>
-          {post.slug === "sell-gold-in-bangalore" && (
-            <nav aria-label="Plan a Bengaluru branch visit">
-              <p>Choose a branch for directions and opening hours: <Link href="/branches/karnataka/bengaluru/head-office">Jalahalli head office</Link>, <Link href="/branches/karnataka/bengaluru/jayanagar">Jayanagar</Link>, or <Link href="/branches/karnataka/bengaluru/vijayanagar">Vijayanagar</Link>.</p>
-              <p><Link href="/documents">Check what to bring</Link> · <Link href="/services/sell-gold">Request a gold valuation</Link></p>
-            </nav>
-          )}
-          {post.slug === "sell-gold-in-chennai" && (
-            <nav aria-label="Plan a Chennai branch visit">
-              <p><Link href="/branches/tamil-nadu/chennai/t-nagar">T. Nagar hours and directions</Link> · <Link href="/documents">Check what to bring</Link></p>
-              <p><Link href="/gold-rate">Check published gold rates</Link> · <Link href="/services/sell-gold">Request a gold valuation</Link></p>
-            </nav>
-          )}
-          {post.slug === "live-chennai-gold-rate" && (
-            <nav aria-label="Check rates and plan a Chennai visit">
-              <p><Link href="/gold-rate">Check the latest 22K and 24K rates</Link> · <Link href="/branches/tamil-nadu/chennai/t-nagar">T. Nagar hours and directions</Link></p>
-              <p><Link href="/blogs/sell-gold-in-chennai">Read the Chennai selling checklist</Link></p>
-            </nav>
-          )}
-          {post.slug === "22-karat-gold" && <p><Link href="/gold-rate">Check today’s 22K rate per gram</Link></p>}
-          {post.quickAnswer && <p><Link href="/gold-rate-calculation">Estimate your gold value in grams or pavan</Link></p>}{post.slug === "tola-to-gram-converter" && <TolaConverter />}<div className={styles.byline}><span>Published by <Link href="/about-us" rel="author">Aryan Gold Buyers</Link></span>{dates.publishedTime && <span>Published <time dateTime={dates.publishedTime}>{new Date(dates.publishedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}{dates.modifiedTime && <span>Updated <time dateTime={dates.modifiedTime}>{new Date(dates.modifiedTime).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</time></span>}<span>{post.readMinutes} min read</span></div>
-          {post.slug === "how-to-release-pledged-gold" && <div className={styles.prose}>
-            <PledgedGoldChecklist />
-            <h2>Can you sell pledged gold?</h2>
-            <p>Once your lender releases the jewellery, you can ask for a gold valuation and decide whether to sell. If you need help before the release, check your lender’s payoff amount and ask our team about eligibility and the terms of assistance.</p>
-            <p>Need help with gold loan closure in Bengaluru? <Link href="/services/release-pledged-gold">Request pledged-gold release assistance</Link> for eligible bank or NBFC pledges.</p>
-          </div>}
-          <figure className={styles.articleCover}><div className={styles.heroImage}><BlogImage src={blogImage(post, images)} alt={post.imageAlt ?? post.title} sizes="(max-width: 800px) 90vw, (max-width: 1200px) 65vw, 55vw" hero /></div>
-          {post.imageCreditUrl && <figcaption><a href={post.imageCreditUrl}>Illustrative photo via Pexels</a></figcaption>}
-          </figure>
-          <p className={styles.rateNote}>Rates and calculations in this guide are illustrative. <Link href="/gold-rate">Check our published rates</Link> and confirm your offer after physical evaluation.</p>
-          <div className={styles.prose} dangerouslySetInnerHTML={{ __html: formatBlogArticle(post.html) }} />
-          {resource && post.slug !== "how-to-release-pledged-gold" && <p className={styles.rateNote}><Link href={resource[0]}>{resource[1]}</Link>.</p>}
-          {localBranch && <p className={styles.rateNote}><Link href={localBranch[0]}>{localBranch[1]}</Link>.</p>}
-          <section id="article-next-step" className={styles.articleCta}><span className={styles.eyebrow}>YOUR NEXT STEP</span><h2>Let’s talk about<br />your gold.</h2><p>Get a personal valuation and understand your offer before deciding to sell.</p><div><a href="tel:+919117125555">Call +91 9117 125 555 ↗</a><Link href="/branches">Find a branch →</Link></div></section>
-        </article>
-        {related.length > 0 && <section className={styles.related}><span className={styles.eyebrow}>CONTINUE READING</span><h2>More guides on {post.category.toLowerCase()}</h2><ul className={styles.relatedLinks}>{related.map(item => <li key={item.slug}><Link href={`/blogs/${item.slug}`}>{item.title}</Link></li>)}</ul></section>}
-      </div>
-      <div className={styles.valuation}><ServiceForm service="sell-gold" blogId={post.id} /></div>
-    </div>
-  </div></div>;
+    <ArticleContent
+      post={article}
+      image={image}
+      related={related.map(({ slug, title }) => ({ slug, title }))}
+      resource={resource}
+      localBranch={localBranch}
+      dates={dates}
+      weightEstimate={<WeightRateEstimate slug={post.slug} />}
+    />
+  </>;
 }

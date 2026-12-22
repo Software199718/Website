@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { branchVisitContent } from "@/lib/branch-visit-content.mjs";
 import BusinessSchema from "@/app/BusinessSchema";
 import { SITE_URL, jsonLd } from "@/lib/site-seo.mjs";
 import { cache } from "react";
@@ -37,12 +39,23 @@ export async function generateMetadata({ params }) {
 export default async function BranchDetailPage({ params }) {
   const branch = await resolveBranch(params);
   const path = branchPath(branch);
+  const cityKey = ["bangalore", "bengaluru"].includes(branch.city.toLowerCase()) ? "bengaluru" : branch.city.toLowerCase();
   const { name, area, city, state, pincode, address, timings, branchId, slug, image, latitude, longitude } = branch;
+  const visitContent = branchVisitContent[slug];
   const publicDetails = { name, area, city, state, pincode, address, timings, branchId, slug, image, latitude, longitude };
 
   return <>
     <BusinessSchema branch={{ ...branch, path: path }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{ "@type":"ListItem",position:1,name:"Home",item:SITE_URL},{"@type":"ListItem",position:2,name:"Branches",item:SITE_URL+"/branches"},{"@type":"ListItem",position:3,name:branch.name,item:SITE_URL+path}]})}} />
     <BranchDetail branch={publicDetails} path={path} />
+    <section className="section" aria-labelledby="branch-valuation-visit">
+      <div className="container">
+        <h2 id="branch-valuation-visit">Before your {branch.area} valuation</h2>
+        <p>Use the directions and opening hours on this page to plan your visit to {branch.area}, {branch.city}. Bring the items you want assessed and check the <Link href="/documents">document list</Link> before travelling. If the gold is still with a lender, call about <Link href="/services/release-pledged-gold">pledged-gold assistance</Link> first and have the lender’s latest payoff amount ready.</p>
+        {["bengaluru", "chennai", "hosur"].includes(cityKey) && <p><Link href={"/sell-gold-" + cityKey}>Compare gold buying locations in {branch.city}</Link> · <Link href={"/gold-rate/" + cityKey}>Check published gold rates in {branch.city}</Link> · <Link href="/blogs/gold-buyers-open-on-sunday-check-before-visit">Planning a weekend visit?</Link></p>}
+        {visitContent && <><h3>{visitContent[0]}</h3><p>{visitContent[1]} <Link href={"/blogs/" + visitContent[2]}>Read our local gold-selling guide.</Link></p></>}
+        <p>If you bring more than one item, ask for the tested purity, measured gold weight and rate used for each piece. Point out detachable parts and stones so the evaluator can explain how they affect the offer. Check the <Link href="/gold-rate">published rates</Link> before the visit if you want a starting point for comparing quotes.</p>
+      </div>
+    </section>
   </>;
 }

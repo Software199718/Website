@@ -1,0 +1,89 @@
+.page {
+  --city-teal: #006a64;
+  --city-cream: #faf7f0;
+  --city-gold: #ffd35c;
+  --city-copy: #405d57;
+  background: var(--city-cream);
+  color: var(--city-teal);
+  font-family: var(--font-aryan-body), Arial, sans-serif;
+}
+.page h1, .page h2 {
+  color: var(--city-teal);
+  font-family: var(--font-aryan-display), Georgia, serif;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.13;
+}
+.page h1 { font-size: clamp(40px, 5.2vw, 76px); margin: 0 0 24px; }
+.page h2 { font-size: clamp(30px, 3.6vw, 52px); margin: 0 0 18px; }
+.page p { color: var(--city-copy); font-size: 16px; line-height: 1.75; }
+.hero { padding: 30px 0 65px; background: var(--city-cream); }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #536e68; font-size: 13px; margin-bottom: 30px; }
+.breadcrumb a:hover { text-decoration: underline; }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; }
+.heroCopy { min-width: 0; padding: 15px 0; }
+.heroCopy h1 span { display: inline; color: #006a64; }
+.heroCopy > p { font-size: clamp(16px, 1.45vw, 19px); max-width: 590px; margin-bottom: 26px; }
+.heroImage { position: relative; overflow: hidden; min-width: 0; width: 100%; background: #efe8d8; border-radius: 20px; }
+.heroImage img { display: block; width: 100%; height: auto; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.page .actions :global(.btn), .branchActions :global(.btn) { font-size: 14px; min-height: 48px; }
+.page .actions :global(.btn-gold) { background: linear-gradient(135deg, #ffe17b, #ffc73b); color: #163f35; border-color: #e9b52e; }
+.page .actions :global(.btn-outline), .branchActions :global(.btn-outline) { color: var(--city-teal); border-color: #d9b75a; }
+.trust { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.trust li { font-size: 13px; font-weight: 700; color: var(--city-teal); display: flex; align-items: center; gap: 7px; }
+.trust li::before { content: "✓"; width: 21px; height: 21px; flex: none; display: grid; place-items: center; color: #006a64; background: #f9e6a7; border-radius: 50%; font-size: 12px; }
+.rates { padding: 48px 0 52px; background: #fffdf8; border-block: 1px solid #e8dfcf; }
+.rateHeader { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 23px; }
+.rateHeader h2 { font-size: clamp(29px, 3vw, 45px); margin-bottom: 7px; }
+.rateHeader p { margin: 0; }
+.rateGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rateCard { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 25px 14px; border-radius: 16px; border: 1px solid #e2c46b; background: #faf7f0; text-align: center; }
+.rateCard span { font-size: 15px; font-weight: 750; }
+.rateCard strong { font-size: clamp(27px, 3vw, 43px); color: var(--city-teal); line-height: 1.3; overflow-wrap: anywhere; }
+.rateCard small { color: var(--city-copy); font-size: 13px; }
+.rateNote { margin-top: 16px; }
+.rateNote p { font-size: 13px; line-height: 1.6; margin: 0; }
+.branches { padding: 62px 0 !important; scroll-margin-top: 100px; background: #fff !important; }
+.sectionHeading { text-align: center; max-width: 840px; margin: 0 auto 32px; }
+.sectionHeading p { margin-bottom: 0; }
+.sectionHeading h2 span { color: #006a64; }
+.branchGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.branchGrid:has(> :only-child) { grid-template-columns: minmax(0, 460px); justify-content: center; }
+.branchActions { margin: 30px 0 0; text-align: center; }
+.valuation { background: var(--city-cream); padding: 65px 0; scroll-margin-top: 100px; }
+.valuationGrid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 42px; align-items: start; }
+.valuationCopy { min-width: 0; }
+.valuationCopy > p a, .faqList a { text-decoration: underline; text-underline-offset: 3px; color: var(--city-teal); font-weight: 700; }
+.serviceLinks { display: grid; gap: 12px; margin: 27px 0; }
+.serviceLinks > a { display: flex; flex-direction: column; gap: 4px; padding: 19px 23px; background: #fffdf8; border: 1px solid #e8dfcf; border-radius: 12px; }
+.serviceLinks > a:hover { border-color: #c6a34b; }
+.serviceLinks strong { color: var(--city-teal); font-size: 18px; }
+.serviceLinks span { color: var(--city-copy); font-size: 14px; }
+.faqSection { background: #fffdf8; padding: 62px 0 70px; }
+.faqList { max-width: 840px; margin: 0 auto; border-top: 1px solid #e3ded3; }
+.faqList details { padding: 22px 0; border-bottom: 1px solid #e3ded3; }
+.faqList summary { font-size: 18px; cursor: pointer; font-weight: 750; color: var(--city-teal); }
+.faqList p { margin: 12px 0 0; }
+.localLanguage { max-width: 840px; margin: 37px auto 0; padding: 27px; border: 1px solid #e8dfcf; border-radius: 16px; background: var(--city-cream); }
+.localLanguage h2 { font-size: clamp(20px, 2.5vw, 29px); font-family: var(--font-aryan-body), Arial, sans-serif; letter-spacing: 0; }
+.localLanguage p { margin-bottom: 24px; }
+@media (max-width: 1000px) { .branchGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .heroGrid, .valuationGrid { grid-template-columns: 1fr; gap: 24px; }
+  .hero { padding: 20px 0 40px; }
+  .heroCopy { padding: 0; }
+  .rateHeader { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .rates, .branches, .valuation, .faqSection { padding-block: 40px !important; }
+  .rateGrid { gap: 10px; }
+  .rateCard { padding: 18px 6px; }
+  .rateCard strong { font-size: clamp(20px, 5.5vw, 32px); }
+  .rateCard span { font-size: 13px; }
+}
+@media (max-width: 540px) {
+  .actions { align-items: stretch; flex-direction: column; }
+  .branchGrid { grid-template-columns: minmax(0, 1fr); }
+  .localLanguage { padding: 20px; }
+  .trust { gap: 10px 15px; margin-top: 24px; }
+  .rateCard strong { font-size: clamp(17px, 5.2vw, 26px); }
+}

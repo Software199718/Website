@@ -1,6 +1,6 @@
 import { BLOG_PAGE_SIZE } from "@/lib/seo-indexing.mjs";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { publishedBlogs, blogImages, blogImage } from "@/lib/blogs";
 import BlogCard from "./BlogCard";
 import styles from "./blogs.module.css";
@@ -28,6 +28,17 @@ export default async function BlogsPage({ searchParams }) {
   const pages = Math.max(1, Math.ceil(filtered.length / BLOG_PAGE_SIZE));
   const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
   if (page > pages) notFound();
+  if (typeof query.page === "string" && /^\d+$/.test(query.page) && (page === 1 || query.page !== String(page))) {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(query)) {
+      if (key === "page") continue;
+      for (const item of Array.isArray(value) ? value : [value]) {
+        if (typeof item === "string") params.append(key, item);
+      }
+    }
+    if (page > 1) params.set("page", String(page));
+    permanentRedirect(params.size ? `/blogs?${params}` : "/blogs");
+  }
   if (!posts.length) return <div className={styles.page}><div className={styles.shell}>
     <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Journal</span></nav>
     <header className={styles.intro}><div><h1>Gold guides &amp; insights</h1><p>What to check before getting your jewellery valued or selling it.</p></div></header>
@@ -61,6 +72,7 @@ export default async function BlogsPage({ searchParams }) {
       <Link href="/blogs/gold-weight-conversion-chart">Gold weight conversion chart</Link>
       <Link href="/blogs/tola-to-gram-converter">Tola to gram converter</Link>
       <Link href="/blogs/how-to-release-pledged-gold">How to release pledged gold</Link>
+      <Link href="/blogs/sovereign-gold-bond">Sovereign gold bond redemption guide</Link>
     </nav>}
     <div className={styles.filters}>
       <form action="/blogs" className={styles.search}>
@@ -91,5 +103,9 @@ export default async function BlogsPage({ searchParams }) {
         {page === 1 && !category && !search && pages > 2 && <Link href={href(pages)}>Last page</Link>}
       </nav>}
     </section>
+    {page === 1 && !category && !search && <section className={styles.intro} aria-labelledby="journal-reading-guide"><div><h2 id="journal-reading-guide">Choose a gold guide for your question</h2>
+      <p>If you have jewellery you are considering selling, start with the <Link href="/blogs/sell-gold-in-bangalore">Bengaluru selling guide</Link> or the <Link href="/blogs/sell-gold-in-chennai">Chennai guide</Link>. These articles help you prepare for a branch visit and discuss the offer. If you already have a quotation, look for the articles on measured gold weight, different purity readings and comparing quotes. Keep the item weight and karat separate from the amount you expect to be paid.</p>
+      <p>For questions about converting a weight on a bill, our <Link href="/blogs/gold-weight-conversion-chart">gold weight conversion chart</Link> explains common units, and the <Link href="/blogs/tola-to-gram-converter">tola converter</Link> calculates grams. After converting, use our <Link href="/gold-rate-calculation">gold value calculator</Link> for an indicative estimate. A weight conversion cannot tell you an item’s tested purity or eligible weight, so confirm both during evaluation.</p>
+      <p>If the jewellery is pledged, read the <Link href="/blogs/how-to-release-pledged-gold">pledged gold release guide</Link> and find out which closure details and documents you need to discuss with your lender before arranging a valuation. For personal valuation enquiries, check our <Link href="/documents">document checklist</Link> and choose a branch through the <Link href="/branch-locator">branch locator</Link>. Search the journal above for a specific jewellery type, purity grade, gold rate or local guide. You can combine a topic with a search term, for example searching for a bracelet in the Selling gold category or searching for pavan in Gold weights. Open the article that matches your question and follow the links to the relevant service or calculator. Check the publication date and current reference rates when comparing examples that use illustrative prices.</p></div></section>}
   </div></div>;
 }

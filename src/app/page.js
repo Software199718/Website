@@ -1,3 +1,7 @@
+import ExperienceSection from "./ExperienceSection";
+import PaymentSection from "./PaymentSection";
+import StorySection from "./StorySection";
+import SiteFooter from "./SiteFooter";
 import { getPublicBranches } from "@/lib/public-branches";
 import { getPublishedRates } from "@/lib/published-rates";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
@@ -79,7 +83,14 @@ fbq('trackSingle', '2194327534459621', 'PageView');
         />
       </noscript>
       <div className={`${bodyFont.variable} ${displayFont.variable}`}>
-        <GoldHomepage initialBranches={branches} initialPublication={publication} />
+        <GoldHomepage
+          initialBranches={branches}
+          initialPublication={publication}
+          experience={<ExperienceSection />}
+          payment={<PaymentSection />}
+          story={<StorySection />}
+          footer={<SiteFooter homePage />}
+        />
       </div>
     </>
   );

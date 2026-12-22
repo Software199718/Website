@@ -20,7 +20,7 @@ export default function GoldRateSection({ rates, live, rateStatus, loading, fetc
         </div>
         <div className="rate-meta">
           <span><b>Note:</b> Online rates are indicative. Final purchase value is determined after physical evaluation and verification.</span>
-          <span id="rate-status">{rateStatus}</span>
+          {rateStatus && <span id="rate-status">{rateStatus}</span>}
           {!standalone && <a className="text-button" href="/gold-rate">See all published gold rates</a>}
           <button id="refresh-rates" disabled={loading} onClick={() => fetchRates()} className="text-button" type="button">Refresh rates</button>
         </div>

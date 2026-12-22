@@ -21,11 +21,6 @@
       else start();
     }, 1800);
   };
-  const deferUntilLoad = ["/", "/services/sell-gold", "/services/doorstep-valuation"];
-  if (!deferUntilLoad.includes(location.pathname)) {
-    start();
-    return;
-  }
   document.addEventListener("pointerdown", start, {capture: true, passive: true});
   document.addEventListener("keydown", start, {capture: true, passive: true});
   if (document.readyState === "complete") schedule();

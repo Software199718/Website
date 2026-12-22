@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-*/
 /out/
 
 # production
@@ -46,3 +47,4 @@ next-env.d.ts
 /data/blogs/source/website/
 /data/blogs/source/sample.html
 /uploads/blogs/
+/uploads/branches/

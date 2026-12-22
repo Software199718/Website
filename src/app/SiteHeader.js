@@ -50,13 +50,13 @@ export default function SiteHeader({ progressRef }) {
           ].map(([href, label]) => (
             ["/gold-rate", "/services"].includes(href) ? <div key={href} className={styles.dropdown} onPointerEnter={(event) => { if (event.pointerType === "mouse" && !menuOpen) setOpenSubmenu(href); }} onPointerLeave={(event) => { if (event.pointerType === "mouse" && !menuOpen && !event.currentTarget.contains(document.activeElement)) setOpenSubmenu(null); }} onBlur={(event) => { if (!menuOpen && !event.currentTarget.contains(event.relatedTarget)) setOpenSubmenu(null); }}>
               <div className={styles.parentLink}>
-                <Link href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+                <Link prefetch={false} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
                 <button type="button" aria-label={`${label} submenu`} aria-expanded={openSubmenu === href} aria-controls={`${href.slice(1)}-submenu`} onClick={() => setOpenSubmenu((open) => open === href ? null : href)}><span aria-hidden="true">⌄</span></button>
               </div>
               <div id={`${href.slice(1)}-submenu`} className={styles.submenu} hidden={openSubmenu !== href}>
-                {(href === "/services" ? Object.entries(SERVICE_PAGES).map(([slug, service]) => [`/services/${slug}`, service.title]) : [["/gold-rate-calculation", "Gold Rate Calculation"]]).map(([url, title]) => <Link key={url} href={url} aria-current={pathname === url ? "page" : undefined}>{title}</Link>)}
+                {(href === "/services" ? Object.entries(SERVICE_PAGES).map(([slug, service]) => [`/services/${slug}`, service.title]) : [["/gold-rate-calculation", "Gold Rate Calculation"]]).map(([url, title]) => <Link prefetch={false} key={url} href={url} aria-current={pathname === url ? "page" : undefined}>{title}</Link>)}
               </div>
-            </div> : <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+            </div> : <Link prefetch={false} key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
           ))}
           <a className={`btn btn-gold ${styles.mobileCta}`} href={`${home}#booking`}>
             Get Free Gold Valuation <span aria-hidden="true">→</span>

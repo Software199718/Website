@@ -6,6 +6,7 @@ import BusinessSchema from "./BusinessSchema";
 
 export const metadata = {
   metadataBase: new URL("https://aryangoldbuyers.com"),
+  verification: { other: { "wc-blog-verification": "86f4b8c480e19dbaed77a61e377877cd53d56996dffd3c50" } },
   title: "Aryan Gold Buyers",
   description: "Gold buying and valuation services from Aryan Gold Buyers.",
 };

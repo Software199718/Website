@@ -34,7 +34,7 @@ export default function CalculatorPage() {
         setRates(nextRates);
         const publication = publishedRateStatus(data.updatedAt);
         setLive(publication.fresh);
-        setStatus(publication.label);
+        setStatus("");
       } catch {
         if (disposed || controller !== request) return;
         setRates(FALLBACK_RATES);
@@ -57,7 +57,7 @@ export default function CalculatorPage() {
     <div className="aryan-home" data-theme="light">
       <SiteHeader calculatorPage />
       <main>
-        {!live && <p role="status">{status}</p>}
+        {!live && status && <p role="status">{status}</p>}
         <GoldCalculator rates={rates} live={live} standalone />
         <section className="container" aria-labelledby="calculator-units">
           <h2 id="calculator-units">Convert jewellery weight before estimating value</h2>

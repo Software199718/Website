@@ -20,7 +20,8 @@ export async function getPageSeoMetadata(route, fallback) {
   const result = { ...fallback };
   const legacyTitles = ["Aryan Gold Buyers", "Aryan Gold | Sell Gold for Instant Cash", "Branches | Aryan Gold Buyers", "About Us | Aryan Gold Buyers", "Services | Aryan Gold Buyers", "Gold Rate | Aryan Gold Buyers"];
   const legacySellGoldTitle = route === "/services/sell-gold" && page?.meta_title === "Sell Gold | Aryan Gold Buyers";
-  if (page?.meta_title && !legacySellGoldTitle && !legacyTitles.includes(page.meta_title)) result.title = page.meta_title;
+  const legacyServiceTitle = (route === "/services/release-pledged-gold" && page?.meta_title === "Pledged Gold Release in Bengaluru | Aryan Gold Buyers") || (route === "/services/doorstep-valuation" && page?.meta_title === "Doorstep Valuation | Aryan Gold Buyers");
+  if (page?.meta_title && !legacySellGoldTitle && !legacyServiceTitle && !legacyTitles.includes(page.meta_title)) result.title = page.meta_title;
   if (page?.meta_description && page.meta_description !== "Aryan Gold Buyers offers gold valuation, cash for gold and pledged gold release services." && !/^Aryan Gold . cash for gold, pledged gold release and doorstep valuation services\.$/.test(page.meta_description)) result.description = page.meta_description;
   if (value("focus_keywords")) result.keywords = value("focus_keywords");
   if (page?.canonical_url) result.alternates = { ...fallback.alternates, canonical: canonicalUrl(page.canonical_url) };

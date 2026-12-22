@@ -198,3 +198,9 @@
   .aryan-home #hero .hero-actions { margin-block: 20px 24px; }
   .aryan-home #hero .trust-row { gap: 16px; }
 }
+
+/* Keep the hero's layered decoration inexpensive on smaller screens. */
+@media (max-width: 800px) {
+  .aryan-home #hero .hero-gold-pile { filter: none; }
+  .aryan-home #hero .hero-mandala { mask-image: none; opacity: .11; }
+}

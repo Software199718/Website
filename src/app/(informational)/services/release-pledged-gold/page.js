@@ -4,7 +4,7 @@ import ServicePage from "../ServicePage";
 import { getPageSeoMetadata } from "@/lib/seo-metadata";
 
 export async function generateMetadata() {
-  return getPageSeoMetadata("/services/release-pledged-gold", { title: "Pledged Gold Release in Bengaluru | Aryan Gold Buyers", description: "Need help releasing gold pledged with a bank or NBFC in Bengaluru? Ask Aryan Gold Buyers about gold loan closure, required documents and eligibility." });
+  return getPageSeoMetadata("/services/release-pledged-gold", { title: "Release Pledged Gold | Gold Loan Closure Help | Aryan", description: "Need help releasing gold pledged with a bank or NBFC in Bengaluru? Ask Aryan Gold Buyers about gold loan closure, required documents and eligibility." });
 }
 
 export default function Page() {
@@ -16,6 +16,7 @@ export default function Page() {
       <p>The amount needed to close a loan and a later offer for the jewellery are separate figures. Ask the lender for the first figure and request a valuation once the jewellery can be weighed and tested for the second.</p>
     </section>
     <p>Read the <Link href="/blogs/how-to-release-pledged-gold">pledged-gold collection guide</Link> and use the <Link href="/blogs/pledged-gold-lender-closure-quote-checklist">lender closure quote checklist</Link> to prepare your questions.</p>
+    <p>See our <Link href="/blogs/pledged-gold-release-chennai-t-nagar">Chennai pledged gold release guide</Link> and <Link href="/blogs/gold-loan-takeover-vs-pledged-gold-release">gold loan takeover versus release guide</Link>.</p>
     <PledgedGoldChecklist />
     <section>
       <h2>Planning to sell pledged gold in Bangalore?</h2>

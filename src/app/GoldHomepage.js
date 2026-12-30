@@ -222,8 +222,8 @@ export default function GoldHomepage({
   <SiteHeader progressRef={scrollProgress} />
 
   <main>
-    <GoldHeroBanner valuationHref="#banner-form" branchesHref="/branch-locator">
-        <form className="banner-form" id="banner-form" aria-labelledby="banner-form-title" aria-busy={submitting.banner} onSubmit={(event) => submitContact(event, "banner")}>
+    <GoldHeroBanner valuationHref="#banner-form" branchesHref="/branches#branch-map">
+        <form className="banner-form" id="banner-form" aria-labelledby="banner-form-title" aria-busy={submitting.banner} onSubmit={(event) => submitContact(event, "banner")} data-clarity-mask="true">
           <span className="banner-form-kicker">FREE GOLD VALUATION</span>
           <h2 id="banner-form-title">Know your gold’s worth.</h2>
           <fieldset className="banner-visit-choice">
@@ -375,7 +375,7 @@ export default function GoldHomepage({
     <section className="section" aria-labelledby="nearby-valuation-title">
       <div className="container">
         <h2 id="nearby-valuation-title">Finding a gold buyer near you</h2>
-        <p>Explore <a href="/sell-gold-bengaluru">gold buyers in Bengaluru</a>, <a href="/sell-gold-chennai">gold buyers in Chennai</a> or <a href="/sell-gold-hosur">gold buyers in Hosur</a>. Start with your neighbourhood or PIN code in the <a href="/branch-locator">Aryan Gold Buyers branch locator</a>. Open the branch page to check its address and opening hours. This is especially helpful if you are comparing locations in Bengaluru, Chennai or Hosur. If travelling is difficult, <a href="/services/doorstep-valuation">request a doorstep valuation</a> and wait for the team to confirm coverage for your PIN code and the appointment time.</p>
+        <p>Explore <a href="/sell-gold-bengaluru">gold buyers in Bengaluru</a>, <a href="/sell-gold-chennai">gold buyers in Chennai</a> or <a href="/sell-gold-hosur">gold buyers in Hosur</a>. Start with your neighbourhood or PIN code in the <a href="/branches#branch-map">Aryan Gold Buyers branch locator</a>. Open the branch page to check its address and opening hours. This is especially helpful if you are comparing locations in Bengaluru, Chennai or Hosur. If travelling is difficult, <a href="/services/doorstep-valuation">request a doorstep valuation</a> and wait for the team to confirm coverage for your PIN code and the appointment time.</p>
         <h3>Choose the closest location for the service you need</h3>
         <p>If you are searching for a gold buyer in north-west Bengaluru, check the Jalahalli head office and T. Dasarahalli addresses. Customers in central or south Bengaluru can compare the Malleswaram, Jayanagar and Bommanahalli listings. For a trip from west Bengaluru, open the Vijayanagar or Kengeri branch listing and check the route. The Chennai and Hosur city pages show their local branch details. If you need help choosing an appointment, call our team with your neighbourhood and the type of gold you want assessed. You can ask about valuables in your possession, a pledge held by a lender or an at-home valuation enquiry.</p>
         <h3>What to compare when you get more than one quote</h3>
@@ -408,11 +408,11 @@ export default function GoldHomepage({
             <span className="kicker light">FREE GOLD VALUATION</span>
             <h2>{bookingIsDoorstep ? "Gold valuation at your doorstep" : "Visit an Aryan Gold Buyers branch"}</h2>
             <p>{bookingIsDoorstep ? "Tell us your area and we’ll confirm whether a home visit is available. Review the weight, purity and offer before deciding whether to sell." : "Bring your jewellery for a valuation. Our team will explain the tested purity, weight and offer before you decide."}</p>
-            {bookingIsDoorstep ? <a href="/services/doorstep-valuation">How doorstep valuation works →</a> : <a href="/branch-locator">Find a branch near you →</a>}
+            {bookingIsDoorstep ? <a href="/services/doorstep-valuation">How doorstep valuation works →</a> : <a href="/branches#branch-map">Find a branch near you →</a>}
           </div>
         </div>
 
-        <form className="form-card reveal delay-1" id="booking-form" aria-busy={submitting.booking} onSubmit={(event) => submitContact(event, "booking")}>
+        <form className="form-card reveal delay-1" id="booking-form" aria-busy={submitting.booking} onSubmit={(event) => submitContact(event, "booking")} data-clarity-mask="true">
           <div className="booking-form-intro">
             <div>
               <span className="booking-form-kicker">YOUR APPOINTMENT</span>

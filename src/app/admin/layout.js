@@ -11,5 +11,5 @@ export const metadata = {
 };
 
 export default function AdminLayout({ children }) {
-  return <div className={`${styles.theme} ${bodyFont.variable} ${displayFont.variable}`}>{children}</div>;
+  return <div className={`${styles.theme} ${bodyFont.variable} ${displayFont.variable}`} data-clarity-mask="true">{children}</div>;
 }

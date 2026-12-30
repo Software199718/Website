@@ -48,3 +48,8 @@ next-env.d.ts
 /data/blogs/source/sample.html
 /uploads/blogs/
 /uploads/branches/
+
+# Keep runtime data and local database exports out of this code repository.
+/database.sql
+/output/
+/uploads/

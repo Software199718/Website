@@ -31,3 +31,16 @@ export function branchMapLink(branch) {
   }
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branchMapQuery(branch))}`;
 }
+
+export function branchSchemaGeo(branch) {
+  if (branch.latitude == null || branch.longitude == null) return undefined;
+  const latitude = Number(branch.latitude);
+  const longitude = Number(branch.longitude);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return undefined;
+  const map = new URL(branchMapLink(branch));
+  const query = map.searchParams.get("q") || map.searchParams.get("query");
+  const coords = query?.match(/^(-?[\d.]+),(-?[\d.]+)$/);
+  if (coords && (Math.abs(latitude - Number(coords[1])) > 0.00001 ||
+      Math.abs(longitude - Number(coords[2])) > 0.00001)) return undefined;
+  return { "@type": "GeoCoordinates", latitude, longitude };
+}

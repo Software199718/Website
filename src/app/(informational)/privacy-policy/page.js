@@ -8,14 +8,14 @@ export async function generateMetadata() {
 export default function PrivacyPolicyPage() {
   return <section className={styles.page}>
     <div className={styles.inner}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@context": "https://schema.org", "@type": "WebPage", name: "Aryan Gold Buyers Privacy Policy", url: `${SITE_URL}/privacy-policy`, dateModified: "2026-12-16", publisher: { "@id": `${SITE_URL}#organization` } }) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ "@context": "https://schema.org", "@type": "WebPage", name: "Aryan Gold Buyers Privacy Policy", url: `${SITE_URL}/privacy-policy`, dateModified: "2026-12-25", publisher: { "@id": `${SITE_URL}#organization` } }) }} />
       <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Privacy Policy</span></nav>
       <header className={styles.hero}>
         <div>
           <span className={styles.eyebrow}>ARYAN GOLD BUYERS · PRIVACY &amp; TRUST</span>
           <h1>Your privacy.<br /><em>Our responsibility.</em></h1>
           <p>A clear look at how we handle your information, from your first enquiry to your gold transaction.</p>
-          <div className={styles.heroMeta}>Privacy Policy <span aria-hidden="true">/</span> Updated December 16, 2026</div>
+          <div className={styles.heroMeta}>Privacy Policy <span aria-hidden="true">/</span> Updated December 25, 2026</div>
         </div>
         <div className={styles.heroMark} aria-hidden="true">
           <svg viewBox="0 0 100 110" fill="none"><path d="M50 7 87 22v30c0 24-16 41-37 51C29 93 13 76 13 52V22L50 7Z" stroke="currentColor" strokeWidth="1.5"/><rect x="32" y="47" width="36" height="29" rx="5" stroke="currentColor" strokeWidth="2"/><path d="M40 47v-9a10 10 0 0 1 20 0v9M50 58v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
@@ -70,6 +70,12 @@ export default function PrivacyPolicyPage() {
                 process device identifiers and browsing activity under their own privacy policies. You can manage
                 cookies in your browser and advertising preferences through the relevant provider. Disabling cookies
                 may affect some website features.
+            </p>
+            <p>
+                We also use Microsoft Clarity to understand how visitors use pages through heatmaps and session
+                recordings. Clarity masks information entered in form fields by default. We also mark enquiry forms and
+                internal admin pages for masking. Other visible page content may appear in recordings, so please do not
+                enter identity or banking details into general enquiry fields.
             </p>
 
             <h2 id="policy-4" className={styles.sectionTitle}><span>04</span>Information Sharing</h2>

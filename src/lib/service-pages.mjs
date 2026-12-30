@@ -2,8 +2,8 @@ export const SERVICE_PAGES = {
   "sell-gold": {
     title: "Sell Gold", image: "/service-sell-gold.webp",
     alt: "Gold necklace and earrings on emerald velvet", button: "Request Gold Valuation",
-    description: "Looking to sell gold for cash or find gold buyers near you? Sell eligible old gold jewellery at Aryan Gold Buyers in Bengaluru, Chennai or Hosur. Ask the branch about available payment methods. Bring chains, rings or other eligible pieces. If you have a gold coin, check with your branch before visiting. We explain the net gold weight, tested purity, offer and available payment method before you decide.",
-    points: ["Evaluation explained at every step", "Gold jewellery, coins and eligible gold articles", "Share your details for a call from our team"],
+    description: "Your gold offer depends on the net gold weight and the rate per gram for its tested purity. Bring your jewellery to Aryan Gold Buyers in Bengaluru, Chennai or Hosur. We explain the calculation and payment options before you decide whether to sell.",
+    points: ["Bring your chains, rings or other old gold jewellery", "Call ahead to check whether we accept your gold coin", "Request a free valuation callback"],
   },
   "release-pledged-gold": {
     title: "Release Pledged Gold", image: "/service-pledged-gold.webp",

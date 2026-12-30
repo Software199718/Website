@@ -1,0 +1,37 @@
+.page { --teal: #165d58; --ink: #21312f; min-height: 100vh; display: flex; flex-direction: column; background: #fffaf2; color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+.header { border-bottom: 1px solid #e9dfca; }
+.headerInner { width: min(100% - 48px, 1200px); min-height: 96px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; color: var(--teal); }
+.nav { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 38px); }
+.nav a, .footer a { color: inherit; text-decoration: none; }
+.nav a { font-size: 14px; font-weight: 700; }
+.nav a:hover, .footer a:hover { color: #9d741e; }
+.headerAction { padding: 13px 18px; border: 1px solid var(--teal); border-radius: 4px; color: var(--teal); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.headerAction:hover { background: var(--teal); color: white; }
+.main { position: relative; width: min(100% - 48px, 1200px); min-height: 570px; margin: auto; display: flex; align-items: center; overflow: hidden; padding: 70px 0; }
+.content { position: relative; z-index: 1; width: min(100%, 650px); }
+.eyebrow { color: #9d741e; font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+.eyebrow span { padding: 0 9px; font-size: 9px; }
+.code { margin: 20px 0 -20px; color: #e8d8ac; font-family: Georgia, serif; font-size: clamp(110px, 18vw, 210px); font-weight: 700; letter-spacing: -.08em; line-height: .95; }
+.content h1 { margin: 0 0 20px; color: var(--teal); font-family: Georgia, serif; font-size: clamp(38px, 5vw, 62px); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
+.description { max-width: 570px; margin: 0; color: #59615e; font-size: 17px; line-height: 1.7; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+.primary, .secondary { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 13px 20px; border-radius: 4px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.primary { border: 1px solid var(--teal); background: var(--teal); color: white; }
+.primary:hover { background: #0e4844; }
+.secondary { border: 1px solid #d0b365; background: transparent; color: var(--teal); }
+.secondary:hover { background: #f7ebcf; }
+.search { max-width: 450px; margin-top: 44px; }
+.search label { display: block; margin-bottom: 10px; color: var(--teal); font-size: 13px; font-weight: 700; }
+.searchControl { display: flex; min-height: 47px; border: 1px solid #cfc4a9; border-radius: 4px; background: white; }
+.searchControl:focus-within { outline: 2px solid #c99c41; outline-offset: 2px; }
+.searchControl input { min-width: 0; flex: 1; padding: 10px 14px; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; }
+.searchControl button { padding: 0 20px; border: 0; border-left: 1px solid #cfc4a9; background: #f6ecd2; color: var(--teal); font-weight: 700; cursor: pointer; }
+.decoration { position: absolute; right: -100px; top: 50%; width: 470px; height: 470px; transform: translateY(-50%); border: 1px solid #e7d9b8; border-radius: 50%; }
+.decoration span { position: absolute; inset: 35px; border: 1px solid #e7d9b8; border-radius: 50%; }
+.decoration span:nth-child(2) { inset: 95px; border-color: #d3af5a; }
+.decoration span:nth-child(3) { inset: 150px; border-color: #d3af5a; background: radial-gradient(circle, #e8cf91, transparent 65%); }
+.footer { min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px max(24px, calc((100vw - 1200px) / 2)); border-top: 1px solid #e9dfca; background: #f5efdf; color: var(--teal); font-size: 13px; }
+.footer p { margin: 0; }
+.footer div { display: flex; gap: 24px; font-weight: 700; }
+@media (max-width: 900px) { .nav { display: none; } .main { min-height: 580px; } .decoration { right: -260px; opacity: .55; } }
+@media (max-width: 600px) { .headerInner { width: min(100% - 32px, 1200px); min-height: 78px; } .headerAction { display: none; } .main { width: min(100% - 40px, 1200px); min-height: auto; padding: 70px 0 80px; } .code { margin-bottom: -8px; } .description { font-size: 16px; } .decoration { right: -350px; opacity: .35; } .search { margin-top: 36px; } .footer { flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 20px; } }

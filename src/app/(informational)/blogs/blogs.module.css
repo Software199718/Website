@@ -45,10 +45,27 @@
   overflow: hidden;
 }
 
-.cardImage img,
+.cardImage img {
+  object-fit: cover;
+  object-position: center;
+}
 .heroImage img {
   object-fit: contain;
   object-position: center;
+}
+.cardImage img[data-blog-image-preserve] {
+  object-fit: contain;
+}
+.cardImage img[data-blog-image-backdrop],
+.heroImage img[data-blog-image-backdrop] {
+  object-fit: cover;
+  filter: blur(20px);
+  opacity: .42;
+  transform: scale(1.12);
+  pointer-events: none;
+}
+.cardImage img[data-blog-image-backdrop] {
+  opacity: .82;
 }
 .cardCopy{padding:23px 20px 19px;display:flex;flex:1;flex-direction:column}
 .tag{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#94722f;font-weight:800;margin-bottom:12px}
@@ -73,8 +90,7 @@
 .heroImage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  max-height: 320px;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 8px;
   background: #f2e9db;
@@ -185,3 +201,24 @@
   color: #006a64;
   font-weight: 700;
 }
+
+.tolaPresets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+.tolaPresets button {
+  padding: 8px 12px;
+  min-height: 44px;
+  border: 1px solid #087267;
+  border-radius: 8px;
+  background: white;
+  color: #075b52;
+  cursor: pointer;
+}
+.tolaPresets button[aria-pressed="true"] {
+  background: #075b52;
+  color: white;
+}
+.weightConverter > a { grid-column: 1 / -1; text-decoration: underline; }

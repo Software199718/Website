@@ -23,7 +23,7 @@ const guidance = {
     title: "What to include in your enquiry",
     first: "Choose the service that matches your enquiry and add your area so the team can help you find a branch or confirm whether doorstep valuation is available. An approximate weight is helpful if you already know it. You can submit the form without weighing the jewellery yourself.",
     second: "If you are travelling to a branch, open its listing for directions and the hours for that location. For a pledged-gold enquiry, have the lender name and the latest payoff information available when you speak with the team.",
-    href: "/branch-locator", label: "Find a branch near you",
+    href: "/branches#branch-map", label: "Find a branch near you",
   },
   rate: {
     title: "How today’s gold rate relates to your selling price",
@@ -53,7 +53,7 @@ const guidance = {
     first: "Choose Bengaluru, Chennai or Hosur in the directory, then open the listing for the neighbourhood you plan to visit. Save the full address and use the directions button for that branch. A locality name by itself may lead to a different part of the city.",
     second: "Check the opening hours on the branch listing and call ahead if you are travelling on a holiday or if you need to discuss pledged gold. If you hold the jewellery, bring the pieces you want evaluated and check the document list before setting out. Tell the team if you want separate offers for different items.",
     third: "If you are comparing two branches for convenience, check the route as well as the distance. Choose the location you can reach during opening hours. The gold rate on the website can help you prepare an estimate before you go. The branch can then explain which weight, tested purity and rate it uses for your offer.",
-    href: "/branch-locator", label: "Search branches by postcode or area",
+    href: "/branches#branch-map", label: "Search branches by postcode or area",
     next: ["/documents", "Check which documents to bring"],
   },
   services: {

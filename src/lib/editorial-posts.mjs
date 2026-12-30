@@ -31,6 +31,1193 @@ export const editorialPosts = [
   ...cityKeywordGuides.map(article),
   ...journalQuickGuides.map(article),
   article({
+  "id": 20983,
+  "slug": "how-much-gold-indians-own",
+  "title": "How Much Gold Do Indian Households Own?",
+  "seoTitle": "How Much Gold Do Indian Households Own?",
+  "category": "Gold weights",
+  "description": "The World Gold Council estimated that Indian households held more than 25,000 tonnes of gold. That historical estimate cannot tell you how much a.",
+  "excerpt": "The World Gold Council estimated that Indian households held more than 25,000 tonnes of gold. That historical estimate cannot tell you how much a typical family owns.",
+  "keywords": [
+    "average gold per person in india"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What does the household estimate include?",
+      "<p>The <a href=\"https://www.gold.org/download/file/18332/Indias-Gold-Market-Reform-and-Growth.pdf\">World Gold Council’s India market report</a> discusses gold held by households. Treat the figure as an estimate of accumulated holdings, not an annual purchase figure or a current inventory.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>For a per-person average, divide the total grams by the population for the same year. For a household average, divide by the number of households. For example, 25,000 tonnes is 25 billion grams. Dividing by a hypothetical 1.4 billion people gives about 17.9 g per person. That illustration says nothing about the median or how much each person owns.</p><p>See <a href=\"/blogs/gold-weight-conversion-chart\">the gold weight chart</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20984,
+  "slug": "how-many-grams-of-gold-are-sufficient-for-a-gold-chain",
+  "title": "How Many Grams of Gold Do You Need for a Chain?",
+  "seoTitle": "How Many Grams of Gold Do You Need for a Chain?",
+  "category": "Gold weights",
+  "description": "There is no fixed minimum gold weight for a chain. Choose the length, link style and pendant first, then compare the weights of chains with those.",
+  "excerpt": "There is no fixed minimum gold weight for a chain. Choose the length, link style and pendant first, then compare the weights of chains with those features.",
+  "keywords": [
+    "gold chain weight"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How do you choose a chain weight?",
+      "<p>A hollow chain can look as wide as a solid one while using less metal. Ask whether the clasp is included and whether the links can support the pendant you plan to wear.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>A 45 cm chain weighing 9 g averages 0.2 g per cm. A similar 50 cm chain might weigh around 10 g, but the clasp and link spacing can change the result. Weigh the finished piece before paying.</p><p>See <a href=\"/blogs/gold-chain-weight-per-cm\">how to estimate chain weight per centimetre</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20985,
+  "slug": "can-minor-sell-gold",
+  "title": "Can a Minor Sell or Pawn Gold in India?",
+  "seoTitle": "Can a Minor Sell or Pawn Gold in India?",
+  "category": "Selling gold",
+  "description": "A minor generally cannot enter a binding sale or pawn contract independently in India. If the gold belongs to a child, check who has legal authority.",
+  "excerpt": "A minor generally cannot enter a binding sale or pawn contract independently in India. If the gold belongs to a child, check who has legal authority to act for them before arranging a sale.",
+  "keywords": [
+    "how old do u have to be to pawn something"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What age do you need to be to pawn gold?",
+      "<p>Section 11 of the <a href=\"https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf\">Indian Contract Act</a> requires contractual capacity, including majority. The usual age of majority is 18. A lender may impose additional eligibility conditions.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>A parent accompanying a child does not by itself establish the right to sell the child’s property. For inherited or gifted jewellery, check the ownership records and obtain legal advice on the guardian’s authority. Ask the buyer or lender about its identification requirements before visiting.</p><p>See <a href=\"/documents\">the documents checklist</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20986,
+  "slug": "how-many-grams-is-a-gold-ring",
+  "title": "How Many Grams Does a Gold Ring Weigh?",
+  "seoTitle": "How Many Grams Does a Gold Ring Weigh?",
+  "category": "Gold weights",
+  "description": "A gold ring has no standard weight. Size, band width, thickness and stones all affect the reading. Ask for the metal weight separately from the total.",
+  "excerpt": "A gold ring has no standard weight. Size, band width, thickness and stones all affect the reading. Ask for the metal weight separately from the total ring weight.",
+  "keywords": [
+    "gold ring weight"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How do you compare two rings?",
+      "<p>A wide hollow band may weigh less than a narrow solid band. Compare rings in the same size and ask whether a quoted weight includes a setting or gemstone.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>If a ring weighs 5 g and the stone weighs 0.6 g, the remaining metal weighs 4.4 g. At 18K purity that represents 3.3 g of fine gold. For a rate per gram of 18K gold, use 4.4 g instead.</p><p>See <a href=\"/blogs/how-a-stone-changes-a-rings-gold-weight\">how a stone changes gold weight</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20987,
+  "slug": "gold-chain-weight-per-cm",
+  "title": "Gold Chain Weight per CM: Estimate Grams by Length",
+  "seoTitle": "Gold Chain Weight per CM: Estimate Grams by Length",
+  "category": "Gold weights",
+  "description": "Divide a chain’s weight in grams by its length in centimetres to get grams per cm. Use the result only for chains of similar construction and.",
+  "excerpt": "Divide a chain’s weight in grams by its length in centimetres to get grams per cm. Use the result only for chains of similar construction and thickness.",
+  "keywords": [
+    "gold chain weight per cm"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How much does one centimetre weigh?",
+      "<p>A 50 cm chain weighing 12 g averages 0.24 g per cm. At that average, 55 cm would weigh about 13.2 g. The calculation assumes identical links and includes the clasp in the average.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>If the clasp alone weighs 1 g, the links average 11 ÷ 50 = 0.22 g per cm. With the same clasp, 55 cm would then weigh about 13.1 g. Ask for the actual weight when comparing offers.</p><p>See <a href=\"/blogs/gold-weight-of-a-pendant-with-a-chain\">how to separate a pendant and chain</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20988,
+  "slug": "best-time-to-sell-gold-india",
+  "title": "Best Time to Sell Gold in India: Is Today Right?",
+  "seoTitle": "Best Time to Sell Gold in India: Is Today Right?",
+  "category": "Selling gold",
+  "description": "There is no reliably best month to sell gold. Compare the amount a buyer will pay today with your target and the date you need the money.",
+  "excerpt": "There is no reliably best month to sell gold. Compare the amount a buyer will pay today with your target and the date you need the money.",
+  "keywords": [
+    "is it right time to sell gold"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "Should you wait for a higher rate?",
+      "<p>Check the current buying rate for your purity and ask how long the quote is valid. A price forecast cannot guarantee a higher offer. If you need only part of the value, ask for separate quotes for each piece.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>For 20 g of eligible gold, a ₹100 change per gram moves the estimate by ₹2,000. Compare that possible change with the cost of delaying a payment. Record the final amount after deductions and payment timing.</p><p>See <a href=\"/gold-rate\">today’s indicative rates</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20989,
+  "slug": "gold-bangle-price-resale",
+  "title": "Gold Bangle Resale Value, Making Charges and Wastage",
+  "seoTitle": "Gold Bangle Resale Value, Making Charges and Wastage",
+  "category": "Selling gold",
+  "description": "A bangle’s resale value depends on tested purity, eligible metal weight and the buying rate. The making charges and wastage percentage on a retail.",
+  "excerpt": "A bangle’s resale value depends on tested purity, eligible metal weight and the buying rate. The making charges and wastage percentage on a retail invoice do not establish the resale payment.",
+  "keywords": [
+    "bangle wastage percentage"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How is bangle wastage calculated?",
+      "<p>If a shop applies 8% wastage to 20 g, the charge is based on an extra 1.6 g. Ask whether the percentage applies to metal weight or value. A billed equivalent of 21.6 g does not mean the bangle weighs 21.6 g.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>Compare the invoice with the actual weight. At an illustrative ₹10,000 per gram, 20 g of eligible metal gives ₹2,00,000 before adjustments. Ask separately about any hinge or spring and the final payment.</p><p>See <a href=\"/blogs/gold-bangle-weight-calculation\">the bangle weight calculation</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20990,
+  "slug": "gold-rate-per-sovereign",
+  "title": "1 Sovereign Gold Price in India: Cost of 8 Grams",
+  "seoTitle": "1 Sovereign Gold Price in India: Cost of 8 Grams",
+  "category": "Gold rates",
+  "description": "For jewellery sold as 8 g per sovereign, multiply the current gold rate per gram by eight. Check the purity and the stated weight before calculating.",
+  "excerpt": "For jewellery sold as 8 g per sovereign, multiply the current gold rate per gram by eight. Check the purity and the stated weight before calculating a coin price.",
+  "keywords": [
+    "cost of 1 sovereign gold in india"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How much does one sovereign cost today?",
+      "<p>Use the 22K row for 22 carat jewellery. At an illustrative ₹10,000 per gram, one 8 g sovereign is worth ₹80,000. A 24K rate of ₹11,000 per gram would give ₹88,000 for the same weight.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>For a retail purchase, request a breakdown of the metal price and additional charges. For resale, use the buyer’s rate and eligible weight. A sovereign coin can have a different stated weight.</p><p>See <a href=\"/gold-rate\">the current per-gram rates</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20991,
+  "slug": "gold-waist-chain-resale-value",
+  "title": "Gold Kamarband Weight and Waist Chain Resale Value",
+  "seoTitle": "Gold Kamarband Weight and Waist Chain Resale Value",
+  "category": "Selling gold",
+  "description": "A gold kamarband has no standard weight. Compare the belt length, width and number of strands, then ask how much of its weight is eligible gold.",
+  "excerpt": "A gold kamarband has no standard weight. Compare the belt length, width and number of strands, then ask how much of its weight is eligible gold.",
+  "keywords": [
+    "kamarband gold weight"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How much gold is in a waist chain?",
+      "<p>Ask for the weight of detachable tassels, stones and the fastening separately. A narrow chain and a broad belt of the same length can differ substantially.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>If a 60 g belt has 4 g of non-gold fittings, the estimate uses 56 g at the tested grade. Separate removable sections before asking for individual quotes.</p><p>See <a href=\"/blogs/selling-a-gold-oddiyanam-waist-belt\">the waist belt valuation guide</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20992,
+  "slug": "gold-rani-haar-weight-todays-rate-resale-value",
+  "title": "Rani Haar Gold Weight, Price and Resale Value",
+  "seoTitle": "Rani Haar Gold Weight, Price and Resale Value",
+  "category": "Selling gold",
+  "description": "There is no fixed average weight for a rani haar. Ask for the weight of each strand and pendant, then check the gold purity and rate for each part.",
+  "excerpt": "There is no fixed average weight for a rani haar. Ask for the weight of each strand and pendant, then check the gold purity and rate for each part.",
+  "keywords": [
+    "average weight of rani haar"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How do you estimate a rani haar price?",
+      "<p>Two 18 g strands and a 9 g pendant make a 45 g necklace. If the pendant contains 3 g of stones, the metal weight is 42 g. Check whether the quoted weight includes the fastening.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>At an illustrative ₹10,000 per gram for the tested grade, 42 g gives ₹4,20,000 before adjustments. If the strands have different purities, calculate each separately.</p><p>See <a href=\"/gold-rate\">today’s indicative gold prices</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20993,
+  "slug": "gold-bracelet",
+  "title": "How Much Does a Gold Bracelet Weigh?",
+  "seoTitle": "How Much Does a Gold Bracelet Weigh?",
+  "category": "Gold weights",
+  "description": "Gold bracelet weight depends on the wrist size, link construction and clasp. Ask for the weight with and without removable links before comparing two.",
+  "excerpt": "Gold bracelet weight depends on the wrist size, link construction and clasp. Ask for the weight with and without removable links before comparing two bracelets.",
+  "keywords": [
+    "how much does a bracelet weigh"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How many grams of gold are in a bracelet?",
+      "<p>A 12 g bracelet with two removable links weighing 1 g each weighs 10 g after resizing. Keep the links if you want to include them in a later valuation.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>If the remaining bracelet contains a steel spring, ask the buyer to explain any adjustment. A 10 g bracelet with 0.2 g of non-gold parts leaves 9.8 g of eligible metal.</p><p>See <a href=\"/blogs/checking-bracelet-weight-with-extra-links\">the extra-link checklist</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20994,
+  "slug": "gold-jhumka",
+  "title": "Gold Jhumka Weight: One Earring or a Pair?",
+  "seoTitle": "Gold Jhumka Weight: One Earring or a Pair?",
+  "category": "Gold weights",
+  "description": "Ask whether the jeweller’s jhumka weight is for one earring or both. A pair of 4 g earrings weighs 8 g before any adjustment for stones or other.",
+  "excerpt": "Ask whether the jeweller’s jhumka weight is for one earring or both. A pair of 4 g earrings weighs 8 g before any adjustment for stones or other parts.",
+  "keywords": [
+    "gold jhumka weight"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How do you weigh gold jhumkas?",
+      "<p>Check if the detachable drops and screw backs are included. Weigh both sides separately if one earring was repaired or a backing was replaced.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>If a pair weighs 8 g and the two non-gold drops weigh 0.5 g each, the remaining weight is 7 g. Ask for the tested purity and the rate used for that weight.</p><p>See <a href=\"/blogs/selling-gold-jhumkas-with-removable-drops\">the removable-drop checklist</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20995,
+  "slug": "gold-anklet",
+  "title": "Gold Anklet and Kolusu Weight in Grams",
+  "seoTitle": "Gold Anklet and Kolusu Weight in Grams",
+  "category": "Gold weights",
+  "description": "Kolusu means anklet. For a gold anklet, check whether the stated weight covers one leg chain or a pair and whether the bells and fasteners are.",
+  "excerpt": "Kolusu means anklet. For a gold anklet, check whether the stated weight covers one leg chain or a pair and whether the bells and fasteners are included.",
+  "keywords": [
+    "average kolusu weight"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "How much does a pair of anklets weigh?",
+      "<p>There is no single average that applies to all designs. Two 12 g anklets weigh 24 g together. A quote for 12 g per pair would instead mean 6 g each if both weigh the same.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>Check the metal before using a gold rate. If the pair includes non-gold bells, ask for the eligible weight after testing.</p><p>See <a href=\"/blogs/selling-a-gold-anklet-with-bells\">the anklet valuation checklist</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20996,
+  "slug": "130-gram-gold-price-today",
+  "title": "130 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "130 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 130 to estimate the price of 130 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 130 to estimate the price of 130 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "130 গ্রাম সোনার দাম"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 130 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 13. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 130 g would cost ₹13,00,000 and ₹14,30,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>A 130 g lot of 22K jewellery includes 10 g of stones. Use 120 g for the metal calculation. At the example rate that gives ₹12,00,000. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20997,
+  "slug": "84-gram-gold-price-today",
+  "title": "84 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "84 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 84 to estimate the price of 84 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 84 to estimate the price of 84 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "84 gram gold price in india"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 84 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 8.4. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 84 g would cost ₹8,40,000 and ₹9,24,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>84 g describes weight. Carat describes purity. For a bill listing 80 g of 22K jewellery and 4 g of 24K gold, add ₹8,00,000 and ₹44,000 at the example rates. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20998,
+  "slug": "36-gram-gold-price-today",
+  "title": "36 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "36 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 36 to estimate the price of 36 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 36 to estimate the price of 36 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "36 gram gold price 22 carat"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 36 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 3.6. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 36 g would cost ₹3,60,000 and ₹3,96,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>Check the decimal point. At ₹10,000 per gram, 36 g costs ₹3,60,000 while 3.6 g costs ₹36,000. A misplaced decimal changes the result tenfold. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20999,
+  "slug": "190-gram-gold-price-today",
+  "title": "190 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "190 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 190 to estimate the price of 190 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 190 to estimate the price of 190 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "190g gold price"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 190 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 19. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 190 g would cost ₹19,00,000 and ₹20,90,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>For a 190 g invoice quoted in kilograms, use 0.19 kg. If the quote is per 10 g, multiply by 19. A ₹1,00,000 rate per 10 g gives ₹19,00,000. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21000,
+  "slug": "96-gram-gold-price-today",
+  "title": "96 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "96 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 96 to estimate the price of 96 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 96 to estimate the price of 96 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "96 gram gold price"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 96 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 9.6. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 96 g would cost ₹9,60,000 and ₹10,56,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>At 8 g per pavan, 96 g equals 12 pavan. If a jeweller quotes ₹80,000 per pavan for 22K, the equivalent total is ₹9,60,000. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21001,
+  "slug": "280-gram-gold-price-today",
+  "title": "280 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "280 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 280 to estimate the price of 280 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 280 to estimate the price of 280 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "280 gram sona kitne ka hai"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 280 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 28. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 280 g would cost ₹28,00,000 and ₹30,80,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>A 280 g set may include a 100 g necklace and 180 g of bangles. If you keep the necklace, use only the 180 g bangle weight. At the example 22K rate this gives ₹18,00,000. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21002,
+  "slug": "17-gram-gold-price-today",
+  "title": "17 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "17 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 17 to estimate the price of 17 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 17 to estimate the price of 17 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "17 gram gold price 22 carat"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 17 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 1.7. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 17 g would cost ₹1,70,000 and ₹1,87,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>Two 8 g bangles and a 1 g ring total 17 g. At the sample 22K rate the bangles account for ₹1,60,000 and the ring adds ₹10,000. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21003,
+  "slug": "34-gram-gold-price-today",
+  "title": "34 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "34 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 34 to estimate the price of 34 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 34 to estimate the price of 34 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "34 gram gold price"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 34 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 3.4. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 34 g would cost ₹3,40,000 and ₹3,74,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>If a pair of bangles weighs 34 g together, each averages 17 g. At the example 22K rate, a quote of ₹1,70,000 per bangle gives ₹3,40,000 for both. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21004,
+  "slug": "55-gram-gold-price-today",
+  "title": "55 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "55 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 55 to estimate the price of 55 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 55 to estimate the price of 55 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "55 gm gold price"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 55 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 5.5. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 55 g would cost ₹5,50,000 and ₹6,05,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>A 55 g chain with a 5 g removable pendant leaves 50 g of chain. At the sample 22K rate the chain alone gives ₹5,00,000. Ask whether the buyer included the pendant. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21005,
+  "slug": "45-gram-gold-price-today",
+  "title": "45 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "45 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 45 to estimate the price of 45 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 45 to estimate the price of 45 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "45 gm gold price"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 45 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 4.5. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 45 g would cost ₹4,50,000 and ₹4,95,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>A 45 g necklace quoted at ₹1,00,000 per 10 g uses 4.5 units. At the example 22K rate the estimate is ₹4,50,000. Rounding down to four units would omit 5 g. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21006,
+  "slug": "27-gram-gold-price-today",
+  "title": "27 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "27 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 27 to estimate the price of 27 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 27 to estimate the price of 27 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "27 gram gold price"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 27 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 2.7. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 27 g would cost ₹2,70,000 and ₹2,97,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>If a 27 g set contains 24 g of 22K and 3 g of 24K, add ₹2,40,000 and ₹33,000 at the illustrative rates. The combined estimate is ₹2,73,000. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 21007,
+  "slug": "75-gram-gold-price-today",
+  "title": "75 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "75 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Multiply today’s rate per gram by 75 to estimate the price of 75 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "excerpt": "Multiply today’s rate per gram by 75 to estimate the price of 75 grams of gold. Choose the 22K or 24K rate that matches the purity of the gold.",
+  "keywords": [
+    "75 gram gold price 22 carat"
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "sections": [
+    [
+      "answer",
+      "What is the price of 75 grams of gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rate</a> first. For a quote per 10 g, multiply by 7.5. At illustrative rates of ₹10,000 per gram for 22K and ₹11,000 for 24K, 75 g would cost ₹7,50,000 and ₹8,25,000 respectively. Replace these example rates with the current quote.</p>"
+    ],
+    [
+      "example",
+      "What to check in practice",
+      "<p>A 75 g set weighs 7.5 units of 10 g. At the example 22K rate the estimate is ₹7,50,000. With a 5 g non-gold fitting, the eligible weight falls to 70 g and the estimate to ₹7,00,000. For resale, ask for the tested purity, eligible weight and final payment after adjustments.</p><p>See <a href=\"/gold-rate-calculation\">the gold calculator</a> for more details.</p>"
+    ]
+  ]
+}),
+
+  article({
+  "id": 20973,
+  "slug": "gold-thali-chain-resale-value",
+  "title": "Thali Chain Weight in Grams and Resale Value",
+  "seoTitle": "Thali Chain Weight in Grams and Resale Value",
+  "category": "Selling gold",
+  "description": "How many grams should a thali chain weigh? Compare poun and gram weights, separate the pendant and estimate the resale value of the gold.",
+  "excerpt": "There is no single normal thali chain weight. A thin chain and a wide chain of the same length can weigh very different amounts. Check whether the weight includes the thali pendant. If your jeweller uses 8 grams per poun, 2 poun equals 16 grams.",
+  "keywords": [
+    "normal thali chain weight",
+    "how many grams thali chain should be",
+    "thali how many grams",
+    "thali chain weight"
+  ],
+  "sections": [
+    [
+      "chain-weight",
+      "How many grams should a thali chain be?",
+      "<p>For daily wear, try the chain with the pendant attached. Ask the jeweller whether the links and clasp can support that pendant. Compare the weight of the chain alone at the length you want. A hollow link can weigh less than a solid link of the same width.</p><p>At 8 g per poun, 1, 2 and 3 poun equal 8, 16 and 24 g. These are conversions, not recommended weights. See the <a href=\"/blogs/gold-weight-conversion-chart\">poun and sovereign conversion chart</a>.</p>"
+    ],
+    [
+      "pendant-weight",
+      "Does the thali weight include the chain?",
+      "<p>Check the invoice for separate entries. A 16 g chain and a 4 g pendant weigh 20 g together. If the invoice says 16 g including the pendant, adding another 4 g would count it twice. Ask for each piece to be weighed separately if it detaches easily.</p>"
+    ],
+    [
+      "resale-value",
+      "How much can you get for a thali chain?",
+      "<p>Ask for the tested purity and eligible weight of each piece. If a 20 g set includes 1 g of non-gold material, the eligible weight is 19 g. At an illustrative ₹10,000 per gram for the tested grade, that gives ₹1,90,000 before adjustments. If the pendant and chain test differently, use separate rates.</p><p>Check <a href=\"/gold-rate\">today’s indicative rates</a> and ask how the buyer treats <a href=\"/blogs/selling-a-gold-mangalsutra-with-black-beads\">black beads and other fittings</a>.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20974,
+  "slug": "300-gram-gold-price-today",
+  "title": "300 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "300 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 300 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 300 grams of gold, multiply the current rate per gram by 300. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "300 gram gold price in india",
+    "300 gram gold price",
+    "300 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 300 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 30. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 300 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹30,00,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹33,00,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 300 g quote",
+      "<p>A 300 g collection contains 180 g of 22K jewellery and 120 g of 24K bars. At the example rates, the two amounts are ₹18,00,000 and ₹13,20,000. Add them for ₹31,20,000. Using the 24K rate for all 300 g would overstate the value.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20975,
+  "slug": "35-gram-gold-price-today",
+  "title": "35 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "35 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 35 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 35 grams of gold, multiply the current rate per gram by 35. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "35 gram gold price 22 carat",
+    "35 gram gold price",
+    "35 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 35 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 3.5. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 35 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹3,50,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹3,85,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 35 g quote",
+      "<p>A 35 g necklace includes 2 g of stones. If the remaining 33 g tests as 22K, the example value is ₹3,30,000. Ask for the stone weight on the valuation sheet before comparing the offer with the 35 g figure.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20976,
+  "slug": "33-gram-gold-price-today",
+  "title": "33 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "33 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 33 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 33 grams of gold, multiply the current rate per gram by 33. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "33 grams gold price",
+    "33 gram gold price",
+    "33 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 33 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 3.3. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 33 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹3,30,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹3,63,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 33 g quote",
+      "<p>A pair of bangles weighs 16.5 g each. Together they weigh 33 g. At the example 22K rate, each is worth ₹1,65,000 before adjustments. Check whether the quote is for one bangle or both.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20977,
+  "slug": "13-gram-gold-price-today",
+  "title": "13 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "13 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 13 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 13 grams of gold, multiply the current rate per gram by 13. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "13 gram gold price in india",
+    "13 gram gold price",
+    "13 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 13 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 1.3. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 13 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹1,30,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹1,43,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 13 g quote",
+      "<p>A 13 g chain is listed as 1 pavan plus 5 g on a bill using 8 g per pavan. The two entries total 13 g. At the example 22K rate the extra 5 g accounts for ₹50,000 of the total.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20978,
+  "slug": "38-gram-gold-price-today",
+  "title": "38 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "38 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 38 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 38 grams of gold, multiply the current rate per gram by 38. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "38 gram 22 carat gold price",
+    "38 gram gold price",
+    "38 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 38 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 3.8. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 38 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹3,80,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹4,18,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 38 g quote",
+      "<p>A 38 g set includes a 30 g chain and an 8 g pendant. If both test as 22K, the example values are ₹3,00,000 and ₹80,000. If the pendant has a different purity, ask for a separate rate for it.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20979,
+  "slug": "125-gram-gold-price-today",
+  "title": "125 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "125 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 125 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 125 grams of gold, multiply the current rate per gram by 125. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "125 gram gold price",
+    "125 gram gold price",
+    "125 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 125 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 12.5. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 125 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹12,50,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹13,75,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 125 g quote",
+      "<p>An invoice shows 0.125 kg of gold. Multiply by 1,000 to get 125 g. If a buyer quotes per 10 g, multiply that figure by 12.5. At ₹1,00,000 per 10 g of 22K gold, this gives ₹12,50,000.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20980,
+  "slug": "90-gram-gold-price-today",
+  "title": "90 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "90 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 90 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 90 grams of gold, multiply the current rate per gram by 90. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "90 gram gold price",
+    "90 gram gold price",
+    "90 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 90 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 9. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 90 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹9,00,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹9,90,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 90 g quote",
+      "<p>Three 30 g pieces total 90 g. If you sell only two, use 60 g for the estimate. At the example 22K rate that gives ₹6,00,000, leaving the third piece out of the calculation.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20981,
+  "slug": "16-gram-gold-price-today",
+  "title": "16 Gram Gold Price Today in India: 22K and 24K",
+  "seoTitle": "16 Gram Gold Price Today in India: 22K and 24K",
+  "category": "Gold rates",
+  "description": "Calculate today’s 16 gram gold price in India using the 22 carat or 24 carat rate per gram. See a worked example and check the weight before selling.",
+  "excerpt": "To find today’s price for 16 grams of gold, multiply the current rate per gram by 16. Use the 22 carat rate for 22K gold and the 24 carat rate for 24K gold. A buyer’s offer depends on the tested purity and eligible weight.",
+  "keywords": [
+    "16 gram gold price 22 carat",
+    "16 gram gold price",
+    "16 gm gold price"
+  ],
+  "sections": [
+    [
+      "today-rate",
+      "How much is 16 grams of gold today?",
+      "<p>Open <a href=\"/gold-rate\">today’s gold rates</a> and choose the row for your purity. For a quote per 10 grams, multiply by 1.6. The example below uses round numbers to show the calculation. Replace them with the current rates.</p><table><caption>Illustrative price for 16 g</caption><thead><tr><th scope=\"col\">Grade</th><th scope=\"col\">Example per gram</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>22K</td><td>₹10,000</td><td>₹1,60,000</td></tr><tr><td>24K</td><td>₹11,000</td><td>₹1,76,000</td></tr></tbody></table>"
+    ],
+    [
+      "worked-example",
+      "Checking a 16 g quote",
+      "<p>Two pavan equal 16 g when the bill uses 8 g per pavan. At the example 22K rate, one pavan is worth ₹80,000 and two are worth ₹1,60,000. If the bill says two tola, check the unit before using this calculation.</p>"
+    ],
+    [
+      "selling-price",
+      "What will a buyer pay?",
+      "<p>Ask for the weight used, the purity reading and the rate for that grade. If the rate already applies to 22K gold, do not apply the purity percentage again. Compare the final amount after any deductions. Use the <a href=\"/gold-rate-calculation\">gold calculator</a> to check your estimate.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+  article({
+  "id": 20982,
+  "slug": "gold-price-per-ratti",
+  "title": "1 Ratti Gold Price in India: Ratti to Gram Conversion",
+  "seoTitle": "1 Ratti Gold Price in India: Ratti to Gram Conversion",
+  "category": "Gold rates",
+  "description": "Convert 1 ratti to grams using the weight on your bill. Calculate the gold price per ratti from today’s per-gram rate and check the unit before selling.",
+  "excerpt": "The price of 1 ratti of gold depends on how many grams your jeweller assigns to a ratti. If the bill uses 96 ratti per 11.6638 g tola, 1 ratti is about 0.1215 g. Multiply that weight by the current rate per gram for the same purity.",
+  "keywords": [
+    "1 ratti gold price",
+    "1 ratti gold price in india",
+    "1 ratti into gram",
+    "ratti to gram"
+  ],
+  "sections": [
+    [
+      "ratti-grams",
+      "How many grams is 1 ratti?",
+      "<p>Under the 96-ratti convention, divide 11.6638 by 96 to get about 0.1215 g. For 8 ratti, that gives about 0.972 g. Ask for the conversion printed on your bill because traditional units can vary. See the <a href=\"/blogs/tola-to-gram-converter\">tola conversion guide</a>.</p>"
+    ],
+    [
+      "ratti-price",
+      "How to calculate the price of 1 ratti today",
+      "<p>Check <a href=\"/gold-rate\">today’s gold rates</a>. At an illustrative ₹10,000 per gram of 22K gold, 0.1215 g is worth about ₹1,215. If your bill uses 0.125 g per ratti, the same rate gives ₹1,250. Keep the full weight until the final calculation.</p>"
+    ],
+    [
+      "stone-weight",
+      "Does the ratti figure describe gold or a gemstone?",
+      "<p>On a ring invoice, ratti may describe the stone. Ask for the metal weight in grams separately. Use the tested gold purity and eligible metal weight for a <a href=\"/gold-rate-calculation\">resale estimate</a>.</p>"
+    ]
+  ],
+  "publishedAt": "2026-12-28",
+  "readMinutes": 2,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale"
+}),
+
+  article({
+  "id": 20972,
+  "slug": "875-gold-21k-hallmark",
+  "title": "875 Gold Means 21K: Purity, Stamp and BIS Hallmark",
+  "seoTitle": "875 Gold Means 21K: Purity, Stamp and BIS Hallmark",
+  "category": "Gold purity",
+  "publishedAt": "2026-12-28",
+  "description": "What does 875 mean on gold? Learn why it denotes 21K or 87.5% purity, how it differs from 916 gold and how to check a jewellery stamp in India.",
+  "excerpt": "On gold jewellery, 875 means 87.5% gold by weight, equivalent to 21 carats (21K). The number alone cannot prove that the piece is genuine or that it carries an Indian BIS hallmark.",
+  "readMinutes": 3,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "keywords": [
+    "875 gold means",
+    "875 gold meaning",
+    "875 hallmark gold",
+    "875 हॉलमार्क सोना",
+    "875 gold stamp",
+    "21K gold purity"
+  ],
+  "sections": [
+    [
+      "875-meaning",
+      "What does 875 mean on gold?",
+      "<p>Fineness tells you how many parts out of 1,000 are gold. Divide 875 by 1,000 and multiply by 24 to get 21 carats. The remaining 12.5% consists of other metals.</p><p lang=\"hi\">सोने पर 875 का मतलब है 87.5% शुद्धता, यानी 21 कैरेट। केवल 875 की मुहर से सोने की असलियत या BIS हॉलमार्क की पुष्टि नहीं होती।</p>"
+    ],
+    [
+      "bis-check",
+      "Is 875 a BIS hallmark in India?",
+      "<p>India’s <a href=\"https://www.services.bis.gov.in/tmp/tbl5_2024-11-10_1124.pdf\">BIS summary of gold grades</a> lists 20K (833) and 22K (916), but does not list 21K (875). A piece bought abroad may carry a different marking system. Check the invoice for the metal, purity and country of purchase.</p><p>For a modern Indian HUID hallmark, look for the BIS logo, the purity mark and the six-character HUID. Use Verify HUID in the BIS Care app and compare the record with the item. If you see only 875, ask for a purity test. Read more about <a href=\"/blogs/gold-hallmark-on-an-imported-jewellery-piece\">marks on imported jewellery</a>.</p>"
+    ],
+    [
+      "compare-purity",
+      "How does 875 gold compare with 916 gold?",
+      "<p>At the same metal weight, 875 gold contains less fine gold than 916 gold. For example, 10 grams of 875 alloy contains 8.75 grams of fine gold. The same weight of 916 alloy contains 9.16 grams, a difference of 0.41 grams.</p><p>If a ring weighs 10 grams including a 1 gram stone, the metal weighs 9 grams. At verified 875 purity, that gives 9 × 0.875 = 7.875 grams of fine gold. Ask the buyer to explain the tested purity and the weight used in the offer.</p>"
+    ],
+    [
+      "selling-875",
+      "How do you estimate the value of 21K gold?",
+      "<p>Check <a href=\"/gold-rate\">today’s indicative gold rates</a> and ask which purity the buyer’s rate covers. If the quote is already per gram of 21K gold, multiply it by the eligible metal weight. Applying 87.5% again would count the purity twice.</p><p>For a rate quoted per gram of pure gold, use the fine gold weight instead. Ask for the final offer and any adjustments after testing. See <a href=\"/how-it-works\">how Aryan Gold Buyers assesses jewellery</a>.</p>"
+    ]
+  ]
+}),
+  article({
+  "id": 20971,
+  "slug": "how-to-sell-digital-gold",
+  "title": "How to Sell Digital Gold for Cash or Redeem It for Bars",
+  "seoTitle": "How to Sell Digital Gold for Cash or Redeem It for Bars",
+  "category": "Selling gold",
+  "publishedAt": "2026-12-28",
+  "description": "See how to sell digital gold on Paytm or Tanishq, check the payout after charges and compare cash with delivery of a gold coin or bar.",
+  "excerpt": "To sell digital gold for cash, open the account where you bought it, select Sell and check the final payout and bank details before confirming. To receive a coin or bar, look for physical redemption and compare the minimum weight and delivery costs first.",
+  "readMinutes": 3,
+  "image": "/valuation-weight.webp",
+  "imageAlt": "Gold chains on a digital scale",
+  "keywords": [
+    "sell digital gold",
+    "how to sell digital gold in Paytm",
+    "how to redeem digital gold for cash",
+    "convert digital gold to bars",
+    "how to sell Tanishq digital gold"
+  ],
+  "sections": [
+      ["related-question", "What does a digital gold buyback policy cover?", "<p>Check the provider’s eligible balance, minimum sale, rate validity and payment conditions. For Paytm, compare the displayed sale proceeds with the gross amount and review any charges before confirming.</p>"],
+    [
+      "paytm-sale",
+      "How to sell digital gold in Paytm",
+      "<p>Open Gold in Paytm and check which provider holds your balance. Select Sell for the eligible holding and enter the amount or weight. If you bought through MMTC-PAMP, check the instructions for your account in <a href=\"https://paytm.com/company/terms-and-conditions\">Paytm’s gold terms</a>, which describe ZariVault’s role for earlier purchases.</p><p>Review the live sell rate, any deductions and the destination account. Complete any verification requested in the app. Confirm only when the details match, then save the transaction reference and check the payment status.</p>"
+    ],
+    [
+      "selling-charges",
+      "What are the Paytm gold selling charges?",
+      "<p>Check the quote for a separate fee and compare the buy and sell rates for the same weight at the same time. The difference between those rates is the spread. A sale can return less than the purchase cost even when the quote shows no separate fee.</p><p>For example, if the app offers ₹8,000 per gram for 0.5 g, the gross value is ₹4,000. If the final payout is ₹3,980, ask what accounts for the ₹20 difference. These figures illustrate the calculation. Use the actual sale preview for your account.</p>"
+    ],
+    [
+      "tanishq-sale",
+      "How to sell Tanishq digital gold",
+      "<p>Sign in with the mobile number linked to your purchase and open <a href=\"https://www.tanishq.co.in/digigold/sell?lang=en_IN\">Tanishq’s Digital Gold Sell page</a>. Check the eligible balance and current minimum, enter the amount and review the payment details. If only part of your balance is available, check the purchase dates and eligibility before trying again.</p>"
+    ],
+    [
+      "physical-redemption",
+      "How to redeem digital gold for a coin or bar",
+      "<p>Choose delivery or physical redemption if your provider offers it. Select the coin or bar, check the weight required and confirm that delivery is available to your PIN code. Compare the total for minting, packaging, delivery and applicable taxes before placing the order.</p><p>If you hold 0.8 g and the smallest available bar is 1 g, check whether you can add the missing 0.2 g and what that costs. If your goal is cash, compare the direct payout with what a physical buyer would pay after those extra costs. See how <a href=\"/blogs/digital-gold-selling-price-vs-physical-gold\">digital and physical gold prices differ</a>.</p><p>Use your provider to sell the digital balance. For jewellery you already own, see <a href=\"/services/sell-gold\">how Aryan assesses physical gold</a>.</p>"
+    ]
+  ]
+}),
+  article({
+    id: 20970,
+    slug: "sell-gold-in-mysore",
+    title: "Gold Buyers in Mysore: How to Compare Offers in Mysuru",
+    seoTitle: "Gold Buyers in Mysore: How to Sell Old Gold in Mysuru",
+    category: "Selling gold",
+    publishedAt: "2026-12-28",
+    description: "Selling old gold in Mysore? Compare local buyers by tested purity, net weight, fees and payment timing. Use a worked example to check your offer.",
+    excerpt: "To sell gold in Mysore (Mysuru), ask two local buyers for written offers on the same jewellery. Compare the amount you would receive after deductions. Aryan Gold Buyers currently lists branches in Bengaluru, Chennai and Hosur. Check the branch directory before planning a visit.",
+    readMinutes: 2,
+    image: "/valuation-weight.webp",
+    imageAlt: "Gold chains on a digital scale",
+    keywords: ["gold buyers in Mysore", "sell gold in Mysore", "where to sell gold for cash", "old gold buyers in Mysuru"],
+    sections: [
+      ["call-before-visiting", "What to ask a gold buyer in Mysore before visiting", `
+        <p>Call the shop and describe the items you want to sell. Ask whether it buys old jewellery outright, whether you can watch the purity test and whether there is a fee if you decline the offer. Confirm the address and hours before travelling. If you have a coin or a damaged piece, check whether the shop accepts it.</p>
+        <p>Bring the pieces and any available purchase records. Ask which identification documents the buyer requires. If you are considering a visit to Aryan, check the <a href="/branches">current branch directory</a> and <a href="/documents">documents checklist</a> first.</p>`],
+      ["compare-quotes", "Compare the final amount for the same jewellery", `
+        <p>Suppose two buyers both assess 10 g of eligible 22K gold. These example rates illustrate the comparison. They are not current quotes.</p>
+        <table><caption>Example offers for the same 10 g piece</caption><thead><tr><th scope="col">Buyer</th><th scope="col">Rate per gram</th><th scope="col">Fees</th><th scope="col">You receive</th></tr></thead><tbody><tr><th scope="row">A</th><td>₹10,000</td><td>₹1,500</td><td>₹98,500</td></tr><tr><th scope="row">B</th><td>₹9,900</td><td>₹0</td><td>₹99,000</td></tr></tbody></table>
+        <p>Buyer B pays ₹500 more despite quoting a lower rate. If the buyers disagree about weight or purity, ask each to show the calculation and explain how stones, clasps or other materials were treated. Use the <a href="/gold-rate-calculation">gold value calculator</a> to check the arithmetic.</p>`],
+      ["payment", "Can you sell gold for cash in Mysore?", `
+        <p>Ask the buyer which payment methods are available for your transaction and when the money will reach you. A cash offer may mean an outright sale rather than credit towards new jewellery. Confirm the payment method, final amount and receipt before handing over the piece. If you want to visit an Aryan branch outside Mysuru, review <a href="/services/sell-gold">how Aryan evaluates old gold</a> before travelling.</p>`],
+    ],
+  }),
+  article({
+    id: 20969,
+    slug: "69-gram-gold-price-today",
+    title: "69 Gram Gold Price Today in India: 24K, 22K and 18K",
+    seoTitle: "69 Gram Gold Price Today in India: 24K, 22K and 18K",
+    category: "Gold weights",
+    publishedAt: "2026-12-28",
+    description: "Check the price of 69 grams of gold in India using Aryan’s latest rates for 24K, 22K and 18K. See how stones and purity affect a resale estimate.",
+    excerpt: "To estimate the price of 69 grams of gold, multiply the rate per gram for the tested purity by 69. The table uses Aryan Gold Buyers’ latest published rates. If your jewellery includes stones or other materials, use the net gold weight instead.",
+    readMinutes: 2,
+    image: "/buy-gold-bars.webp",
+    imageAlt: "Gold bars on green velvet",
+    keywords: ["69 gram gold price", "69 gram gold price in India", "69 gram gold price today", "69 ग्राम सोने की कीमत"],
+    sections: [
+      ["price-in-hindi", "69 ग्राम सोने की कीमत कैसे निकालें?", `
+        <p lang="hi">अगर सोने का शुद्ध वजन 69 ग्राम है, तो उसकी कैरेट के अनुसार प्रति ग्राम भाव को 69 से गुणा करें। ऊपर दी गई तालिका में 24, 22 और 18 कैरेट के अनुमान देखें। गहने में पत्थर लगे हों तो उनका वजन हटाकर सोने का वजन लें।</p>`],
+      ["net-weight", "What if the jewellery weighs 69 g with stones?", `
+        <p>Suppose a necklace weighs 69 g on the scale and the evaluator identifies 3 g of stones and other non-gold parts. Use 66 g for the estimate. At the same rate, the difference from the 69 g figure is three times the per-gram rate. Ask for the measured weight of the excluded parts before accepting a quote.</p>`],
+      ["mixed-purity", "How to value a mix of 22K and 18K pieces", `
+        <p>For 40 g of eligible 22K jewellery and 29 g of eligible 18K jewellery, multiply each weight by its own rate and add the two amounts. Check the <a href="/gold-rate">latest gold rates</a> and use the <a href="/gold-rate-calculation">gold value calculator</a> for each group. Compare the final offer with the itemised estimate.</p>`],
+    ],
+  }),
+  article({
     "id": 20301,
     "slug": "sell-gold-without-hallmark",
     "title": "Can You Sell Gold Without a Hallmark? A Valuation Checklist",
@@ -61,7 +1248,7 @@ export const editorialPosts = [
       [
         "review-the-offer",
         "Match the testing result with the written offer",
-        "<p>Ask for the tested purity, eligible weight, buying rate and payable amount for the item. If you compare an unmarked piece with a hallmarked piece, use the tested grades and eligible weights for each piece. For a step-by-step comparison, read our <a href=\"/blogs/compare-old-gold-buyers-with-itemised-quotes\">itemised quote guide</a> or use the <a href=\"/branch-locator\">branch locator</a> to plan a visit.</p>"
+        "<p>Ask for the tested purity, eligible weight, buying rate and payable amount for the item. If you compare an unmarked piece with a hallmarked piece, use the tested grades and eligible weights for each piece. For a step-by-step comparison, read our <a href=\"/blogs/compare-old-gold-buyers-with-itemised-quotes\">itemised quote guide</a> or use the <a href=\"/branches#branch-map\">branch locator</a> to plan a visit.</p>"
       ]
     ]
   }),
@@ -354,11 +1541,11 @@ export const editorialPosts = [
   article({
     "id": 20207,
     "slug": "kdm-gold-vs-hallmark",
-    "seoTitle": "What Is KDM Gold? KDM Meaning vs BIS Hallmark",
-    "title": "What Is KDM Gold? How It Differs From BIS Hallmarked Gold",
+    "seoTitle": "KDM vs 22 Carat Gold: What Does the Hallmark Mean?",
+    "title": "KDM vs 22 Carat Gold: What Does the Hallmark Mean?",
     "category": "Gold purity",
-    "description": "KDM is a trade term associated with older cadmium-based soldering. It describes a workmanship practice and does not establish the item’s gold purity.",
-    "excerpt": "KDM is a trade term associated with older cadmium-based soldering. It describes a workmanship practice and does not establish the item’s gold purity.",
+    "description": "KDM and 22K describe different things. KDM refers to a soldering method. 22 carat describes gold purity. A piece can be both, but a KDM stamp alone.",
+    "excerpt": "KDM and 22K describe different things. KDM refers to a soldering method. 22 carat describes gold purity. A piece can be both, but a KDM stamp alone does not establish 22K purity.",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/gold-testing-omio-scene.webp",
@@ -370,6 +1557,7 @@ export const editorialPosts = [
       "what is kdm in gold"
     ],
     "sections": [
+      ["resale-answer", "Is KDM gold the same as 22K?", "<p>A 916 mark identifies the 22K grade. When comparing two chains, ask for a reading on the links as well as the soldered joint. If the main metal tests as 22K, use the 22K buying rate for the eligible weight. Check <a href=\"/gold-rate\">today\u2019s indicative rates</a>.</p>"],
       [
         "first-check",
         "Check the joint and the main part of the piece",
@@ -385,11 +1573,11 @@ export const editorialPosts = [
   article({
     "id": 20208,
     "slug": "995-gold-meaning",
-    "seoTitle": "995 vs 999 Gold Price: Fineness and Value per Gram",
-    "title": "995 vs 999 Gold: Fineness and Price per Gram",
+    "seoTitle": "995 vs 999 Gold: Purity and Price Difference per Gram",
+    "title": "995 vs 999 Gold: Purity and Price Difference per Gram",
     "category": "Gold purity",
-    "description": "995 means nominal fineness of 995 parts per thousand and 999 means 999 parts per thousand. At the same gross weight, their nominal fine-gold content differs by 0.4%.",
-    "excerpt": "995 means nominal fineness of 995 parts per thousand and 999 means 999 parts per thousand. At the same gross weight, their nominal fine-gold content differs by 0.4%.",
+    "description": "995 gold is 99.5% pure and 999 is 99.9% pure. Compare the price difference per gram and per 10 grams using a dated IBJA example.",
+    "excerpt": "995 gold means 99.5% purity. 999 gold means 99.9% purity. The difference is 0.4 percentage points, or 0.04 g of gold in a 10 g bar. To compare prices, subtract the 995 rate from the 999 rate for the same date, session and weight.",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/buy-gold-jewellery.webp",
@@ -401,6 +1589,16 @@ export const editorialPosts = [
       "995 gold"
     ],
     "sections": [
+      [
+        "price-difference",
+        "What is the price difference between 995 and 999 gold?",
+        "<p>In one <a href='https://www.ibjarates.com/'>IBJA benchmark</a> for 24 December 2026, the difference was ₹503 per 10 g, or ₹50.30 per gram. This is a historical example. For a current comparison, use the latest matching 995 and 999 quotes.</p><table><caption>IBJA example for 24 December 2026</caption><thead><tr><th scope='col'>Grade</th><th scope='col'>Per 10 g</th><th scope='col'>Per gram</th></tr></thead><tbody><tr><th scope='row'>995</th><td>₹1,25,217</td><td>₹12,521.70</td></tr><tr><th scope='row'>999</th><td>₹1,25,720</td><td>₹12,572.00</td></tr><tr><th scope='row'>Difference</th><td>₹503</td><td>₹50.30</td></tr></tbody></table><p>For a 5 g bar, this example gives a difference of ₹251.50. A buyer may quote a different amount after checking the bar, its weight and purity. Compare the final amounts you would receive.</p>"
+      ],
+      [
+        "24k-grades",
+        "Is 995 gold 24K?",
+        "<p>Both 995 and 999 are grades of 24K gold. The number tells you how many parts out of 1,000 are gold. A 99.50% purity label means 995 fineness. If you see only 24K, ask which grade the seller used before comparing prices.</p>"
+      ],
       [
         "first-check",
         "Compare the same 10 g weight",
@@ -478,11 +1676,12 @@ export const editorialPosts = [
   article({
     "id": 20211,
     "slug": "20-carat-gold-purity-percentage",
-    "seoTitle": "20 Carat Gold Purity Percentage and Hallmark Number",
-    "title": "20 Carat Gold Purity Percentage and the 833 Mark",
+    "seoTitle": "20 Carat Gold Purity: 83.33% or 833? | Aryan Gold Buyers",
+    "title": "20 Carat Gold Purity Percentage: What Does 833 Mean?",
     "category": "Gold purity",
-    "description": "20 carat corresponds to about 83.33% nominal gold content. A fineness reading of 833 means 833 parts of gold per thousand.",
-    "excerpt": "20 carat corresponds to about 83.33% nominal gold content. A fineness reading of 833 means 833 parts of gold per thousand.",
+    "description": "20 carat gold is about 83.33% pure. The 833 mark means 83.3% gold. See how to convert 20K to a percentage and calculate gold content by weight.",
+    "excerpt": "20 carat gold contains about 83.33% gold by weight. The 833 mark corresponds to 20 carat gold and means 833 parts of gold per 1,000, or 83.3%. The difference comes from expressing purity in karats versus whole parts per thousand.",
+    "modifiedAt": "2026-12-28",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/gold-testing-omio-scene.webp",
@@ -493,6 +1692,16 @@ export const editorialPosts = [
       "20 carat gold hallmark"
     ],
     "sections": [
+      [
+        "purity-in-hindi",
+        "20 कैरेट में कितने प्रतिशत सोना होता है?",
+        "<p lang='hi'>20 कैरेट सोने में लगभग 83.33% सोना होता है। 20 को 24 से भाग देकर 100 से गुणा करें। 833 की मुहर का मतलब है कि 1,000 हिस्सों में 833 हिस्से सोने के हैं, यानी 83.3%।</p>"
+      ],
+      [
+        "833-in-carat",
+        "833 gold is how many carats?",
+        "<p>833 gold corresponds to 20 carats. To convert fineness to karats, multiply 833 by 24 and divide by 1,000. The result is 19.992, which corresponds to the 20K grade. For 10 g of metal at 833 fineness, the gold content is 8.33 g. By comparison, 10 g at 916 fineness contains 9.16 g of gold.</p><p>For the full hallmark, see <a href='/blogs/what-is-20-carat-gold'>what the 20K833 mark means</a> and <a href='/blogs/huid-number-on-gold'>how to check the HUID</a>.</p>"
+      ],
       [
         "first-check",
         "Convert the mark into a percentage",
@@ -508,11 +1717,11 @@ export const editorialPosts = [
   article({
     "id": 20212,
     "slug": "what-is-20-carat-gold",
-    "seoTitle": "What Is 20 Carat Gold? How Buyers Value It",
-    "title": "What Is 20 Carat Gold and How Do Buyers Value It?",
+    "seoTitle": "What Is 20 Carat Gold? 20K833 Hallmark and Purity Explained",
+    "title": "What Is 20 Carat Gold? 20K833 Hallmark and Purity Explained",
     "category": "Gold purity",
-    "description": "20K describes gold with a nominal gold fraction of 20/24. When you sell it, ask the buyer to record its measured purity and the gold-alloy weight used in the offer.",
-    "excerpt": "20K describes gold with a nominal gold fraction of 20/24. When you sell it, ask the buyer to record its measured purity and the gold-alloy weight used in the offer.",
+    "description": "What does 20K833 mean on gold? Learn how 20 carat gold compares with 22K, how to check the BIS hallmark and how buyers calculate a resale offer.",
+    "excerpt": "20 carat gold (20K) contains about 83.3% gold. A 20K833 stamp indicates 20 karats and 833 parts of gold per 1,000 parts of alloy. To check a modern BIS hallmark, look for the BIS mark and the six-character HUID alongside the purity grade.",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/buy-gold-jewellery.webp",
@@ -522,6 +1731,16 @@ export const editorialPosts = [
       "20 carat gold purity"
     ],
     "sections": [
+      [
+        "20k833-hallmark",
+        "What does the 20K833 hallmark mean?",
+        "<p>20K means 20 parts gold out of 24. The number 833 expresses fineness in parts per thousand. A stamp reading 20K833 alone cannot confirm that the item has a genuine BIS hallmark. Look for the BIS symbol, the purity mark and the six-character Hallmark Unique Identification number. Use the <a href='/blogs/huid-number-on-gold'>HUID verification guide</a> to check the number in the BIS Care app.</p>"
+      ],
+      [
+        "20k-vs-22k",
+        "20 carat vs 22 carat gold by weight",
+        "<p>For the same 10 g of gold alloy, the marked fineness gives these approximate fine-gold weights. Use the net metal weight after excluding stones and other non-gold parts.</p><table><caption>Gold content at the marked fineness</caption><thead><tr><th scope='col'>Mark</th><th scope='col'>Gold content</th><th scope='col'>Gold in 10 g</th></tr></thead><tbody><tr><th scope='row'>20K833</th><td>83.3%</td><td>8.33 g</td></tr><tr><th scope='row'>22K916</th><td>91.6%</td><td>9.16 g</td></tr></tbody></table><p>If a buyer quotes a rate per gram for 20K gold, multiply that rate by the eligible weight. The rate already reflects the purity, so applying 83.3% again would understate the estimate. Check <a href='/gold-rate'>published gold rates</a> and ask which rate applies to your piece.</p>"
+      ],
       [
         "first-check",
         "Keep a 20K piece separate from 22K jewellery",
@@ -622,11 +1841,11 @@ export const editorialPosts = [
   article({
     "id": 20216,
     "slug": "what-is-rose-gold",
-    "seoTitle": "What Is Rose Gold? Colour, Purity and Resale Value",
-    "title": "What Is Rose Gold? Colour, Karat and Selling Value",
+    "seoTitle": "Rose Gold Resale Value in India: Does It Sell for Less?",
+    "title": "Rose Gold Resale Value in India: Does It Sell for Less?",
     "category": "Gold purity",
-    "description": "Rose gold is a gold alloy whose pinkish tone usually comes from copper. Its colour doesn’t tell you its karat or selling price.",
-    "excerpt": "Rose gold is a gold alloy whose pinkish tone usually comes from copper. Its colour doesn’t tell you its karat or selling price.",
+    "description": "Rose gold has resale value. Its pink colour comes mainly from copper in the alloy. The selling price depends on the tested karat, eligible weight and.",
+    "excerpt": "Rose gold has resale value. Its pink colour comes mainly from copper in the alloy. The selling price depends on the tested karat, eligible weight and buyer\u2019s rate.",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/gold-testing-omio-scene.webp",
@@ -635,6 +1854,7 @@ export const editorialPosts = [
       "what is rose gold"
     ],
     "sections": [
+      ["resale-answer", "How does rose gold exchange value compare with cash?", "<p>For a 6 g rose gold ring that tests as 18K, compare the cash offer with the exchange credit. If a shop offers \u20b940,000 credit on a \u20b965,000 replacement, you pay \u20b925,000. If you can sell for \u20b939,000 and buy the same replacement for \u20b962,000, your net cost is \u20b923,000. Check <a href=\"/gold-rate\">today\u2019s indicative rates</a>.</p>"],
       [
         "first-check",
         "Find the karat separately from the colour",
@@ -812,7 +2032,7 @@ export const editorialPosts = [
       [
         "first-check",
         "Call before bringing jewellery, coins or bars",
-        "<p>Ask what items the shop handles, whether you need an appointment, and what to bring if an invoice is missing. Use the <a href=\"/branch-locator\">Aryan branch locator</a> to compare directions and opening hours in Bengaluru, Chennai or Hosur.</p>"
+        "<p>Ask what items the shop handles, whether you need an appointment, and what to bring if an invoice is missing. Use the <a href=\"/branches#branch-map\">Aryan branch locator</a> to compare directions and opening hours in Bengaluru, Chennai or Hosur.</p>"
       ],
       [
         "second-check",
@@ -1172,10 +2392,10 @@ export const editorialPosts = [
   article({
     "id": 20235,
     "slug": "150-gram-gold-price-today",
-    "title": "150 Gram Gold Price: Estimate a Multi-Piece Lot",
+    "title": "150 Gram Gold Price Today in India: 24K, 22K and 18K",
     "category": "Gold rates",
-    "description": "150 g equals 15 units of 10 g. Use that multiplier only when all eligible metal is valued at the same grade.",
-    "excerpt": "150 g equals 15 units of 10 g. Use that multiplier only when all eligible metal is valued at the same grade.",
+    "description": "Check the 150 gm gold price in India using Aryan’s latest 24K, 22K and 18K rates. Compare the value of 150 grams by purity and net weight.",
+    "excerpt": "To estimate the price of 150 grams of gold in India, multiply the rate per gram for your purity by 150. If the rate is quoted per 10 grams, multiply by 15. The table below uses Aryan Gold Buyers’ latest published rates for 24K, 22K and 18K.",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/calculator-jewellery.webp",
@@ -1185,6 +2405,16 @@ export const editorialPosts = [
       "150 grams gold price"
     ],
     "sections": [
+      [
+        "150-gram-price-bengali",
+        "১৫০ গ্রাম সোনার দাম কত?",
+        "<p lang='bn'>১৫০ গ্রাম সোনার আনুমানিক দাম জানতে আপনার সোনার ক্যারেট অনুযায়ী প্রতি গ্রামের দামকে ১৫০ দিয়ে গুণ করুন। প্রতি ১০ গ্রামের দাম দেওয়া থাকলে সেটিকে ১৫ দিয়ে গুণ করুন। উপরের ছকে ২৪, ২২ ও ১৮ ক্যারেটের হিসাব দেখুন। গয়নায় পাথর থাকলে শুধু সোনার ওজন ধরে হিসাব করুন।</p>"
+      ],
+      [
+        "net-weight-150",
+        "What if the jewellery weighs 150 g including stones?",
+        "<p>If a piece weighs 150 g and the evaluator measures 6 g of stones and other non-gold parts, use 144 g for the estimate. At the same purity, the difference is six times the per-gram rate. Ask for the measured weight and the final offer before deciding whether to sell.</p>"
+      ],
       [
         "first-check",
         "Do one line per purity group",
@@ -1764,10 +2994,10 @@ export const editorialPosts = [
   article({
     "id": 20102,
     "slug": "gold-loan-interest-rates",
-    "title": "Gold Loan Interest Rates in India: How to Compare a Quote",
+    "title": "Gold Loan Interest Rates in India: Compare Fees and Tenure",
     "category": "Gold loans",
-    "description": "Compare the full cost and the amount you receive.",
-    "excerpt": "Compare the full cost and the amount you receive. The loan amount per eligible gram and the interest rate measure different things.",
+    "description": "Compare current gold loan interest rates, fees and tenure. See how a lower annual rate can cost more and calculate the amount due at closure.",
+    "excerpt": "To find a low-interest gold loan, compare written quotes for the same amount and repayment date. Ask for the annual rate, all fees and the total due. A lender’s advertised minimum rate may apply only to certain amounts or repayment plans.",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/service-pledged-gold.webp",
@@ -1778,6 +3008,16 @@ export const editorialPosts = [
       "gold loan overdraft"
     ],
     "sections": [
+      [
+        "compare-rates",
+        "How to compare the lowest gold loan interest rates",
+        "<p>Check the lender’s current rate for your loan amount and repayment plan. Ask whether the rate can change and whether you qualify for the advertised minimum. Compare the cash you receive after deductions with the total you will repay, including any fees paid separately.</p><p>For example, suppose you borrow ₹1,00,000 for six months and repay the principal at the end. These illustrative quotes assume simple interest, no other charges and fees paid upfront.</p><table><caption>Six-month cost on ₹1,00,000</caption><thead><tr><th scope='col'>Annual rate</th><th scope='col'>Interest</th><th scope='col'>Fees</th><th scope='col'>Total cost</th></tr></thead><tbody><tr><td>9%</td><td>₹4,500</td><td>₹1,000</td><td>₹5,500</td></tr><tr><td>10%</td><td>₹5,000</td><td>₹200</td><td>₹5,200</td></tr></tbody></table><p>The 10% quote costs ₹300 less because the lower fees outweigh the extra interest. Ask for the lender’s repayment schedule before comparing an EMI loan with this example.</p>"
+      ],
+      [
+        "loan-tenure",
+        "How gold loan tenure affects interest",
+        "<p>Tenure is the time you have to repay the loan. With simple interest on an unchanged ₹1,00,000 balance at 10% a year, three months cost ₹2,500 in interest and six months cost ₹5,000. With monthly instalments, the outstanding balance can fall as you repay principal. Ask when interest is due, whether you can close early and what you owe on your intended repayment date.</p>"
+      ],
       [
         "amount",
         "Separate interest from the amount lent per gram",
@@ -1812,6 +3052,7 @@ export const editorialPosts = [
       "gold checking app"
     ],
     "sections": [
+      ["related-question", "How do you verify a BIS hallmark and HUID?", "<p>Use Verify HUID in the BIS Care app. Compare the result with the jewellery and invoice. A photo of a certificate alone cannot establish that the item carries the same mark.</p>"],
       [
         "find-code",
         "Locate the marks before opening the app",
@@ -1901,10 +3142,10 @@ export const editorialPosts = [
   article({
     "id": 20106,
     "slug": "gold-weight-units-india",
-    "title": "Gold Weight Units in India: Grams, Pavan, Tola and Bhori",
+    "title": "Kasulu Gold in Grams: How to Calculate the Weight",
     "category": "Gold weights",
-    "description": "One pavan or savaran is commonly treated as 8 g in South Indian jewellery quotations.",
-    "excerpt": "One pavan or savaran is commonly treated as 8 g in South Indian jewellery quotations. A standard tola is about 11.6638 g. Check local terms such as kasu or bhori with the invoice issuer before entering the weight.",
+    "description": "How much do 100 kasulu weigh? Use the grams per kasu on your bill to calculate the total. Compare examples for 1, 2, 4, 8, 10, 13 and 100 kasulu.",
+    "excerpt": "100 kasulu weigh 50 grams if each kasu weighs 0.5 g, or 100 grams if each weighs 1 g. There is no fixed weight for a kasu. Multiply the number of pieces by the weight per piece on your bill.",
     "readMinutes": 2,
     "publishedAt": "2026-12-17",
     "image": "/valuation-weight.webp",
@@ -1915,10 +3156,11 @@ export const editorialPosts = [
       "gold rate in tola"
     ],
     "sections": [
+      ["kasulu-in-grams", "How many grams are in 1 to 100 kasulu?", "<p>How many grams is 1 kasu? Check the weight stamped on the piece or listed on the bill. The two columns below are examples for equal-weight pieces. If the pieces differ, add their individual weights.</p><table><caption>Example weights for kasulu in grams</caption><thead><tr><th scope=\"col\">Count</th><th scope=\"col\">0.5 g each</th><th scope=\"col\">1 g each</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>0.5 g</td><td>1 g</td></tr><tr><th scope=\"row\">2</th><td>1 g</td><td>2 g</td></tr><tr><th scope=\"row\">4</th><td>2 g</td><td>4 g</td></tr><tr><th scope=\"row\">8</th><td>4 g</td><td>8 g</td></tr><tr><th scope=\"row\">10</th><td>5 g</td><td>10 g</td></tr><tr><th scope=\"row\">13</th><td>6.5 g</td><td>13 g</td></tr><tr><th scope=\"row\">100</th><td>50 g</td><td>100 g</td></tr></tbody></table><p>For 13 kasulu weighing 0.5 g each, multiply 13 × 0.5 to get 6.5 g. If your bill already lists the weight of the entire necklace, use that total. Ask the evaluator to separate stones and other non-gold parts before estimating the gold value.</p>"],
       [
         "common",
         "Use a confirmed unit from the receipt",
-        "<p>A pavan or savaran entry of 2.5 converts to 20 g using the 8 g convention. Two standard tola convert to about 23.3276 g. Bhori can be used for a tola-like unit in some markets. If the merchant used that convention, the standard tola conversion applies. Ask for the gram equivalent in writing where the word is unfamiliar or the invoice uses a local convention.</p>"
+        "<p>A pavan or savaran entry of 2.5 converts to 20 g using the 8 g convention. Two standard tola convert to about 23.3276 g. If your jeweller uses bhari or bhori to mean one standard tola, 1 bhari weighs about 11.6638 g. Ask for the gram equivalent in writing where the word is unfamiliar or the invoice uses a local convention.</p>"
       ],
       [
         "kasu",
@@ -2020,11 +3262,12 @@ export const editorialPosts = [
   article({
     "id": 20110,
     "slug": "import-gold-to-india",
-    "title": "Bringing Gold Jewellery to India: What to Check Before Travel",
+    "title": "How to Import Gold from Dubai to India: NRI Customs Rules",
     "category": "Gold rates",
-    "description": "Check the latest CBIC passenger baggage rules for your travel circumstances and the form of gold you carry.",
-    "excerpt": "Check the latest CBIC passenger baggage rules for your travel circumstances and the form of gold you carry. Keep invoices and confirm whether declaration or duty applies before travelling.",
-    "readMinutes": 2,
+    "description": "Bringing gold from Dubai to India? Check NRI passenger limits, duty-free jewellery allowances, customs duty and documents for a later sale.",
+    "excerpt": "If you bring gold from Dubai or Vietnam to India, check your eligibility, time abroad and the form of gold. The duty-free jewellery allowance and the duty-paid passenger limit have different conditions. Keep the invoice and declare dutiable gold to Customs.",
+    "modifiedAt": "2026-12-28",
+    "readMinutes": 3,
     "publishedAt": "2026-12-17",
     "image": "/experience-documentation.webp",
     "imageAlt": "Documents used in a gold transaction",
@@ -2033,6 +3276,22 @@ export const editorialPosts = [
       "passenger gold jewellery customs"
     ],
     "sections": [
+      ["related-question", "Should you declare a gold bar at an Indian airport?", "<p>If you are arriving from the USA with a gold bar, declare it to Customs and use the red channel for dutiable goods. Carry the invoice and details of the bar. Failure to declare can lead to seizure and penalties. Check the <a href=\"https://www.cbic.gov.in/resources/htdocs-cbec/frequently_asked_questions_faqs.pdf\">CBIC passenger guidance</a> before travelling.</p>"],
+      [
+        "nri-gold-limit",
+        "How much gold can an NRI carry to India?",
+        "<p>Under the Baggage Rules, 2026, a resident or tourist of Indian origin who has lived abroad for more than one year may qualify for a special duty-free jewellery allowance. The limit is 40 g for an eligible female passenger and 20 g for other eligible passengers. This allowance does not cover gold bullion. Check <a href='https://www.cbic.gov.in/resources/htdocs-cbec/frequently_asked_questions_faqs.pdf'>CBIC’s passenger FAQs, questions 48–51</a>.</p><p>For duty-paid gold, an eligible passenger of Indian origin or a valid Indian passport holder returning after at least six months abroad may bring up to 1 kg, subject to the notification’s conditions. Duty must be paid in convertible foreign currency. The 1 kg limit is not a duty-free allowance. Check the <a href='https://mumbaicustomszone3.gov.in/import-guidelines-for-gold-valuable'>Mumbai Customs gold import guidelines</a> before travelling.</p>"
+      ],
+      [
+        "customs-duty",
+        "What customs duty applies to gold from Dubai or Vietnam?",
+        "<p>Buying gold abroad does not by itself establish an allowance. Tell Customs your travel dates, the type of gold, its weight and value. Ask which passenger provision and rate apply on your arrival date. Check the current notifications linked by Customs because rates can change. Declare dutiable goods. Use the red channel if you need to pay duty on arrival or are carrying gold bullion. Check CBIC’s passenger FAQs for the rules on advance payment and declaration. These passenger rules cover baggage, not commercial shipments.</p>"
+      ],
+      [
+        "resale",
+        "Can I sell Dubai gold in India?",
+        "<p>For a resale enquiry, keep the original invoice, evidence of lawful import and any duty receipt. Ask the buyer to confirm whether it accepts your item and what proof of ownership it needs. The offer depends on the tested purity and eligible gold weight. Check <a href='/services/sell-gold'>how Aryan evaluates old gold</a> before arranging a visit.</p>"
+      ],
       [
         "details",
         "Gather the details Customs may need",
@@ -2205,7 +3464,7 @@ export const editorialPosts = [
         <p>Write down the measured purity, the gross weight and the weight used for the quote. Check whether the purity is written as a percentage, a fineness or a karat figure. If several pieces were grouped, ask whether the evaluator assessed each one separately.</p>
         <p>Use the <a href="/gold-rate-calculation">gold calculator</a> once you have the eligible weight and purity. Compare its assumptions with the figures on your offer.</p>`],
       ["compare-tests", "Ask how the buyer handles different readings", `
-        <p>If two readings differ, ask the evaluator what could explain the difference and which reading applies to each part. Keep your notes if you want another offer. Use the <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">itemised quote checklist</a> to compare both offers or <a href="/branch-locator">contact an Aryan branch</a> before you travel.</p>`],
+        <p>If two readings differ, ask the evaluator what could explain the difference and which reading applies to each part. Keep your notes if you want another offer. Use the <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">itemised quote checklist</a> to compare both offers or <a href="/branches#branch-map">contact an Aryan branch</a> before you travel.</p>`],
     ],
   }),
   article({
@@ -2249,7 +3508,7 @@ export const editorialPosts = [
       ["check-stones-and-hinges", "Ask which parts count toward the gold weight", `
         <p>An earring with a stone, enamel or a hinge can weigh more on the scale than the weight used in a gold offer. Ask what would need to be removed for assessment, what the procedure involves and whether you can keep the stones or other parts. Agree on any work before the buyer begins.</p>`],
       ["compare-one-item", "Request a quote for the one piece", `
-        <p>If you bring other jewellery too, ask for the earring to appear on its own line. That lets you decide whether to sell it separately. Review <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">what an itemised quote should show</a> or <a href="/branch-locator">contact your nearest Aryan branch</a> before you visit.</p>`],
+        <p>If you bring other jewellery too, ask for the earring to appear on its own line. That lets you decide whether to sell it separately. Review <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">what an itemised quote should show</a> or <a href="/branches#branch-map">contact your nearest Aryan branch</a> before you visit.</p>`],
     ],
   }),
   article({
@@ -2296,7 +3555,7 @@ export const editorialPosts = [
       ["records-and-consent", "Ask what records the branch needs", `
         <p>Call the branch and explain which records are available. Ask what identification and ownership information it requires for a sale. If ownership or who can authorise a sale is unclear, resolve that before committing to a transaction. Use the <a href="/blogs/old-gold-missing-invoice-visit-checklist">missing-invoice guide</a> to prepare for the call.</p>`],
       ["get-itemised-values", "Request a separate valuation for each piece", `
-        <p>An original set can include pieces of different gold grades or later repairs. A separate quote makes it easier to compare items and keep family pieces aside. <a href="/branch-locator">Find an Aryan branch</a> to ask about an in-person assessment.</p>`],
+        <p>An original set can include pieces of different gold grades or later repairs. A separate quote makes it easier to compare items and keep family pieces aside. <a href="/branches#branch-map">Find an Aryan branch</a> to ask about an in-person assessment.</p>`],
     ],
   }),
   article({
@@ -2340,7 +3599,7 @@ export const editorialPosts = [
       ["solid-hollow-filled", "Ask how a hollow or filled bangle is assessed", `
         <p>A hollow shape and a filled construction raise different questions. Ask whether the buyer has identified any filler or non-gold fittings and how those parts affect the eligible weight. If a test requires opening or marking a piece, ask what that involves and agree before the evaluator proceeds.</p>`],
       ["check-the-fragment-quote", "Ask for each bangle to be listed separately", `
-        <p>Confirm whether the quote covers only the broken pieces or also includes an intact matching bangle. Check the tested purity and weight on each line. For a second offer, take the same set of pieces so you can make a fair comparison. <a href="/services/sell-gold">Check the Aryan gold valuation process</a> and <a href="/branch-locator">find a branch nearby</a>.</p>`],
+        <p>Confirm whether the quote covers only the broken pieces or also includes an intact matching bangle. Check the tested purity and weight on each line. For a second offer, take the same set of pieces so you can make a fair comparison. <a href="/services/sell-gold">Check the Aryan gold valuation process</a> and <a href="/branches#branch-map">find a branch nearby</a>.</p>`],
       ["other-unmatched-pieces", "What if there are unmatched pieces in the same pouch?", `
         <p>Group the bangle fragments on their own. A loose earring can be assessed on a separate line, which makes it easier to see what each item contributes. Read the <a href="/blogs/sell-single-gold-earring">single gold earring checklist</a> if the matching piece is missing.</p>`],
     ],
@@ -2391,7 +3650,7 @@ export const editorialPosts = [
       ["compare-per-coin", "Compare each coin individually", `
         <p>If you want to sell both a 5 g coin and a 10 g coin, request a separate line for each. Ask the buyer to confirm the fineness and the rate applied. If one shop quotes a combined figure and another offers to buy only one coin, compare the matching line before choosing.</p>`],
       ["check-before-opening", "Ask before opening a sealed coin", `
-        <p>Keep the original invoice or certificate if available and check whether the evaluator needs to open the packaging for testing. See the <a href="/blogs/selling-gold-coins-original-packaging-checklist">sealed gold coin checklist</a> before proceeding. For an Aryan valuation, <a href="/branch-locator">contact the nearest branch</a> and describe the coin before you travel.</p>`],
+        <p>Keep the original invoice or certificate if available and check whether the evaluator needs to open the packaging for testing. See the <a href="/blogs/selling-gold-coins-original-packaging-checklist">sealed gold coin checklist</a> before proceeding. For an Aryan valuation, <a href="/branches#branch-map">contact the nearest branch</a> and describe the coin before you travel.</p>`],
       ["reconcile-per-gram-and-per-coin", "How to compare a per-gram rate with a per-coin offer", `
         <p>Suppose one buyer gives a per-gram rate for the coin’s confirmed fineness and a second buyer offers a single figure for the whole coin. Multiply the first rate by the eligible weight and confirm whether the buyer makes any adjustments. Compare the resulting net amount with the second offer for that same coin.</p>
         <p>Check that neither quote assumes the weight of the outer case. If the coin is sealed, ask how the buyer will verify the item before you approve opening it.</p>`],
@@ -2436,12 +3695,12 @@ export const editorialPosts = [
       ["describe-items", "Describe your items on the call", `
         <p>Say whether you have a chain, ring, coins or a mixed lot. Mention stones, damaged pieces and any items you want assessed separately. Ask which original records to bring, especially if the purchase invoice is missing. See <a href="/documents">Aryan’s document checklist</a> before you set out.</p>`],
       ["confirm-branch-hours", "Check the address, hours and appointment details", `
-        <p>Confirm that the listing is for the specific branch you plan to visit and check opening hours for that day. Use the <a href="/branch-locator">Aryan branch locator</a> for directions. If you cannot travel, ask whether a <a href="/services/doorstep-valuation">doorstep assessment</a> is available for your PIN code.</p>`],
+        <p>Confirm that the listing is for the specific branch you plan to visit and check opening hours for that day. Use the <a href="/branches#branch-map">Aryan branch locator</a> for directions. If you cannot travel, ask whether a <a href="/services/doorstep-valuation">doorstep assessment</a> is available for your PIN code.</p>`],
       ["confirm-payment", "Ask what the buyer means by cash for gold", `
         <p>Confirm the permitted payment method, when the funds would be available and what receipt you would receive. Ask if you can review a written offer before deciding. Use the <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">gold buyer comparison guide</a> if you plan to get more than one quote.</p>`],
       ["three-questions-to-ask", "Three questions to ask when you call", `
         <ol><li>Can you assess my type of jewellery, and what documents should I bring?</li><li>Can I review the tested purity, eligible weight and final offer before deciding?</li><li>If I accept the offer, how and when will I be paid?</li></ol>
-        <p>If you are choosing between two locations, confirm travel time, opening hours and whether you need an appointment. Use the <a href="/branch-locator">Aryan branch locator</a> to check the address of the location you plan to visit.</p>`],
+        <p>If you are choosing between two locations, confirm travel time, opening hours and whether you need an appointment. Use the <a href="/branches#branch-map">Aryan branch locator</a> to check the address of the location you plan to visit.</p>`],
     ],
   }),
   article({
@@ -2463,7 +3722,7 @@ export const editorialPosts = [
       ["mark-and-repairs", "Show the hallmark and any repairs", `
         <p>Bring an invoice or repair record if you have one. Tell the evaluator whether the band has been resized, soldered or fitted with a new setting. Ask which part was tested and what purity goes on the quote. If the ring is white gold, see <a href="/blogs/white-gold-ring-valuation-guide">how a white gold ring is assessed</a>.</p>`],
       ["compare-ring-quotes", "Compare what you would actually receive", `
-        <p>Suppose one quote uses 4 g of eligible 18K gold and another uses 3.6 g for the same ring. Ask what accounts for the difference before comparing the total. Check the per-gram buying rate, any separate stone value or adjustments, and the final amount. Use the <a href="/gold-rate-calculation">gold resale calculator</a> for an estimate or <a href="/branch-locator">find an Aryan branch</a> to ask about an assessment.</p>`],
+        <p>Suppose one quote uses 4 g of eligible 18K gold and another uses 3.6 g for the same ring. Ask what accounts for the difference before comparing the total. Check the per-gram buying rate, any separate stone value or adjustments, and the final amount. Use the <a href="/gold-rate-calculation">gold resale calculator</a> for an estimate or <a href="/branches#branch-map">find an Aryan branch</a> to ask about an assessment.</p>`],
     ],
   }),
   article({
@@ -2549,7 +3808,7 @@ export const editorialPosts = [
       ["confirm-the-balance", "Confirm the hospital bill and payment deadline", `
         <p>Sanjay asks which charges are due, which amounts are still estimates and when the hospital needs payment. His family has a confirmed balance of ₹28,000 in this example. They organise the rest of the payment separately while a family member checks what one piece of unused jewellery might sell for.</p>`],
       ["get-an-in-person-quote", "One piece is valued at the branch", `
-        <p>The owner uses the <a href="/branch-locator">branch locator</a> and takes the item and the available purchase records to an <a href="/services/sell-gold">in-person gold valuation</a>. She reviews the weight, purity and amount payable. An illustrative offer of ₹11,000 would contribute to the bill, leaving ₹17,000 to cover from the arrangements already made.</p>`],
+        <p>The owner uses the <a href="/branches#branch-map">branch locator</a> and takes the item and the available purchase records to an <a href="/services/sell-gold">in-person gold valuation</a>. She reviews the weight, purity and amount payable. An illustrative offer of ₹11,000 would contribute to the bill, leaving ₹17,000 to cover from the arrangements already made.</p>`],
       ["confirm-when-funds-are-available", "They check the payment timing before relying on it", `
         <p>They confirm which payment method applies and when the funds would be available. A valuation appointment is separate from the hospital’s payment schedule. Check <a href="/documents">what to bring to a valuation</a> or read the <a href="/blogs/sell-gold-payment-and-transaction-record">payment and transaction checklist</a>.</p>`],
     ],
@@ -2595,7 +3854,7 @@ export const editorialPosts = [
       ["compare-the-items", "They decide what they are willing to sell", `
         <p>They keep the pieces they want to pass down and ask for itemised quotes on the rest. In this example, the two pieces they sell produce ₹32,000, leaving ₹18,000 still to save toward the target. The couple records the amount once payment is received. The story’s figures are examples, while real offers vary with weight, purity and the rate applied.</p>`],
       ["check-the-quote-before-committing", "They confirm the offer before updating the budget", `
-        <p>They ask when payment will arrive and keep the transaction record with their savings notes. To prepare for an assessment, see <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">how to compare itemised gold offers</a> and <a href="/branch-locator">find an Aryan Gold Buyers branch</a>. Check the <a href="/services/sell-gold">gold selling process</a> for details on what to bring.</p>`],
+        <p>They ask when payment will arrive and keep the transaction record with their savings notes. To prepare for an assessment, see <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">how to compare itemised gold offers</a> and <a href="/branches#branch-map">find an Aryan Gold Buyers branch</a>. Check the <a href="/services/sell-gold">gold selling process</a> for details on what to bring.</p>`],
     ],
   }),
   article({
@@ -2616,7 +3875,7 @@ export const editorialPosts = [
       ["prepare-a-mixed-lot", "Prepare a mixed lot before the visit", `
         <p>If you are carrying a chain, a ring and broken pieces, keep the pieces grouped with any bills you have for them. Ask for individual figures if you are considering selling only part of the lot. That lets you compare the weight and tested purity for each piece before deciding.</p>`],
       ["before-you-travel", "Check what the branch needs before you travel", `
-        <p>Read the <a href="/documents">documents checklist</a>, especially if an old purchase bill is missing. If Bommanahalli is inconvenient from your starting point, compare locations in the <a href="/branch-locator">branch locator</a> by PIN code.</p>
+        <p>Read the <a href="/documents">documents checklist</a>, especially if an old purchase bill is missing. If Bommanahalli is inconvenient from your starting point, compare locations in the <a href="/branches#branch-map">branch locator</a> by PIN code.</p>
         <p>For documents and quote comparisons across the city, use <a href="/blogs/sell-gold-in-bangalore">the Bengaluru gold-selling checklist</a>.</p>`],
     ],
   }),
@@ -2784,7 +4043,7 @@ export const editorialPosts = [
     keywords: ["sell gold in Bangalore", "where to sell gold in Bangalore", "old gold buyers Bengaluru"],
     sections: [
       ["choose-the-branch", "Choose your branch by neighbourhood", `
-        <p>Check the <a href="/branches?city=Bangalore">Bengaluru branch list</a> for the locality that suits you. If you are searching from South Bengaluru, check the <a href="/branches/karnataka/bengaluru/jayanagar">Jayanagar branch</a>. For west Bengaluru, check <a href="/branches/karnataka/bengaluru/vijayanagar">Vijayanagar</a>. Use the <a href="/branch-locator">branch locator</a> to compare directions from your PIN code. For a visit to Jalahalli, check the <a href="/branches/karnataka/bengaluru/head-office">head office address and directions</a>. If you are travelling across the city, confirm the branch name in your appointment so you can use the matching map directions.</p>`],
+        <p>Check the <a href="/sell-gold-bengaluru">Bengaluru branch list</a> for the locality that suits you. If you are searching from South Bengaluru, check the <a href="/branches/karnataka/bengaluru/jayanagar">Jayanagar branch</a>. For west Bengaluru, check <a href="/branches/karnataka/bengaluru/vijayanagar">Vijayanagar</a>. Use the <a href="/branches#branch-map">branch locator</a> to compare directions from your PIN code. For a visit to Jalahalli, check the <a href="/branches/karnataka/bengaluru/head-office">head office address and directions</a>. If you are travelling across the city, confirm the branch name in your appointment so you can use the matching map directions.</p>`],
       ["prepare-the-visit", "Bring the items and records you want reviewed", `
         <p>Bring the actual jewellery, coins or other eligible items. If a set includes something you plan to keep, point it out before the evaluation. Separate items with different invoices so the evaluator can match each record to the right piece. Review the <a href="/documents">Aryan documents checklist</a> and call ahead if the original bill is missing.</p>`],
       ["use-the-quote", "Check the quote before accepting it", `
@@ -2891,11 +4150,11 @@ export const editorialPosts = [
   article({
     id: 20024,
     slug: "70-gram-gold-price-today",
-    title: "70 Gram Gold Price Today: Check the Rate Before Estimating",
-    seoTitle: "70 Gram Gold Price Today: Use the Published Rate | Aryan",
+    title: "70 Gram Gold Price Today in India: 24K, 22K and 18K",
+    seoTitle: "70 Gram Gold Price Today in India: 24K, 22K and 18K",
     category: "Gold weights",
-    description: "Find the current per-gram rate for your purity and multiply it by 70 g. Check whether the weight is gold-only before relying on the estimate.",
-    excerpt: "To estimate the current metal value of 70 g, multiply the published per-gram rate for your gold grade by 70. If 70 g is the full weight of stone-set jewellery, confirm the eligible gold weight first.",
+    description: "See today’s 70 gram gold price in India for 24K, 22K and 18K gold. Compare Aryan’s published rates per gram and the estimated value of 70 g.",
+    excerpt: "For 70 grams of gold in India, multiply the rate per gram for your purity by 70. The table below uses Aryan’s latest published rates. For jewellery, deduct stones and other non-gold parts before estimating the offer.",
     readMinutes: 2,
     image: "/journal-pexels/70-gram-gold-price-today.webp",
     imageAlt: "Gold-coloured coins on a white surface",
@@ -2913,10 +4172,10 @@ export const editorialPosts = [
   article({
     id: 20025,
     slug: "70-gram-gold-price-today-guide-334",
-    title: "What Can Make Up 70 g of Gold Jewellery? A Mixed-Lot Checklist",
-    seoTitle: "How to Value a 70 g Mixed Jewellery Lot | Aryan",
+    title: "70 Gram Gold Jewellery: How to Price a Mixed Lot",
+    seoTitle: "70 Gram Gold Jewellery: How to Price a Mixed Lot",
     category: "Gold weights",
-    description: "Estimate the price of 70 grams of gold at the matching rate. See how mixed purities, stones and eligible weight change a jewellery quote.",
+    description: "See how to estimate the price of 70 grams of mixed gold jewellery. Separate the pieces by purity and subtract the weight of stones and fittings.",
     excerpt: "A 70 g jewellery lot can contain different pieces, grades and non-gold components. Start by listing the pieces and their recorded weights, then calculate by the eligible weight for each tested grade.",
     quickAnswer: "For a 70 g mixed lot, list the pieces and keep separate totals for gold of different tested purities. If all 70 grams are eligible gold of the same purity, multiply 70 by the matching per-gram rate. For mixed jewellery, calculate each purity group separately.",
     readMinutes: 2,
@@ -2938,23 +4197,24 @@ export const editorialPosts = [
   article({
     id: 20026,
     slug: "gold-rate-weekends-bank-holidays",
-    title: "Gold Rate on Weekends and Bank Holidays in India",
-    seoTitle: "IBJA Gold Rate Schedule for Weekends & Holidays | Aryan",
+    title: "Does the Gold Rate Change on Saturday and Sunday in India?",
+    seoTitle: "Does Gold Rate Change on Saturday and Sunday in India?",
     category: "Gold rates",
-    description: "Check the IBJA publication schedule for Saturdays, Sundays and Central Government holidays, and find out which rate date to look for after a break.",
-    excerpt: "Does the gold rate change on Sunday in India? IBJA does not publish a new opening or closing gold rate on Sundays or Saturdays. Check the date of the latest published rate, usually Friday if it was a publication day. A buyer’s quote can still differ, so confirm the rate and branch hours before you visit.",
+    description: "Does the gold rate change on Sunday? IBJA publishes no weekend rates. See which date to check on Saturday, Sunday or a holiday before selling gold.",
+    excerpt: "IBJA publishes no new gold rate on Saturday or Sunday in India. Check the latest dated rate, usually Friday’s. A buyer’s offer can still change because the buying rate, purity and net gold weight affect the quote.",
+    modifiedAt: "2026-12-28",
     readMinutes: 2,
     image: "/journal-pexels/gold-rate-weekends-bank-holidays.webp",
     imageAlt: "Calendar with a pen",
     imageCreditUrl: "https://www.pexels.com/photo/a-black-and-white-calendar-with-a-pen-on-top-28353121/",
     keywords: ["gold rate on bank holidays", "gold rate weekends bank holidays", "does gold rate change on sunday"],
     sections: [
-      ["sunday-gold-rate", "Which gold rate should you check on Sunday?", `
-        <p>Use the most recent dated IBJA release as a benchmark. If Friday was also a publication holiday, look for the previous release. Check the timestamp on <a href="/gold-rate">Aryan’s published gold rates</a> and confirm which buying rate the branch would apply. Use the <a href="/branch-locator">branch locator</a> to check Sunday hours for the branch you plan to visit.</p>`],
-      ["check-the-publication-date", "Check the date of the last benchmark release", `
-        <p>IBJA’s publication terms exclude Saturdays, Sundays and Central Government holidays. If a Friday is an excluded day, the latest published rate during the weekend may come from an earlier date. Look at the date on the latest available release. A local bank closure and IBJA’s release schedule are separate. <a href="https://ibjarates.com/index.html">IBJA official rates and terms</a></p>`],
+      ["sunday-gold-rate", "Does the gold rate change on Sunday?", `
+        <p>No new IBJA opening or closing rate is published on Sunday. If Friday was a Central Government holiday, use the last available publication before Friday. Check the date and purity on <a href="/gold-rate">Aryan’s published rates</a> before estimating your gold’s value.</p>`],
+      ["check-the-publication-date", "Will the gold rate change on Saturday?", `
+        <p>IBJA does not publish a Saturday benchmark. A shop may still update its own buying offer. Ask which rate per gram applies to your jewellery and when the quote expires. A local bank holiday does not automatically mean IBJA has paused publication. Check the <a href="https://www.ibjarates.com/">official IBJA rates and schedule</a>.</p>`],
       ["separate-hours-and-payment", "Check branch hours and payment timing separately", `
-        <p>The day a benchmark is published does not tell you when a branch opens or when a payment can be processed. If you plan to visit on a holiday, check the <a href="/branches">Aryan branch directory</a> and ask the branch what appointment and payment timing applies. Confirm which buying rate the quote uses before agreeing to a sale.</p>`],
+        <p>Aryan Gold Buyers branches open Monday to Saturday, 9:30 AM to 6:00 PM, and close on Sundays. Check <a href="/branches">branch hours and directions</a> before a holiday visit. Ask when payment will be available if you decide to sell.</p>`],
       ["after-the-holiday", "Check for a newer rate after the holiday", `
         <p>If you wait until the next working day, look for a fresh timestamp on the <a href="/gold-rate">published rates page</a>. If you compare quotes from different days, compare the rate date alongside the purity and weight. See the <a href="/blogs/weekend-gold-valuation-india">weekend visit guide</a> for a checklist you can use before leaving home.</p>`],
     ],
@@ -2962,18 +4222,20 @@ export const editorialPosts = [
   article({
     id: 20027,
     slug: "tola-to-gram-converter",
-    title: "Tola to Gram Converter for Gold",
-    seoTitle: "Tola to Gram Converter: 1 Tola = 11.6638 g | Aryan",
+    title: "Tola to Gram Converter: How Many Grams in 1 Tola of Gold?",
+    seoTitle: "Tola to Gram Converter: 1 Tola Gold in Grams | Aryan",
     category: "Gold weights",
-    description: "Convert tola to grams with a working calculator. Compare half, one and two tola, or convert grams back to tola before estimating gold value.",
-    excerpt: "One standard tola is 11.6638 grams, and 1 gram is about 0.08574 tola. Enter your tola weight in the converter. For a gold value estimate, use the converted weight and a per-gram rate for the matching purity.",
+    description: "1 tola of gold is about 11.6638 grams. Convert tola or tulam to grams, check 10 tola in grams and use the result to estimate your gold’s value.",
+    excerpt: "1 tola of gold weighs about 11.6638 grams. 10 tola weigh 116.638 grams. If your jeweller uses tulam or thulam to mean standard tola, 1 tulam is also about 11.6638 grams. Enter any weight below to convert it.",
+    modifiedAt: "2026-12-28",
     readMinutes: 2,
     image: "/journal-pexels/tola-to-gram-converter.webp",
     imageAlt: "Calculator and handwritten figures",
     imageCreditUrl: "https://www.pexels.com/photo/bookkeeper-writing-down-on-paper-while-using-calculator-4476375/",
     keywords: ["tola to gram converter", "1 tola in grams", "2 tola gold in grams"],
     sections: [
-      ["convert-standard-tola", "Multiply the tola weight by 11.6638", `
+      ["convert-standard-tola", "How to convert tola and tulam to grams", `
+        <p>Multiply the number of standard tola by 11.6638038, then round the result. For example, 10 tola × 11.6638038 = 116.638038 g, displayed as 116.638 g. If your receipt says tulam, check that the seller uses the standard tola weight. A pavan or savaran is 8 g on our calculator.</p>
         <p>Half a tola is approximately 5.8319 g, one tola is 11.6638 g, and two tola are 23.3276 g. To convert grams to tola, divide the gram weight by 11.6638. For example, 10 grams of gold is about 0.8574 tola, and 20 grams is about 1.7147 tola. Use the printed unit on your receipt and check with the issuer if the wording is unclear. <a href="https://www.mmtcpamp.com/blog/blog-detail/1-tola-gold-into-gram">MMTC-PAMP’s explanation of tola conversion</a></p>`],
       ["enter-the-result-in-grams", "Enter the converted weight in grams mode", `
         <p>After converting, enter the result into the <a href="/gold-rate-calculation">Aryan calculator</a> in grams mode. For a normal one-tola entry, that means entering approximately 11.6638 grams. If the invoice uses pavan, use its own 8 g conversion or the pavan setting.</p>`],
@@ -2984,22 +4246,24 @@ export const editorialPosts = [
   article({
     id: 20028,
     slug: "gold-weight-conversion-chart",
-    title: "Gold Weight Conversion Chart: Grams, Pavan and Tola",
-    seoTitle: "Gold Weight Conversion Chart: Grams, Pavan, Tola | Aryan",
+    title: "1 Sovereign Gold in Grams: Savaran and Pavan Chart",
+    seoTitle: "1 Sovereign Gold in Grams: Savaran and Pavan Chart",
     category: "Gold weights",
-    description: "Look up gold weights in grams, pavan, savaran and tola. Check which unit is printed on the bill before estimating jewellery value.",
-    excerpt: "On the Aryan calculator, 1 pavan or savaran equals 8 g. One standard tola equals about 11.6638 g. Select the unit printed on your jewellery bill before converting.",
+    description: "How many grams are in 1 sovereign of gold? Use the 8 g jewellery conversion chart for 10, 50, 100 and 160 sovereigns, savaran and pavan.",
+    excerpt: "1 sovereign of gold equals 8 grams when your jewellery bill uses the 8 g convention. Multiply by 8 to convert sovereigns to grams. At this weight, 10 sovereigns equal 80 g, 50 equal 400 g, 100 equal 800 g and 160 equal 1,280 g. The same conversion applies to savaran and pavan billed at 8 g each.",
+    modifiedAt: "2026-12-28",
     readMinutes: 2,
     image: "/journal-pexels/gold-weight-conversion-chart.webp",
     imageAlt: "Calculator and reference figures on a desk",
     imageCreditUrl: "https://www.pexels.com/photo/office-desk-with-calculator-and-financial-report-33175669/",
-    keywords: ["gold weight conversion chart", "pavan to grams chart", "sovereign to grams", "savaran in grams"],
+    keywords: ["1 sovereign gold in grams", "50 sovereign gold in grams", "gold weight conversion chart", "pavan to grams chart", "sovereign to grams", "savaran in grams"],
     sections: [
-      ["weight-reference", "Quick reference for jewellery weights", `
-        <table><caption>Approximate gram equivalents</caption>
-          <thead><tr><th scope="col">Weight on bill</th><th scope="col">Grams</th></tr></thead>
-          <tbody><tr><td>0.5 pavan</td><td>4 g</td></tr><tr><td>1 pavan or savaran</td><td>8 g</td></tr><tr><td>1.5 pavan</td><td>12 g</td></tr><tr><td>5 pavan</td><td>40 g</td></tr><tr><td>10 pavan</td><td>80 g</td></tr><tr><td>0.5 standard tola</td><td>5.8319 g</td></tr><tr><td>1 standard tola</td><td>11.6638 g</td></tr><tr><td>2 standard tola</td><td>23.3276 g</td></tr></tbody></table>
-        <p>If a South Indian jewellery bill uses “sovereign” as shorthand for an 8 g unit, the pavan column applies. For a sovereign coin or a bill with an unclear unit, use the stated weight on the document or get the item weighed.</p>`],
+      ["related-question", "How many grams is 10 savaran?", "<p>At 8 g per savaran, 10 savaran equals 80 grams. If your bill uses savara or savaram, check the unit weight before multiplying. For the price, multiply 80 by the current rate per gram for that purity.</p>"],
+      ["weight-reference", "How many grams are in 1 sovereign of gold?", `
+        <table><caption>Savaran, pavan and sovereign to grams at 8 g per unit</caption>
+          <thead><tr><th scope="col">Sovereigns, savaran or pavan</th><th scope="col">Grams</th></tr></thead>
+          <tbody><tr><td>0.5</td><td>4 g</td></tr><tr><td>1</td><td>8 g</td></tr><tr><td>1.5</td><td>12 g</td></tr><tr><td>5</td><td>40 g</td></tr><tr><td>10</td><td>80 g</td></tr><tr><td>20</td><td>160 g</td></tr><tr><td>25</td><td>200 g</td></tr><tr><td>30</td><td>240 g</td></tr><tr><td>50</td><td>400 g</td></tr><tr><td>100</td><td>800 g</td></tr><tr><td>160</td><td>1,280 g</td></tr></tbody></table><table><caption>Standard tola to grams</caption><thead><tr><th scope="col">Tola</th><th scope="col">Approximate grams</th></tr></thead><tbody><tr><td>0.5 standard tola</td><td>5.8319 g</td></tr><tr><td>1 standard tola</td><td>11.6638 g</td></tr><tr><td>2 standard tola</td><td>23.3276 g</td></tr></tbody></table>
+        <p>To convert grams back to sovereigns, divide by 8. For example, 40 g ÷ 8 = 5 sovereigns. Use this conversion only when the bill defines a sovereign as 8 g. For a sovereign coin or a bill with an unclear unit, use the stated weight on the document or get the item weighed.</p>`],
       ["convert-a-bill", "Convert each line on the bill separately", `
         <p>If one piece is listed as 2 pavan and another as 1 tola, convert them to 16 g and about 11.6638 g before adding. Use the <a href="/blogs/tola-to-gram-converter">interactive tola converter</a> for a decimal value, or select pavan mode on the <a href="/gold-rate-calculation">Aryan calculator</a> for a pavan entry.</p>`],
       ["from-weight-to-estimate", "Use the right weight for a resale estimate", `
@@ -3025,7 +4289,7 @@ export const editorialPosts = [
         <p>If you have several bars, label your own notes so you can tell which quoted amount belongs to which bar. Ask the buyer to confirm which items it can assess. BIS publishes a <a href="https://www.bis.gov.in/wp-content/uploads/2024/09/List-of-BIS-Licensed-Gold-Refineries-2024.pdf">list of licensed gold refineries and mints (PDF)</a>.</p>`],
       ["confirm-testing", "Ask what testing requires before opening a sealed bar", `
         <p>Ask whether the evaluator can begin with the sealed bar and what happens if it needs to be tested outside the pack. Agree on what handling is involved before a seal is opened. If the bar has a case, holder or attachment, ask which weight will be used in the offer.</p>
-        <p>You can check Aryan’s <a href="/documents">documents checklist</a> and call ahead with the bar’s details. The <a href="/branch-locator">branch locator</a> shows the address and visit information.</p>`],
+        <p>You can check Aryan’s <a href="/documents">documents checklist</a> and call ahead with the bar’s details. The <a href="/branches#branch-map">branch locator</a> shows the address and visit information.</p>`],
       ["compare-bar-offers", "Compare offers for the exact same bar", `
         <p>Ask for the measured weight, the purity used, the buying rate and the amount payable for each bar. If the quote refers to a rate per 10 g, divide by ten for a like-for-like comparison with a per-gram quote of the same grade. Use the <a href="/gold-rate">published gold rates</a> as a reference and confirm how the evaluator arrived at the buying offer.</p>`],
     ],
@@ -3104,7 +4368,7 @@ export const editorialPosts = [
         <p>Tell the branch if you have a preferred payment method and ask what it can offer for your transaction. Confirm when payment is expected and whether any document or verification step still has to be completed. If payment is by transfer, make sure any details you supply are correct and ask how the branch will confirm the transfer.</p>`],
       ["keep-the-transaction-record", "Check the transaction record before you leave", `
         <p>Ask for a record of the items sold, the final amount, the branch and the transaction date. If there is a payment reference, keep it with your record so you can follow up if needed. If you sold only some of the items you brought, confirm the record lists the ones you agreed to sell.</p>
-        <p>To ask about a specific location before travelling, use the <a href="/branch-locator">Aryan Gold Buyers branch locator</a>.</p>`],
+        <p>To ask about a specific location before travelling, use the <a href="/branches#branch-map">Aryan Gold Buyers branch locator</a>.</p>`],
       ["check-the-confirmation", "What to check when payment is confirmed", `
         <p>Before leaving, match the transaction amount to the final quote and confirm that the receipt identifies the pieces you sold. If payment is by bank transfer, confirm which details the buyer needs and ask for the transaction reference or expected settlement time.</p>
         <p>If you sell only part of a set, make sure the record excludes the pieces you kept. Keep your copy of the itemised quote together with the transaction record.</p>`],
@@ -3113,11 +4377,11 @@ export const editorialPosts = [
   article({
     id: 20001,
     slug: "gold-fixing-benchmark-vs-jewellery-quote",
-    title: "What Is Gold Fixing, and Why Is Your Jewellery Quote Different?",
-    seoTitle: "Gold Fixing vs Your Jewellery Quote | Aryan Gold Buyers",
+    title: "Gold Fixing Explained: London Gold Fix Times in India",
+    seoTitle: "Gold Fixing Explained: London Gold Fix Times in India",
     category: "Gold rates",
-    description: "Learn how the LBMA Gold Price is set, how IBJA rates are quoted in India, and what to ask about the rate used for your old gold.",
-    excerpt: "Gold fixing is the process of setting a benchmark gold price at a scheduled auction. A jewellery buying offer also depends on the rate the buyer applies, the tested purity and the weight used in the valuation.",
+    description: "See London gold fixing times in India for summer and winter, who sets the benchmark and how IBJA rates differ from a jewellery offer.",
+    excerpt: "Gold fixing sets a benchmark price through a London auction twice on auction days. In India, the auctions start at 4 pm and 8:30 pm IST during British Summer Time, or 4:30 pm and 9 pm IST when London uses GMT. Indian buyers use local rates, purity and weight to calculate jewellery offers.",
     readMinutes: 3,
     image: "/journal-pexels/gold-fixing-benchmark-vs-jewellery-quote.webp",
     imageAlt: "Stacks of gold-coloured coins",
@@ -3127,6 +4391,13 @@ export const editorialPosts = [
       ["what-gold-fixing-means", "What does gold fixing mean?", `
         <p>In price reports, gold fixing usually refers to the process behind the LBMA Gold Price, a benchmark for gold delivered in London. ICE Benchmark Administration administers the auction. The price is set at 10:30 a.m. and 3:00 p.m. London time on auction days and is quoted in US dollars per troy ounce.</p>
         <p>Those scheduled prices are snapshots. The market can move between auctions. If you see a headline with a time attached, check whether it names the London benchmark, an intraday market price or a rate published in India. <a href="https://www.lbma.org.uk/prices-and-data/about-lbma-dauly-auction-prices">LBMA’s daily auction price guide</a></p>`],
+      ["india-fixing-times", "What time is the London gold fix in India?", `
+        <p>India stays on IST all year. London changes clocks, so the same auction starts half an hour later in India when the UK returns to GMT.</p>
+        <ul><li>British Summer Time (BST): 10:30 am and 3 pm in London correspond to 4 pm and 8:30 pm IST.</li>
+        <li>Greenwich Mean Time (GMT): 10:30 am and 3 pm in London correspond to 4:30 pm and 9 pm IST.</li></ul>
+        <p>These are auction start times. The final price depends on when the auction ends. Check the <a href="https://www.lbma.org.uk/prices-and-data/about-lbma-dauly-auction-prices">LBMA auction schedule</a> for publication days.</p>`],
+      ["india-gold-price", "Who fixes the gold price in India?", `
+        <p>There is no single nationwide price for every jewellery sale. IBJA publishes Indian benchmarks by purity. A buyer sets its own offer. For a 22K chain, compare the 916 benchmark with the buyer’s 22K rate in the same unit. Check <a href="/gold-rate">today’s indicative gold rates</a> before asking for a valuation.</p>`],
       ["compare-the-units", "Compare the currency, unit and purity", `
         <p>The India Bullion and Jewellers Association (IBJA) publishes opening and closing benchmark rates in rupees for different gold grades, including 999, 916 and 750. Its gold table uses 10 grams. For example, a hypothetical 916 rate of ₹90,000 per 10 grams is ₹9,000 per gram at that same grade. The calculation changes the unit only. <a href="https://ibjarates.com/index.html">IBJA’s published rates</a></p>
         <p>If you start from a price quoted for 916 gold, the rate already reflects that grade. Multiplying it by 0.916 again would reduce the estimate twice. If you start from a fine-gold rate, apply the measured purity once to estimate the fine gold contained in the piece.</p>`],
@@ -3157,7 +4428,7 @@ export const editorialPosts = [
         <p>If the necklace has a pendant that unclips, ask for separate figures for the strand and pendant. If you intend to keep an heirloom clasp or pendant, say so before accepting a quote. Ask what the proposed test involves before any handling that could alter the piece.</p>`],
       ["check-purity-and-paperwork", "Check purity, paperwork and the quote", `
         <p>Show the evaluator any hallmark or purchase record you have. Ask which part was tested, especially if a clasp or bead was replaced. See <a href="/how-it-works">how a branch valuation works</a> and review the <a href="/documents">documents checklist</a> before travelling.</p>
-        <p>When you get the quote, record the pieces included, the measured weight, tested purity and buying rate. Check these four details before comparing it with a second quote. If you are ready to bring the necklace in, <a href="/branch-locator">find an Aryan Gold Buyers branch</a> and confirm its hours.</p>
+        <p>When you get the quote, record the pieces included, the measured weight, tested purity and buying rate. Check these four details before comparing it with a second quote. If you are ready to bring the necklace in, <a href="/branches#branch-map">find an Aryan Gold Buyers branch</a> and confirm its hours.</p>
         <p>If you are identifying the design first, read <a href="/blogs/gold-bormala">what a gold bormala necklace is</a>.</p>`],
     ],
   }),
@@ -3247,7 +4518,7 @@ export const editorialPosts = [
       ["collect-available-records", "Set aside the records you still have", `
         <p>Look for a duplicate invoice, an original jeweller’s record or a document that explains how the item came to you. If you think the seller may have a copy, ask for one using the approximate purchase date and item description. Share with the branch what you actually have and ask which records it can review. A purity mark helps identify a piece’s stated grade. Ownership and eligibility are checked separately.</p>`],
       ["confirm-the-visit", "Confirm what can happen at the visit", `
-        <p>Ask whether the team can assess the piece, which identification it requires and whether anything else is needed to proceed with a sale. Keep records for different items separate, especially if some pieces still have bills. Once the team has explained the next step, use the <a href="/branch-locator">branch locator</a> for the address and hours. The <a href="/services/sell-gold">Sell Gold page</a> explains how weight, purity and the rate are used in the valuation.</p>`],
+        <p>Ask whether the team can assess the piece, which identification it requires and whether anything else is needed to proceed with a sale. Keep records for different items separate, especially if some pieces still have bills. Once the team has explained the next step, use the <a href="/branches#branch-map">branch locator</a> for the address and hours. The <a href="/services/sell-gold">Sell Gold page</a> explains how weight, purity and the rate are used in the valuation.</p>`],
       ["family-jewellery-records", "What if the jewellery came from a family collection?", `
         <p>Make a simple item list and pair any available receipts with the right pieces before calling the branch. See the <a href="/blogs/prepare-inherited-gold-jewellery-for-valuation">inherited jewellery valuation checklist</a> for ways to organise the items and clarify who can authorise a sale.</p>`],
       ["available-records-for-a-gift", "What if the gold was a gift and you never had the invoice?", `
@@ -3276,7 +4547,7 @@ export const editorialPosts = [
         <p>If you have a sealed coin, call ahead to ask whether the buyer can assess it in the pack and when opening it would be required. If it is loose, bring any invoice or certificate that identifies it. If a coin is set into a pendant or bezel, point out the mount so the evaluator can explain how it will be accounted for. Avoid cleaning or changing the item before the visit.</p>`],
       ["ask-for-itemised-quote", "Compare quotes coin by coin", `
         <p>For each coin, ask which weight, purity and per-gram rate the buyer used. Confirm the final amount and payment method, including any adjustment listed on the quote. If you believe an unusual coin may have collector value, consider a specialist appraisal before accepting a quote based on gold content alone.</p>
-        <p>Check <a href="/gold-rate">Aryan’s published rates</a> before visiting, and use the <a href="/branch-locator">branch locator</a> to check where to bring the coins. Confirm acceptance of your specific item with the branch first.</p>`],
+        <p>Check <a href="/gold-rate">Aryan’s published rates</a> before visiting, and use the <a href="/branches#branch-map">branch locator</a> to check where to bring the coins. Confirm acceptance of your specific item with the branch first.</p>`],
       ["online-or-in-person", "Can you start a gold coin sale online?", `
         <p>An online enquiry can help confirm whether a buyer assesses coins and what documents to bring. For a coin in your possession, confirm how and where the buyer examines it before relying on a price. If you mean an app balance, see the <a href="/blogs/digital-gold-selling-price-vs-physical-gold">digital gold selling price guide</a>.</p>
         <p>See our guide to <a href="/blogs/where-to-sell-gold-coins-compare-quotes">finding a buyer and comparing gold coin offers</a>.</p>`],
@@ -3285,20 +4556,21 @@ export const editorialPosts = [
   article({
     id: 20007,
     slug: "white-gold-ring-valuation-guide",
-    title: "Resale Value of White Gold: How to Estimate a Ring’s Selling Price",
-    seoTitle: "Resale Value of White Gold: Ring Selling Rate | Aryan",
+    title: "White Gold Resale Value in India: 18K Ring Valuation",
+    seoTitle: "White Gold Resale Value in India: 18K Ring Valuation",
     category: "Gold purity",
-    description: "Estimate the resale value of white gold using eligible weight and the buying rate for its tested karat. See how stones, plating and adjustments affect a ring quote.",
-    excerpt: "Estimate white gold resale value by multiplying the eligible metal weight by the buyer’s rate per gram for the tested karat. Ask what was excluded and confirm any adjustments to the final offer.",
+    description: "White gold has resale value. An 18K white gold ring contains 75% gold by weight in the alloy. Ask for the tested purity and the weight after.",
+    excerpt: "White gold has resale value. An 18K white gold ring contains 75% gold by weight in the alloy. Ask for the tested purity and the weight after excluding stones before comparing offers.",
     readMinutes: 3,
     image: "/journal-pexels/white-gold-ring-valuation-guide.webp",
     imageAlt: "Gemstone rings shown for illustration",
     imageCreditUrl: "https://www.pexels.com/photo/elegant-gold-and-diamond-rings-in-minimalist-setting-30541187/",
     keywords: ["resale value of white gold", "white gold selling rate", "white gold resale value", "sell white gold jewellery", "18k gold selling price today"],
     sections: [
+      ["resale-answer", "Does white gold have resale value in India?", "<p>A 7 g ring with 1 g of stones leaves 6 g of metal. If it tests as 18K, that contains 4.5 g of fine gold. Use 6 g with an 18K rate or 4.5 g with a fine-gold rate. Ask whether the quote includes any separate value for the stones. Check <a href=\"/gold-rate\">today\u2019s indicative rates</a>.</p>"],
       ["white-gold-selling-rate", "Is there a separate white gold selling rate?", `
         <p>For a plain white gold ring, start with the buying rate for the ring’s tested karat and multiply it by the eligible metal weight. In a stone-set ring, ask whether the weight used in the quote excludes stones and other non-gold parts. Compare the final amount payable after any adjustments. The <a href="/gold-rate">published gold rates</a> are a reference. Ask for the rate and offer for your actual item.</p>
-        <p>If you are weighing offers from gold buyers near you, use our <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">guide to comparing gold-buying quotes</a>. Use the <a href="/branch-locator">Aryan branch locator</a> to check where you can ask about a valuation.</p>`],
+        <p>If you are weighing offers from gold buyers near you, use our <a href="/blogs/compare-old-gold-buyers-with-itemised-quotes">guide to comparing gold-buying quotes</a>. Use the <a href="/branches#branch-map">Aryan branch locator</a> to check where you can ask about a valuation.</p>`],
       ["white-gold-colour", "Start with karat and fineness", `
         <p>White gold is a gold alloy. Some pieces have a rhodium finish, and appearance alone cannot establish karat or distinguish it from another pale metal. Show the evaluator any marking or invoice, and mention if the ring was resized or replated. Ask how the material and purity are confirmed. Use the <a href="/blogs/how-to-check-a-gold-purity-test-before-selling">purity test checklist</a> to record which part of the ring was checked and how the reading affects the quote. <a href="https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/">GIA’s guide to gold alloys and finishes</a></p>
         <p>A verified 750 grade means 750 parts gold per thousand, the fineness used for 18K under BIS hallmarking. Two pieces of the same tested purity and eligible weight contain the same estimated amount of gold, whether the alloy looks white or yellow. <a href="https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/?lang=en">BIS gold hallmarking FAQ</a></p>`],
@@ -3314,17 +4586,20 @@ export const editorialPosts = [
   article({
     id: 20008,
     slug: "22k-gold-selling-price-vs-exchange-credit",
-    title: "22 Carat Gold Selling Price vs Exchange Credit",
-    seoTitle: "22 Carat Gold Selling Price vs Exchange Rate | Aryan Gold Buyers",
+    title: "22K Gold Rate Today: Price per Gram and 10 Grams",
+    seoTitle: "22K Gold Rate Today: Price per Gram and 10 Grams",
     category: "Gold rates",
-    description: "Compare a 22K gold sale offer with jewellery exchange credit using a worked example and the four numbers to ask for.",
-    excerpt: "A 22 carat selling price is used to quote an outright sale. An exchange credit is applied to a replacement purchase. To compare them, ask what you would receive for selling the old gold and what you would pay in total for the new piece.",
+    description: "Check today’s indicative 22 carat gold price per gram, calculate the value of 10 grams and compare a cash offer with jewellery exchange credit.",
+    excerpt: "Check today’s 22K gold rate per gram on Aryan’s gold rates page. Multiply the 22 carat rate by 10 for the indicative price of 10 grams. For old jewellery, use the tested gold weight and compare the final cash offer with the cost of exchanging it.",
     readMinutes: 3,
     image: "/journal-pexels/22k-gold-selling-price-vs-exchange-credit.webp",
     imageAlt: "Gold-coloured bracelets displayed on stands",
     imageCreditUrl: "https://www.pexels.com/photo/elegant-display-of-gold-bracelets-on-stands-37401926/",
     keywords: ["22 carat gold exchange rate", "22 carat gold selling price", "916 gold selling rate today"],
     sections: [
+      ["today-22k-rate", "What is today’s 22 carat gold price?", `
+        <p>Open <a href="/gold-rate">today’s gold rates</a> and read the 22K row. For 10 grams, multiply that per-gram price by 10. For example, at an illustrative ₹11,000 per gram, 10 grams would be worth ₹1,10,000 before any adjustments.</p>
+        <p>If a 10 g ring contains 1 g of stones, the same example gives ₹99,000 for 9 g of gold assuming the metal tests as 22K. Ask the buyer to confirm the weight, purity and final payment. When comparing a local quote, check the city, time and whether the price is for buying new jewellery or selling old gold.</p>`],
       ["match-the-gold-grade", "Check the rate’s purity and unit", `
         <p>BIS pairs 22K with 916 fineness in its gold jewellery hallmarking grades. If a quote shows a 916 rate, confirm whether it is per gram or per 10 g and whether it applies to your item’s measured gold weight. When the starting rate already represents 916 gold, use it with that grade’s eligible weight. <a href="https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/?lang=en">BIS gold hallmarking FAQ</a></p>`],
       ["compare-the-two-offers", "Compare the final out-of-pocket amounts", `
@@ -3357,10 +4632,10 @@ export const editorialPosts = [
       ["compare-gold-buyers-near-you", "What to ask Benaka Gold, White Gold or Muthoot Gold Point", `
         <p>If you are checking Benaka Gold’s rate today, looking for a White Gold Company branch or asking about Muthoot Gold Point’s gold buyback, confirm that the location buys your type of jewellery. Ask each buyer for the time and date of the quote, the tested purity, the weight it will pay for and the amount you will receive. If an advertised offer mentions cash for gold, ask how and when payment is made.</p>
         <p>If you searched “Can I sell my gold to Muthoot Finance?”, check the provider name before you visit. Muthoot Gold Point identifies itself as a gold-buying service of Muthoot Exim. If Muthoot Finance holds your gold against a loan, ask the lender for the closure amount and how to collect the jewellery. Our <a href="/blogs/how-to-release-pledged-gold">pledged-gold release guide</a> explains what to ask.</p>
-        <p>Aryan Gold Buyers is an independent option for a second valuation. <a href="/services/sell-gold">See how to sell old gold with Aryan</a> or <a href="/branch-locator">find an Aryan branch near you</a> to compare an offer for the same pieces.</p>`],
+        <p>Aryan Gold Buyers is an independent option for a second valuation. <a href="/services/sell-gold">See how to sell old gold with Aryan</a> or <a href="/branches#branch-map">find an Aryan branch near you</a> to compare an offer for the same pieces.</p>`],
       ["compare-like-for-like", "Get both quotes for the same items", `
         <p>If you bring two chains and a ring, ask each buyer to quote the same three pieces. Keep a note of any item excluded from an offer. Ask whether every piece was tested and whether any piece was assigned a different purity. These details matter even when the totals look close.</p>
-        <p>Use the <a href="/branch-locator">Aryan Gold Buyers branch locator</a> to find a location and see <a href="/how-it-works">how the assessment is explained</a> before getting a second quote.</p>`],
+        <p>Use the <a href="/branches#branch-map">Aryan Gold Buyers branch locator</a> to find a location and see <a href="/how-it-works">how the assessment is explained</a> before getting a second quote.</p>`],
       ["worked-comparison", "Compare the final amount alongside the rate", `
         <p>Suppose one quote uses an eligible weight of 10 g at an illustrative rate of ₹9,000 per gram, giving ₹90,000 before any adjustments. Another uses 9.5 g at ₹9,200 per gram, giving ₹87,400. The second quote uses a higher rate and gives a lower starting total. Ask both buyers why the eligible weights differ before treating either as the better offer.</p>
         <p>Record when each quote was issued, the net amount payable and when the payment is expected. If a buyer quotes a rate per 10 g, convert it to a per-gram figure before comparing it with the other offer. The <a href="/gold-rate">published rates page</a> gives you a dated reference for your calculation.</p>`],
@@ -3414,7 +4689,7 @@ export const editorialPosts = [
     sections: [
       ["choose-the-setting", "Choose where you want the assessment", `
         <p>If travel is difficult, request <a href="/services/doorstep-valuation">doorstep valuation</a> and share your PIN code so the team can confirm coverage. Wait for the appointment time and ask how to recognise the evaluator when they arrive. Keep the items you want assessed separate from jewellery you intend to keep.</p>
-        <p>If you are comparing several buyers or have questions about a missing invoice, call the branch ahead and check what it can assess before you travel. The <a href="/branch-locator">branch locator</a> shows addresses and visit details.</p>`],
+        <p>If you are comparing several buyers or have questions about a missing invoice, call the branch ahead and check what it can assess before you travel. The <a href="/branches#branch-map">branch locator</a> shows addresses and visit details.</p>`],
       ["what-online-start-means", "What an online enquiry can tell you", `
         <p>Use the <a href="/gold-rate-calculation">calculator</a> to estimate value if you know the weight and purity. An online form can help arrange a visit. A photo or weight estimate alone leaves questions about stones, fittings and mixed purity, so the team confirms the offer after examining the items in person.</p>`],
       ["confirm-the-same-details", "Ask the same questions in either setting", `

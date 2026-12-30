@@ -98,9 +98,8 @@
 .textLink { color: #165d58; font-size: 11px; font-weight: 800; text-decoration: none; }
 .servicesGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .serviceCard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e8dfcf; border-radius: 12px; background: #fffdf8; color: inherit; text-decoration: none; }
-.serviceImage { position: relative; height: 170px; overflow: hidden; }
-.serviceImage img { object-fit: cover; transition: transform .3s; }
-.serviceCard:hover .serviceImage img { transform: scale(1.04); }
+.serviceImage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #fdf4e6; }
+.serviceImage img { object-fit: contain; object-position: center; }
 .serviceCopy { display: flex; flex: 1; flex-direction: column; padding: 22px; }
 .serviceCopy > span { color: #ffd052; font-size: 10px; font-weight: 800; }
 .serviceCopy h3 { margin: 12px 0 10px; font: 750 17px/1.3 var(--font-aryan-body), sans-serif; }
@@ -149,12 +148,11 @@
   .goldButton, .tealButton, .outlineButton { padding-inline: 16px; font-size: 11px; }
   .formCard h2 { font-size: 30px; }
   .servicesGrid { grid-template-columns: 1fr; }
-  .serviceImage { height: 210px; }
   .processGrid { gap: 24px 18px; }
   .processGrid p { font-size: 11px; }
   .visitCopy { padding: 28px 23px; }
 }
-@media (prefers-reduced-motion: reduce) { .serviceImage img { transition: none; } }
+
 
 .hero, .trustStrip, .whiteSection, .whiteSection .visitCopy, .tealSection {
   background: #fdf4e6;

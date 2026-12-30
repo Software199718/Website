@@ -3,8 +3,8 @@
 .breadcrumb a { text-decoration: none; }
 .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .85fr); gap: 32px; align-items: start; }
 .content { overflow: hidden; border: 1px solid #e8dfcf; border-radius: 18px; background: #fffcf6; }
-.image { position: relative; height: 340px; }
-.image img { object-fit: cover; }
+.image { position: relative; height: 340px; background: #fdf4e6; }
+.image img { object-fit: contain; object-position: center; }
 .copy { padding: 30px; }
 .eyebrow { margin: 0 0 12px; color: #a15817; font-size: 11px; letter-spacing: .12em; font-weight: 800; }
 .copy h1 { margin: 0 0 18px; font-family: var(--font-aryan-display), Georgia, serif; font-size: clamp(30px, 3vw, 44px); line-height: 1.15; color: #006a64; }

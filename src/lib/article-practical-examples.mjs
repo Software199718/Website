@@ -67,7 +67,7 @@ export const articlePracticalExamples = {
   "gold-buyers-open-on-sunday-check-before-visit": [
     "practical-valuation-example",
     "Check Saturday and Sunday plans separately",
-    "<p>For a customer near Jayanagar or Vijayanagar, both Aryan branch pages show Monday to Saturday from 9:30 AM to 6:00 PM, with Sunday closed. If you plan to visit another location, open its individual page and confirm its schedule with the branch before travelling. A quote obtained on Saturday may need an updated rate at a later appointment, depending on its validity. Use the <a href=\"/branch-locator\">branch locator</a> for directions and <a href=\"/gold-rate\">published rates</a> for a dated reference.</p>"
+    "<p>For a customer near Jayanagar or Vijayanagar, both Aryan branch pages show Monday to Saturday from 9:30 AM to 6:00 PM, with Sunday closed. If you plan to visit another location, open its individual page and confirm its schedule with the branch before travelling. A quote obtained on Saturday may need an updated rate at a later appointment, depending on its validity. Use the <a href=\"/branches#branch-map\">branch locator</a> for directions and <a href=\"/gold-rate\">published rates</a> for a dated reference.</p>"
   ],
   "gold-weight-conversion-chart": [
     "practical-valuation-example",

@@ -1,4 +1,5 @@
 "use client";
+import { branchImageAlt } from "@/lib/branch-image-alt.mjs";
 import Link from "next/link";
 import Image from "next/image";
 import { branchPath, branchMapLink } from "@/lib/branch-links.mjs";
@@ -36,7 +37,8 @@ function Icon({ name }) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-export function BranchCard({ branch }) {
+export function BranchCard({ branch, standalone = false }) {
+  const CardHeading = standalone ? "h2" : "h3";
   const [failedImage, setFailedImage] = useState(null);
   const uploadedImage = branch.image ? `/api/branch-images/${encodeURIComponent(branch.image)}` : null;
   const image = uploadedImage && failedImage !== uploadedImage ? uploadedImage : "/branches-storefront.webp";
@@ -45,12 +47,12 @@ export function BranchCard({ branch }) {
 
   return <article className={styles.card}>
     <div className={styles.cardImage}>
-      <Image src={image} alt={image === uploadedImage ? `${branch.name} branch in ${branch.city}` : "Aryan Gold Buyers branch exterior"} fill sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, (max-width: 1200px) 30vw, 25vw" onError={() => { if (uploadedImage && failedImage !== uploadedImage) setFailedImage(uploadedImage); }} />
+      <Image src={image} alt={image === uploadedImage ? branchImageAlt(branch) : "Jewellery shop entrance"} fill sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, (max-width: 1200px) 30vw, 25vw" onError={() => { if (uploadedImage && failedImage !== uploadedImage) setFailedImage(uploadedImage); }} />
     </div>
     <div className={styles.cardBody}>
       <div className={styles.cardTop}>
         <span className={styles.locationTag}><Icon name="pin" /> {branch.area}</span>
-        <h3>{branch.name}</h3>
+        <CardHeading>{branch.name}</CardHeading>
       </div>
       <div className={styles.details}>
         <p className={styles.address}>{branch.address}<br />{branch.city}, {branch.state} - {branch.pincode}</p>
@@ -65,7 +67,7 @@ export function BranchCard({ branch }) {
   </article>;
 }
 
-export default function BranchLocations({ standalone = false, initialBranches = [], initialCity = "All Branches" }) {
+export default function BranchLocations({ standalone = false, embedded = false, initialBranches = [], initialCity = "All Branches" }) {
   const [branches, setBranches] = useState(initialBranches);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -162,7 +164,7 @@ export default function BranchLocations({ standalone = false, initialBranches = 
     trackRef.current?.scrollTo({ left: 0, behavior: "instant" });
   }
 
-  const Heading = standalone ? "h1" : "h2";
+  const Heading = standalone && !embedded ? "h1" : "h2";
   return <section className={styles.section} id="branches" aria-labelledby="branches-title">
     <div className={styles.backdrop}>
       <div className="container">
@@ -170,7 +172,7 @@ export default function BranchLocations({ standalone = false, initialBranches = 
           <p className={styles.eyebrow}>OUR LOCATIONS</p>
           <Heading id="branches-title">{standalone ? <>Find Aryan Gold Buyers<br /><span>Near You</span></> : <>Where to Sell Gold<br /><span>Near You</span></>}</Heading>
           <p className={styles.subtitle}>{standalone ? "Find Aryan Gold Buyers branches in Bengaluru (Bangalore), Chennai and Hosur for old gold sales and valuations." : "Search by area or PIN code to find a branch in Bengaluru, Chennai or Hosur. Open the branch page for directions and opening hours."}</p>
-          <p className={styles.visitLinks}><Link href="/services/sell-gold">See what to bring to sell gold</Link><Link href="/branches?city=Bangalore">Plan a Bengaluru branch visit</Link></p>
+          <p className={styles.visitLinks}><Link href="/services/sell-gold">See what to bring to sell gold</Link><Link href="/sell-gold-bengaluru">Plan a Bengaluru branch visit</Link></p>
           <div className={styles.cityTabs} aria-label="Filter branches by city">
             {cities.map(option => <button key={option} type="button" className={option === city ? styles.cityActive : styles.cityTab} onClick={() => selectCity(option)} aria-pressed={option === city}>{option}</button>)}
           </div>
@@ -202,7 +204,7 @@ export default function BranchLocations({ standalone = false, initialBranches = 
               loopResetRef.current = setTimeout(() => track.scrollTo({ left: 0, behavior: "instant" }), 180);
             }
           }}>
-            {carouselBranches.map((branch, index) => <div className={styles.slide} key={branch.id + "-" + index} role="group" aria-roledescription="slide" aria-label={`${index % visibleBranches.length + 1} of ${visibleBranches.length}: ${branch.name}`}><BranchCard branch={branch} /></div>)}
+            {carouselBranches.map((branch, index) => <div className={styles.slide} key={branch.id + "-" + index} role="group" aria-roledescription="slide" aria-label={`${index % visibleBranches.length + 1} of ${visibleBranches.length}: ${branch.name}`}><BranchCard branch={branch} standalone={standalone && !embedded} /></div>)}
           </div>
           {visibleBranches.length > 1 && <div className={styles.carouselFooter}>
             <span className={styles.count} aria-live={autoScrollPaused ? "polite" : "off"}>Branch {currentIndex + 1} of {visibleBranches.length}</span>

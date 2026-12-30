@@ -21,8 +21,8 @@ export function cityMetadata(key, ratePage = false) {
     ? `Gold Rate Today in ${city.searchName}: 22K & 24K | Aryan`
     : `Sell Gold in ${city.searchName} | Aryan Gold Buyers`;
   const description = ratePage
-    ? `Check Aryan's published 22 carat and 24 carat gold buying reference rates per gram in ${city.name}. Calculate indicative old gold value and find your nearest branch.`
-    : `Find gold buyers near you in ${city.name}. Check branch directions, old gold valuation, published rates, pledged gold assistance and eligibility for doorstep visits.`;
+    ? `Check 22K and 24K gold buying rates per gram in ${city.name}. Estimate your old gold’s value and find the nearest Aryan Gold Buyers branch.`
+    : `Sell gold in ${city.name}. Find branch directions, check gold rates and ask about pledged gold release or doorstep valuation.`;
   return getPageSeoMetadata(route, { title, description });
 }
 
@@ -93,8 +93,8 @@ export default async function CityGoldPage({ cityKey, ratePage = false }) {
       <div className="container">
         <div className={styles.sectionHeading}><h2>Find Your Nearest Branch<br /><span>in {city.name}</span></h2><p>{city.local}</p></div>
         <div className={styles.branchGrid}>{localBranches.map(({ name, area, city, state, pincode, address, timings, slug, image, url, latitude, longitude, phone }) => <BranchCard key={slug} branch={{ name, area, city, state, pincode, address, timings, slug, image, url, latitude, longitude, phone }} />)}</div>
-        {!localBranches.length && <p><Link href="/branch-locator">Check the branch locator</Link> or call for current availability.</p>}
-        <div className={styles.branchActions}><Link className="btn btn-outline" href="/branch-locator">Find a Branch on the Map →</Link></div>
+        {!localBranches.length && <p><Link href="/branches#branch-map">Check the branch locator</Link> or call for current availability.</p>}
+        <div className={styles.branchActions}><Link className="btn btn-outline" href="/branches#branch-map">Find a Branch on the Map →</Link></div>
       </div>
     </section>
 

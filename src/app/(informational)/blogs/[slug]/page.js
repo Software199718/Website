@@ -1,3 +1,4 @@
+import trackerMetadata from "@/lib/tracker-meta.json";
 import ArticleContent from "./ArticleContent";
 import { formatBlogArticle } from "@/lib/blog-reading-format.mjs";
 import { articleSeoDescriptions } from "@/lib/article-seo-descriptions.mjs";
@@ -44,6 +45,17 @@ const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "
 
 async function WeightRateEstimate({ slug }) {
   const match = /^(\d+)-gram-gold-(?:price|rate)(?:-today)?$/.exec(slug);
+  if (slug === "22k-gold-selling-price-vs-exchange-credit") {
+    const publication = await getPublishedRates();
+    const updatedAt = formatRateUpdatedAtIst(publication?.updatedAt);
+    const rate = publication?.rates?.[22];
+    if (!updatedAt || !Number.isFinite(rate) || rate <= 0) return null;
+    return <section className={styles.prose} aria-labelledby="rate-22k">
+      <h2 id="rate-22k">22 carat gold rate {publication.status.fresh ? "today" : "at the last update"}</h2>
+      <p>Aryan Gold Buyers’ reference rate for 22K (916) gold is <strong>{currency.format(rate)} per gram</strong> or <strong>{currency.format(rate * 10)} per 10 grams</strong>. Updated {updatedAt}.</p>
+      <p>Multiply the rate by the net weight of your tested 22K gold. For jewellery with stones, use the gold weight alone. Check <Link href="/gold-rate">today’s gold rates</Link> or <Link href="/gold-rate-calculation">estimate your jewellery’s value</Link> before comparing offers.</p>
+    </section>;
+  }
   if (!match) return null;
   const grams = Number(match[1]);
   const publication = await getPublishedRates();
@@ -85,6 +97,9 @@ export async function generateMetadata({ params }) {
   }
   if (title === post.title && articleSeoTitles[post.slug]) title = articleSeoTitles[post.slug];
   if (articleSeoDescriptions[post.slug]) description = articleSeoDescriptions[post.slug];
+  const tracked = trackerMetadata[post.slug];
+  title = tracked?.title ?? title;
+  description = tracked?.description ?? description;
   return getPageSeoMetadata(`/blogs/${post.slug}`, { title, description, keywords: post.source.keywords.map(item => item.keyword), alternates: { canonical: `/blogs/${post.slug}` }, openGraph: { ...articleDates(post), authors: [`${SITE_URL}/about-us`], type: "article", title, description, url: `/blogs/${post.slug}`, ...(image ? { images: [image] } : {}) } });
 }
 export default async function ArticlePage({ params }) {
@@ -99,8 +114,9 @@ export default async function ArticlePage({ params }) {
   const localBranch = localBranchResources[post.slug];
   const url = `${SITE_URL}/blogs/${post.slug}`;
   const dates = articleDates(post);
+  const metadata = await generateMetadata({ params });
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Article", "@id": `${url}#article`, datePublished: dates.publishedTime, dateModified: dates.modifiedTime, headline: post.title, description: articleSeoDescriptions[post.slug] ?? post.description, mainEntityOfPage: url, ...(image ? { image: new URL(image, SITE_URL).href } : {}), publisher: { "@id": `${SITE_URL}#organization` }, author: { "@type": "Organization", name: "Aryan Gold Buyers", url: `${SITE_URL}/about-us` }, articleSection: post.category, inLanguage: "en-IN" },
+    { "@type": "Article", "@id": `${url}#article`, datePublished: dates.publishedTime, dateModified: dates.modifiedTime, headline: post.title, description: metadata.description, mainEntityOfPage: url, ...(image ? { image: new URL(image, SITE_URL).href } : {}), publisher: { "@id": `${SITE_URL}#organization` }, author: { "@id": `${SITE_URL}#organization` }, articleSection: post.category, inLanguage: "en-IN" },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE_URL}/blogs` }, { "@type": "ListItem", position: 3, name: post.title, item: url }] },
   ] };
   const article = {

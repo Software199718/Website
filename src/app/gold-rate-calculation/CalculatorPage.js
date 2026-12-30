@@ -57,7 +57,7 @@ export default function CalculatorPage() {
     <div className="aryan-home" data-theme="light">
       <SiteHeader calculatorPage />
       <main>
-        {!live && status && <p role="status">{status}</p>}
+        <p role="status" className="container" style={{ minHeight: "3em", marginBlock: 0 }}>{!live && status}</p>
         <GoldCalculator rates={rates} live={live} standalone />
         <section className="container" aria-labelledby="calculator-units">
           <h2 id="calculator-units">Convert jewellery weight before estimating value</h2>

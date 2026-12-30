@@ -1,3 +1,5 @@
+import { branchImageAlt } from "@/lib/branch-image-alt.mjs";
+import { completeSocialMetadata } from "@/lib/social-metadata.mjs";
 import Link from "next/link";
 import { branchVisitContent } from "@/lib/branch-visit-content.mjs";
 import BusinessSchema from "@/app/BusinessSchema";
@@ -18,22 +20,31 @@ async function resolveBranch(params) {
   const branches = await loadBranches();
   const branch = branches.find((item) => matchesBranchRoute(item, route));
   if (!branch) notFound();
-  return branch;
+  return { ...branch, address: branch.address
+    .replace("45th Crosss", "45th Cross")
+    .replace("Opposit Vasanth", "Opposite Vasanth")
+    .replace("No 31/16 .2 floor durai Swamy road", "No. 31/16, 2nd Floor, Duraisamy Road") };
 }
 
 export async function generateMetadata({ params }) {
   const branch = await resolveBranch(params);
   const isTNagar = branchPath(branch) === tNagarPath;
-  const title = isTNagar ? "Gold Buyers in T. Nagar, Chennai | Aryan Gold Buyers" : `Gold Buyers in ${branch.area}, ${branch.city} | Aryan Gold Buyers`;
-  const description = isTNagar
+  const title = branch.slug === "adyar" ? "Gold Buyers in Adyar, Chennai | Aryan Gold Buyers" : isTNagar ? "Gold Buyers in T. Nagar, Chennai | Aryan Gold Buyers" : `Gold Buyers in ${branch.area}, ${branch.city} | Aryan Gold Buyers`;
+  const description = branch.slug === "adyar" ? "Visit Aryan Gold Buyers on L B Road in Adyar, Chennai. Check opening hours, directions and what to bring for a gold valuation." : isTNagar
     ? "Visit Aryan Gold Buyers on Duraisamy Road in T. Nagar, Chennai. Find branch directions, opening hours and what to bring for an old gold valuation."
     : `Visit Aryan Gold Buyers in ${branch.area}, ${branch.city} for an old gold valuation. Check the branch address, opening hours and directions before visiting.`;
-  return {
+  const image = branch.image
+    ? `/api/branch-images/${encodeURIComponent(branch.image)}`
+    : "/branches-storefront.webp";
+  return completeSocialMetadata({
     title, description,
     keywords: [`gold buyers in ${branch.area}`, `sell gold in ${branch.city}`, "free gold valuation", "Aryan Gold Buyers"],
     alternates: { canonical: branchPath(branch) },
-    openGraph: { title, description, type: "website" },
-  };
+    openGraph: {
+      title, description, type: "website",
+      images: [{ url: image, alt: branchImageAlt(branch) }],
+    },
+  });
 }
 
 export default async function BranchDetailPage({ params }) {

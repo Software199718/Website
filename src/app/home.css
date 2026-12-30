@@ -1255,22 +1255,22 @@
 .aryan-home #services .service-pledged{background:#a90520;border:1px solid #970018}
 .aryan-home #services .service-doorstep{background:#006a64;border:1px solid #005b56}
 .aryan-home #services .offer-image{position:relative;min-height:100%;overflow:hidden;background:#14362f}
-.aryan-home #services .offer-image img{object-fit:cover;object-position:center}
+.aryan-home #services .offer-image img{object-fit:contain;object-position:center}
 .aryan-home #services .offer-content{display:flex;flex-direction:column;align-items:center;min-width:0;padding:26px 28px;text-align:center}
 .aryan-home #services .offer-icon{display:grid;place-items:center;width:51px;height:51px;flex:none;border:1px solid #edc358;border-radius:11px;background:#fff1c9;color:#a95825;margin-bottom:13px}
 .aryan-home #services .offer-icon svg{width:31px;height:31px}
 .aryan-home #services :is(.service-pledged,.service-doorstep) .offer-icon{border-color:#e7b82b;background:rgba(255,225,106,.08);color:#f2c33b}
-.aryan-home #services .offer-content h3{margin:0 0 8px;color:#14242a;font-family:var(--sans);font-size:clamp(1.65rem,2vw,2.25rem);font-weight:800;line-height:1.1}
+.aryan-home #services .offer-content :is(h2,h3){margin:0 0 8px;color:#14242a;font-family:var(--sans);font-size:clamp(1.65rem,2vw,2.25rem);font-weight:800;line-height:1.1}
 .aryan-home #services .offer-content p{max-width:430px;margin:0 0 20px;color:#536062;font-size:clamp(.94rem,1.08vw,1.13rem);line-height:1.4}
-.aryan-home #services :is(.service-pledged,.service-doorstep) .offer-content h3{color:#fff8ef;font-family:var(--serif);font-size:clamp(1.9rem,2.3vw,2.7rem)}
+.aryan-home #services :is(.service-pledged,.service-doorstep) .offer-content :is(h2,h3){color:#fff8ef;font-family:var(--serif);font-size:clamp(1.9rem,2.3vw,2.7rem)}
 .aryan-home #services :is(.service-pledged,.service-doorstep) .offer-content p{color:#fff0e8}
 .aryan-home #services .offer-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin-top:auto;padding:8px 16px;border:1px solid #edbd30;border-radius:7px;background:linear-gradient(135deg,#ffe17e,#ffca3d);box-shadow:0 5px 12px rgba(102,51,0,.12);color:#22251f;font-size:clamp(.81rem,.92vw,1rem);font-weight:800;line-height:1.2;text-align:center;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
 .aryan-home #services .offer-button span{margin-left:3px;font-size:1.35em;line-height:1}
 .aryan-home #services .offer-button:is(:hover,:focus-visible){background:#ffe797;box-shadow:0 8px 16px rgba(102,51,0,.18);transform:translateY(-2px)}
 @media(min-width:1201px){
   .aryan-home #services .offer-content{padding:22px clamp(16px,1.3vw,24px)}
-  .aryan-home #services .offer-content h3{font-size:clamp(1.3rem,1.6vw,1.8rem)}
-  .aryan-home #services :is(.service-pledged,.service-doorstep) .offer-content h3{font-size:clamp(1.5rem,1.7vw,2rem)}
+  .aryan-home #services .offer-content :is(h2,h3){font-size:clamp(1.3rem,1.6vw,1.8rem)}
+  .aryan-home #services :is(.service-pledged,.service-doorstep) .offer-content :is(h2,h3){font-size:clamp(1.5rem,1.7vw,2rem)}
   .aryan-home #services .offer-content p{font-size:clamp(.9rem,.9vw,1rem)}
 }
 @media(max-width:1200px){
@@ -1393,8 +1393,7 @@
 .aryan-home .valuation-card{position:relative;min-width:0;overflow:visible;border:1px solid #eee6d8;border-radius:16px;background:#fffaf3;box-shadow:0 4px 18px rgba(57,43,24,.035)}
 .aryan-home .valuation-card:not(:last-child):after{content:"→";position:absolute;z-index:3;top:80px;right:-25px;color:#a80021;font-size:2.4rem;line-height:1;text-shadow:0 2px 5px #fffaf3}
 .aryan-home .valuation-card-image{position:relative;height:clamp(175px,12vw,205px);margin:13px 13px 0;overflow:hidden;border-radius:12px;background:#142a27}
-.aryan-home .valuation-card-image img{object-fit:cover;transition:transform .35s ease}
-.aryan-home .valuation-card:hover .valuation-card-image img{transform:scale(1.035)}
+.aryan-home .valuation-card-image img{object-fit:contain;object-position:center}
 .aryan-home .valuation-step-number{position:absolute;z-index:2;top:0;left:0;display:grid;place-items:center;width:56px;height:56px;border:3px solid #f4c454;border-radius:50%;background:#006A64;color:#fff;font-size:1.65rem;font-weight:800;line-height:1}
 .aryan-home .valuation-live-rate{position:absolute;z-index:1;top:21%;left:25%;display:flex;flex-direction:column;align-items:flex-start;max-width:65%;color:#fff9e8;text-shadow:0 2px 8px rgba(0,0,0,.85);pointer-events:none}
 .aryan-home .valuation-live-rate span{font-size:clamp(.68rem,.82vw,.9rem);font-weight:700;line-height:1.15}

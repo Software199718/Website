@@ -184,7 +184,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>If a quote expires, ask what would need to be checked again rather than deciding while unsure.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>If a quote expires, ask what would need to be checked again rather than deciding while unsure.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -373,7 +373,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep offers separate by item so individual decisions can be made without confusing the combined total.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep offers separate by item so individual decisions can be made without confusing the combined total.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -562,7 +562,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep a copy of the inventory and note the pieces you decided to retain.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep a copy of the inventory and note the pieces you decided to retain.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -751,7 +751,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Compare offers for the resized item with the same scope, especially if one buyer also considers the removed piece.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Compare offers for the resized item with the same scope, especially if one buyer also considers the removed piece.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -940,7 +940,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Compare the actual offer and the repair cost before choosing what to do.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Compare the actual offer and the repair cost before choosing what to do.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -1129,7 +1129,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Choose based on what you would pay in total after credit or sale proceeds.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Choose based on what you would pay in total after credit or sale proceeds.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -1318,7 +1318,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>If the move date matters, confirm valuation and payment arrangements before relying on the proceeds.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>If the move date matters, confirm valuation and payment arrangements before relying on the proceeds.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -1507,7 +1507,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>If the quote alone does not meet the full deposit, plan separately for the remaining amount.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>If the quote alone does not meet the full deposit, plan separately for the remaining amount.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -1696,7 +1696,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep records of the sale and course payment separately.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep records of the sale and course payment separately.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -1796,6 +1796,7 @@ export const journalQuickGuides = [
       "gold rate in rupees vs an international dollar quote"
     ],
     "sections": [
+      ["related-question", "If the dollar falls, what happens to gold prices in India?", "<p>If the dollar buys fewer rupees and the dollar gold price stays unchanged, the converted rupee price falls. For example, US$2,000 per troy ounce converts to ₹1,70,000 at ₹85 per dollar and ₹1,66,000 at ₹83. A change in the international price or local costs can offset that effect.</p>"],
       [
         "what-to-check",
         "Read the rate correctly",
@@ -1885,7 +1886,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Confirm whether the contractor requires staged payments and when the buying proceeds would be available.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Confirm whether the contractor requires staged payments and when the buying proceeds would be available.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -2074,7 +2075,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep the payable amount and purchase timing separate until both are confirmed.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep the payable amount and purchase timing separate until both are confirmed.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -2263,7 +2264,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Confirm when the wedding payment is due and compare it to the expected payment timing from the sale.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Confirm when the wedding payment is due and compare it to the expected payment timing from the sale.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -2452,7 +2453,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>If you need to raise money but want to keep the heirloom, request a separate valuation for other unused jewellery.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>If you need to raise money but want to keep the heirloom, request a separate valuation for other unused jewellery.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -2525,6 +2526,7 @@ export const journalQuickGuides = [
       "how to weigh a pair of earrings for resale"
     ],
     "sections": [
+      ["related-question", "What is the average weight of gold earrings?", "<p>There is no standard minimum. Compare the weight of one stud with the full pair, including the backs. If each top weighs 1.5 g, the pair weighs 3 g before adjustments for stones.</p>"],
       [
         "what-to-check",
         "Work out the weight",
@@ -2641,7 +2643,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Compare what is payable and what the buyer is purchasing before deciding.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Compare what is payable and what the buyer is purchasing before deciding.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -2830,7 +2832,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Ask for the test and offer to be itemised so you can make a decision without relying on an estimated purchase price.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Ask for the test and offer to be itemised so you can make a decision without relying on an estimated purchase price.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -3019,7 +3021,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>If you sell after the quote expires, confirm the new amount before relying on it.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>If you sell after the quote expires, confirm the new amount before relying on it.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -3208,7 +3210,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep a record of the item and terms while you decide.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep a record of the item and terms while you decide.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -3397,7 +3399,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Compare both payable amounts and the personal value of keeping each item.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Compare both payable amounts and the personal value of keeping each item.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -3586,7 +3588,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep the quote clearly labelled as a single-piece offer before you compare a second buyer.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep the quote clearly labelled as a single-piece offer before you compare a second buyer.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -3775,7 +3777,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Compare the amounts based on the same selection and make sure the final record lists only the items you sold.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Compare the amounts based on the same selection and make sure the final record lists only the items you sold.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -3964,7 +3966,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep the final quote and original purchase record separate so that both amounts remain clear.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep the final quote and original purchase record separate so that both amounts remain clear.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -4153,7 +4155,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Compare the results on the same basis, then choose according to what actually matters for your sale.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Compare the results on the same basis, then choose according to what actually matters for your sale.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -4342,7 +4344,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Keep the separate offers visible so a single combined amount does not hide differences in the assessment.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Keep the separate offers visible so a single combined amount does not hide differences in the assessment.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -4531,7 +4533,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>If your circumstances change, ask the branch for a refreshed quote before deciding.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>If your circumstances change, ask the branch for a refreshed quote before deciding.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   },
@@ -4720,7 +4722,7 @@ export const journalQuickGuides = [
       [
         "before-you-decide",
         "Compare offers before deciding",
-        "<p>Avoid treating a market move as a requirement to sell any particular item.</p><p><a href=\"/branch-locator\">Find an Aryan branch for a valuation</a></p>"
+        "<p>Avoid treating a market move as a requirement to sell any particular item.</p><p><a href=\"/branches#branch-map\">Find an Aryan branch for a valuation</a></p>"
       ]
     ]
   }

@@ -41,7 +41,7 @@ export default function ServiceForm({ service, blogId }) {
   return <aside className={styles.formCard}>
     <p className={styles.eyebrow}>LET’S GET STARTED</p><h2>{pledged ? "Get pledge assistance" : "Get a free valuation"}</h2>
     <p className={styles.formIntro}>Share your details and we’ll call you back.</p>
-    <form onSubmit={submit} aria-busy={submitting}>
+    <form onSubmit={submit} aria-busy={submitting} data-clarity-mask="true">
       <label>Name<input name="name" autoComplete="name" placeholder="Your full name" minLength={2} maxLength={255} required onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/[^\p{L}\s]/gu, ""); }} /></label>
       <label>Contact number<input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxLength={10} required onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "").slice(0, 10); }} /></label>
       <label>Area<input name="area" autoComplete="address-level3" placeholder="Your area" maxLength={160} required /></label>

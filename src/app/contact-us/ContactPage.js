@@ -90,7 +90,7 @@ export default function ContactPage() {
             <span className={styles.sectionLabel}>WE’RE LISTENING</span>
             <h2 id="message-title">Send Us a Message</h2>
             <p className={styles.formIntro}>Fill in your details and we will get back to you shortly.</p>
-            <form onSubmit={submit} className={styles.form} aria-busy={submitting}>
+            <form onSubmit={submit} className={styles.form} aria-busy={submitting} data-clarity-mask="true">
               <div className={styles.fields}>
                 <label className={styles.field}><span>Name <b>*</b></span><input name="name" autoComplete="name" minLength={2} maxLength={255} placeholder="Your name" required /></label>
                 <label className={styles.field}><span>Phone Number <b>*</b></span><span className={styles.phoneInput}><span>+91</span><input name="mobile" type="tel" autoComplete="tel-national" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "").slice(0, 10); }} title="Enter your 10-digit mobile number" placeholder="Mobile number" required /></span></label>

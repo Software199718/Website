@@ -186,7 +186,7 @@ export const articleSeoTitles = {
   "how-to-read-xrf-gold-testing-report": "XRF Gold Testing Report: How to Read the Results",
   "gold-vs-platinum-selling": "Gold vs Platinum: Compare Resale Quotes",
   "top-10-countries-to-buy-cheapest-gold": "Cheapest Countries to Buy Gold: Compare Actual Costs",
-  "import-gold-to-india": "Bringing Gold Jewellery to India: Travel Checklist",
+  "import-gold-to-india": "How to Import Gold from Dubai to India: NRI Customs Rules",
   "bank-gold-locker-charges": "Bank Gold Locker Charges: Compare Tariffs",
   "sovereign-gold-bond": "Sovereign Gold Bond Series and Redemption Dates",
   "gst-on-gold-jewellery": "GST on Gold Jewellery: Check Purchase & Exchange Bills",

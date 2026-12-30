@@ -1,10 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Aryan Gold website
+
+Next.js website source and public assets for Aryan Gold. Runtime uploads, generated builds, and database exports are kept outside this repository.
 
 ## Getting Started
 
 ### Admin accounts and permissions
 
-Run `node scripts/migrate-admin-access.mjs` against an existing database before starting this version. The migration is safe to rerun and preserves existing accounts as full administrators. Fresh imports of `database.sql` already include these columns.
+Run `node scripts/migrate-admin-access.mjs` against an existing database before starting this version. The migration is safe to rerun and preserves existing accounts as full administrators. The previous `database.sql` export is intentionally excluded from this code repository.
 
 Open **Admin → Admins** to create, edit or delete accounts. The **Admin** role has all access; **Custom Permissions** lets you select Dashboard, Admins, Branches, Contacts, Gold rates and SEO. These permissions apply to both pages and APIs, and changes take effect on the next request. Custom users with Admins access can manage only custom accounts whose permissions are within their own. Accounts cannot delete themselves or change their own access.
 
@@ -12,38 +14,16 @@ Passwords are stored only as bcrypt hashes. Run `node scripts/migrate-admin-pass
 
 Verify access rules with `node --test tests/admin-access.test.mjs`. With a local app running and an existing administrator in the database, `node scripts/test-admin-access.mjs` exercises account CRUD, restricted requests, live permission changes and session revocation using temporary accounts that it removes afterward. Set `ADMIN_TEST_URL` if the local server uses a port other than 3000.
 
-First, run the development server:
+Install dependencies, configure the environment, and start the development server:
 
 ```bash
+npm ci
+cp .env.example .env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set the database credentials and a unique `ADMIN_SESSION_SECRET` in `.env`.
+The site runs at `http://localhost:3000` by default.
 
 ## Gold rates
 

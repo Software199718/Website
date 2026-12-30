@@ -1,4 +1,5 @@
 "use client";
+import { branchImageAlt } from "@/lib/branch-image-alt.mjs";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -63,7 +64,7 @@ export default function BranchDetail({ branch, path }) {
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
             <span className={styles.eyebrow}>YOUR NEIGHBOURHOOD GOLD BUYERS · {branch.area}</span>
-            <h1 id="branch-title">{branch.slug === "head-office" ? "Aryan Gold Buyers Head Office" : isTNagar ? "Aryan Gold Buyers" : "Sell Gold Buyers"}<br /><em>{isTNagar ? "in T. Nagar, Chennai" : `in ${branch.area}`}</em></h1>
+            <h1 id="branch-title">{branch.slug === "head-office" ? "Aryan Gold Buyers Head Office" : isTNagar ? "Aryan Gold Buyers" : "Gold Buyers"}<br /><em>{isTNagar ? "in T. Nagar, Chennai" : branch.slug === "adyar" ? "in Adyar, Chennai" : `in ${branch.area}`}</em></h1>
             <p>A clear valuation. A confident decision. Visit Aryan Gold Buyers in {branch.city} for a personal evaluation, with every step explained in front of you.</p>
             <div className={styles.heroBenefits}><span><Icon type="shield" /> Non-destructive testing</span><span><Icon type="check" /> No obligation to sell</span></div>
             <div className={styles.heroLocation}><Icon type="pin" /><span><strong>{branch.name}</strong><small>{branch.city}, {branch.state} · {branch.pincode}</small></span></div>
@@ -73,7 +74,7 @@ export default function BranchDetail({ branch, path }) {
               <a className={styles.outlineButton} href={directions} target="_blank" rel="noopener noreferrer">Directions</a>
             </div>
             <div className={styles.heroImage}>
-              <Image src={branch.image ? `/api/branch-images/${encodeURIComponent(branch.image)}` : "/branches-storefront.webp"} alt={`Aryan Gold Buyers ${branch.name} branch`} fill sizes="(max-width: 800px) 92vw, 55vw" priority />
+              <Image src={branch.image ? `/api/branch-images/${encodeURIComponent(branch.image)}` : "/branches-storefront.webp"} alt={branchImageAlt(branch)} fill sizes="(max-width: 800px) 92vw, 55vw" priority />
             </div>
           </div>
           <BranchEnquiry branch={{ name: branch.name, area: branch.area, city: branch.city, branchId: branch.branchId }} />

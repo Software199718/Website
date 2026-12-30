@@ -44,7 +44,7 @@ export default function SiteHeader({ progressRef }) {
             ["/gold-rate", "Gold Rate"],
             ["/services", "Services"],
             ["/branches", "Branches"],
-            ["/branch-locator", "Branch Locator"],
+
             ["/blogs", "Blog"],
             ["/contact-us", "Contact Us"],
           ].map(([href, label]) => (

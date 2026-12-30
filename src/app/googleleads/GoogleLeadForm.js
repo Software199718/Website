@@ -53,7 +53,7 @@ export default function GoogleLeadForm({ chennai = false }) {
   }
 
   return (
-    <form className={styles.formCard} id="lead-form" aria-labelledby="google-lead-form-title" aria-busy={submitting} onSubmit={submitLead}>
+    <form className={styles.formCard} id="lead-form" aria-labelledby="google-lead-form-title" aria-busy={submitting} onSubmit={submitLead} data-clarity-mask="true">
       <div className={styles.mobileServiceChoice}><ServiceChoice compact /></div>
       <div className={styles.formHeading}>
         <h2 id="google-lead-form-title">Get a free callback</h2>
@@ -98,7 +98,7 @@ export default function GoogleLeadForm({ chennai = false }) {
       <div className={styles.status} role="status" aria-live="polite">
         {submitting ? "Please wait while we submit your enquiry…" : feedback.type === "success" ? "Enquiry received. Redirecting…" : "Free enquiry · No obligation to proceed"}
       </div>
-      <Link className={styles.branchLink} href={chennai ? "/branches?city=Chennai" : "/branches"}>
+      <Link className={styles.branchLink} href={chennai ? "/sell-gold-chennai" : "/branches"}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
           <circle cx="12" cy="10" r="2.5" />

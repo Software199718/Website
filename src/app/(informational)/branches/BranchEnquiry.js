@@ -41,7 +41,7 @@ export default function BranchEnquiry({ branch }) {
     <span className={styles.eyebrow}>FREE GOLD VALUATION</span>
     <h2 id="branch-form-title">Let’s find your<br />gold’s true value.</h2>
     <p>Leave your details for a callback about our {branch.area} branch.</p>
-    <form onSubmit={submit} aria-busy={busy}>
+    <form onSubmit={submit} aria-busy={busy} data-clarity-mask="true">
       <label>Full name<input name="name" autoComplete="name" placeholder="Your full name" minLength={2} maxLength={255} required onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/[^\p{L}\s]/gu, ""); }} /></label>
       <label>Mobile number<input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxLength={10} required onInput={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "").slice(0, 10); }} /></label>
       <label>Gold weight (g)<input name="weight" type="number" inputMode="decimal" placeholder="Approx. grams" min="0.01" max="100000" step="0.01" required /></label>

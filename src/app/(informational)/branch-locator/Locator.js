@@ -89,13 +89,23 @@ export default function Locator({ branches }) {
       });
     return () => controller.abort();
   }, [pin]);
-  const results = useMemo(() => branches.filter(branch =>
+  const results = useMemo(() => {
+    const exact = branches.filter(branch => [branch.name, branch.city, branch.area].some(value => value?.toLowerCase() === query));
+    const candidates = !origin && exact.length ? exact : branches;
+    return candidates.filter(branch =>
     !query || Boolean(origin) || [branch.name, branch.city, branch.area, branch.address, branch.pincode].some(field => String(field ?? "").toLowerCase().includes(query)))
     .map(branch => {
       const point = branch.latitude != null && branch.longitude != null ? [branch.latitude, branch.longitude] : null;
       return { branch, point, km: origin && point ? distance(origin, point) : null };
-    }).sort((a, b) => (a.km ?? Infinity) - (b.km ?? Infinity))
-    .slice(0, origin ? 5 : undefined), [branches, query, origin]);
+    }).sort((a, b) => {
+      if (pin) {
+        const match = Number(b.branch.pincode === pin) - Number(a.branch.pincode === pin);
+        if (match) return match;
+      }
+      return (a.km ?? Infinity) - (b.km ?? Infinity);
+    })
+    .slice(0, origin ? 5 : undefined);
+  }, [branches, query, origin, pin]);
 
   function selectArea(place) {
     setDraft(place.name);
@@ -145,7 +155,7 @@ export default function Locator({ branches }) {
     }, { timeout: 10000 });
   }
 
-  return <div className={styles.page}>
+  return <div id="branch-map" className={styles.page} style={{ scrollMarginTop: "100px" }}>
     <header className={styles.hero}>
       <h1>Find a branch near you</h1>
       <p>Looking for old gold buyers near you? Search by PIN code, area or branch to find your nearest Aryan Gold Buyers location and get driving directions.</p>
@@ -156,10 +166,10 @@ export default function Locator({ branches }) {
       <a href="https://api.whatsapp.com/send?phone=919117125555" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </nav>
     <form className={styles.search} onSubmit={submitSearch}>
-      <label htmlFor="branch-search">PIN code, area or branch</label>
+      <label htmlFor="locator-search">PIN code, area or branch</label>
       <div className={styles.areaSearch} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setShowAreas(false); }}
         onKeyDown={event => { if (event.key === "Escape") setShowAreas(false); }}>
-        <input id="branch-search" type="search" value={draft} autoComplete="off" disabled={searchingArea}
+        <input id="locator-search" type="search" value={draft} autoComplete="off" disabled={searchingArea}
           onFocus={() => setShowAreas(true)}
           onChange={event => { setDraft(event.target.value); setShowAreas(true); }}
           placeholder="560070 or Rajajinagar" />
@@ -180,7 +190,7 @@ export default function Locator({ branches }) {
     <div className={styles.layout}>
       <section aria-label="Branch results" className={styles.results}>
         <p role="status">{pin && !pinResult ? "Looking up PIN code…" : origin ? (selectedPlace ? "Closest locations to " + selectedPlace.name : pin ? "Closest locations to PIN " + pin : "Closest locations to you") : results.length + (results.length === 1 ? " location" : " locations")}</p>
-        {pinResult?.point && <p>Distances are approximate and measured from the PIN area. <a href="https://www.data.gov.in/catalog/all-india-pincode-directory-through-webservice">India Post PIN data</a></p>}
+        {pinResult?.point && <p>Branches matching the PIN appear first. Distances are approximate and measured from the PIN area. <a href="https://www.data.gov.in/catalog/all-india-pincode-directory-through-webservice">India Post PIN data</a></p>}
         {!results.length && (!pin || pinResult) && (branches.length ? <p>No matching locations. Try a nearby area or <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Aryan Gold Buyers near " + query)}>search Google Maps</a>.</p> : <p>Branch locations are temporarily unavailable.</p>)}
         {results.length > 0 && <div className={styles.cardRow} role="region" aria-label="Scrollable branch cards" tabIndex={0}>
         {results.map(({ branch, km }) => <article key={branch.branchId}>
@@ -189,7 +199,7 @@ export default function Locator({ branches }) {
           {km != null && <p>{km.toFixed(1)} km straight-line distance</p>}
           <div className={styles.actions}>
             <a href={branchMapLink(branch)} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-            <a href={branchDirections({ ...branch, latitude: null, longitude: null }) + (origin && (pin || selectedPlace) ? "&origin=" + encodeURIComponent(origin.join(",")) : "")} target="_blank" rel="noopener noreferrer">Directions</a>
+            <a href={branchDirections(branch) + (origin && (pin || selectedPlace) ? "&origin=" + encodeURIComponent(origin.join(",")) : "")} target="_blank" rel="noopener noreferrer">Directions</a>
             <button type="button" onClick={() => copyLocation(branch)}>Share location</button>
           </div>
           {copyNotice?.branchId === branch.branchId && <div className={copyNotice.message ? styles.copyNotice : styles.copyToast}>

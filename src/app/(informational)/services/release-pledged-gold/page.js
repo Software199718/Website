@@ -21,7 +21,7 @@ export default function Page() {
     <section>
       <h2>Planning to sell pledged gold in Bangalore?</h2>
       <p>Start by asking the bank or NBFC what it takes to close the loan and collect your jewellery. Contact Aryan Gold Buyers to discuss eligibility for release assistance and what a later valuation would involve. The lender controls the settlement and release process.</p>
-      <p>Use the <Link href="/branches?city=Bangalore">Bengaluru branch directory</Link> to plan a visit. Before visiting, ask your lender for the current payoff amount and what documents are needed to release the jewellery.</p>
+      <p>Use the <Link href="/sell-gold-bengaluru">Bengaluru selling guide</Link> to plan a visit. Before visiting, ask your lender for the current payoff amount and what documents are needed to release the jewellery.</p>
     </section>
   </ServicePage>;
 }

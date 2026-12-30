@@ -1,0 +1,27 @@
+.dropdown { position: relative; }
+.parentLink { display: flex; align-items: center; gap: 3px; }
+.parentLink button { display: grid; place-items: center; width: 26px; height: 30px; padding: 0; border: 0; color: #165d58; background: transparent; cursor: pointer; font-size: 19px; }
+.parentLink button > span { display: block; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; font-size: 0; transform: translateY(-2px) rotate(45deg); }
+.parentLink button:focus-visible { outline: 2px solid #d7a82a; outline-offset: 2px; border-radius: 4px; }
+.submenu { position: absolute; top: 100%; left: -14px; min-width: 215px; padding: 15px 14px; border: 1px solid #e9dfca; border-radius: 8px; background: #fffaf2; box-shadow: 0 10px 24px #14373222; z-index: 20; }
+.submenu[hidden] { display: none; }
+.submenu a { display: block; padding: 10px 0; }
+nav .mobileCta:global(.btn) { display: none; }
+@media (max-width: 1200px) {
+  .parentLink > a { flex: 1; }
+  .parentLink button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e9dfca;
+    border-radius: 8px;
+  }
+  .parentLink button[aria-expanded="true"] > span {
+    transform: translateY(2px) rotate(225deg);
+  }
+  nav .mobileCta:global(.btn) { display: flex; margin-top: 8px; }
+
+  .dropdown { width: 100%; }
+  .parentLink { justify-content: space-between; }
+  .submenu { position: static; margin-top: 10px; padding: 10px 16px; box-shadow: none; }
+}

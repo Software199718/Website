@@ -1,0 +1,33 @@
+{
+  "name": "project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "migrate:meta-leads": "node scripts/migrate-meta-leads.mjs",
+    "migrate:contact-branch-visits": "node scripts/migrate-contact-branch-visits.mjs",
+    "migrate:contact-blog": "node scripts/migrate-contact-blog.mjs",
+    "migrate:blog-images": "node scripts/migrate-blog-images.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "exceljs": "^4.4.0",
+    "leaflet": "^1.9.4",
+    "mysql2": "^3.24.4",
+    "next": "16.4.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sanitize-html": "^2.18.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "linkedom": "^0.18.14",
+    "tailwindcss": "^4"
+  }
+}

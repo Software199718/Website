@@ -22,16 +22,13 @@ export default function BranchEnquiry({ branch }) {
     setFeedback(null);
     try {
       const values = Object.fromEntries(new FormData(form));
-      const data = await submitContactRequest({
+      await submitContactRequest({
         ...getContactAttribution(), ...values,
         businessType: "Branch Form", city: branch.city,
         branchId: branch.branchId,
       });
-      setFeedback({ message: data.message || "Thank you. Our team will call you shortly.", error: false });
-      form.reset();
     } catch (error) {
       setFeedback({ message: error.message || "Unable to send your enquiry. Please try again.", error: true });
-    } finally {
       lock.current = false;
       setBusy(false);
     }

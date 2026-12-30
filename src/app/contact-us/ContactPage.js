@@ -52,11 +52,8 @@ export default function ContactPage() {
     setFeedback(null);
     try {
       await submitContactRequest({ ...getContactAttribution(), name: fields.name.trim(), mobile: fields.mobile, area: fields.area.trim(), weight: fields.weight, services: fields.services, businessType: "Contact Page" });
-      showFeedback({ error: false, message: "Thank you! Your message has been received. Our team will get back to you shortly." });
-      form.reset();
     } catch (error) {
       showFeedback({ error: true, message: error.message || "Unable to send your message. Please try again." });
-    } finally {
       pending.current = false;
       setSubmitting(false);
     }
@@ -100,7 +97,7 @@ export default function ContactPage() {
               </div>
               <p className={styles.formNote}>By sending this message, you agree to be contacted about your enquiry.</p>
               <button className={styles.sendButton} type="submit" disabled={submitting}><SubmitLabel loading={submitting}>Send Message</SubmitLabel><Icon name="arrow" /></button>
-              {feedback && <p className={`${styles.feedback} ${feedback.error ? styles.error : styles.success}`} role={feedback.error ? "alert" : "status"}>{feedback.message}</p>}
+              {feedback && <p className={`${styles.feedback} ${styles.error}`} role="alert">{feedback.message}</p>}
             </form>
           </div>
 

@@ -42,8 +42,6 @@ export default function GoogleLeadForm({ chennai = false }) {
       });
       form.reset();
       setFeedback({ type: "success", message: result.message });
-      // Load a new document so GTM page-load triggers run on the thank-you URL.
-      window.location.replace("/thank-page");
     } catch (error) {
       setFeedback({ type: "error", message: error.message || "Unable to submit your request. Please try again." });
       lock.current = false;

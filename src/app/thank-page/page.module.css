@@ -8,9 +8,8 @@
 .eyebrow { margin: 0 0 14px; color: #8a5b12; font-size: 11px; font-weight: 800; letter-spacing: .18em; }
 .content h1 { margin: 0 0 20px; font: 700 clamp(48px, 8vw, 76px)/1.1 var(--font-thank-display), Georgia, serif; letter-spacing: -.04em; }
 .message { margin: 0; color: #514338; font-size: 17px; line-height: 1.8; }
-.homeLink { display: inline-flex; align-items: center; gap: 18px; min-height: 48px; margin-top: 24px; padding: 12px 22px; border-radius: 999px; color: #023c38; background: #ffda73; font-size: 13px; font-weight: 800; text-decoration: none; }
-.homeLink:hover { background: #ffe59a; }
-.homeLink:focus-visible { outline: 3px solid #8a5b12; outline-offset: 4px; }
+.countdown { margin: 14px 0 0; color: #514338; font-size: 14px; font-variant-numeric: tabular-nums; }
+.countdown strong { color: #023c38; font-weight: 800; }
 .footer { padding: 20px 24px; color: #514338; font-size: 11px; line-height: 1.6; text-align: center; }
 @media (max-width: 600px) {
   .header { min-height: 74px; padding: 14px 20px; }

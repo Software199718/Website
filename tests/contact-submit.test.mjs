@@ -2,6 +2,28 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createContactSubmitter } from "../src/lib/submit-contact.mjs";
 
+test("public enquiries track success and redirect once only after a lead is saved", async (t) => {
+  const events = [];
+  const previousWindow = globalThis.window;
+  globalThis.window = {
+    location: { pathname: "/contact-us", origin: "https://example.com", replace: path => events.push(path) },
+    gtag: (_type, name) => events.push(name),
+  };
+  t.after(() => {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  });
+
+  const statuses = [409, 500, 201];
+  const submit = createContactSubmitter(async () => Response.json({}, { status: statuses.shift() }));
+  const payload = { name: "Test User", businessType: "Contact Page" };
+  await assert.rejects(submit(payload));
+  await assert.rejects(submit(payload));
+  assert.deepEqual(events, []);
+  await Promise.all([submit(payload), submit(payload)]);
+  assert.deepEqual(events, ["valuation_request_success", "/thank-page"]);
+});
+
 test("concurrent identical submissions share one request but completed attempts reach the server", async () => {
   let calls = 0;
   const submit = createContactSubmitter(async () => {

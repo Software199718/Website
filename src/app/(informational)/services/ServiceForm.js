@@ -26,16 +26,14 @@ export default function ServiceForm({ service, blogId }) {
     setFeedback(null);
     try {
       const fields = Object.fromEntries(new FormData(form));
-      const data = await submitContactRequest({ ...getContactAttribution(), ...fields, businessType: blogId ? "Blog Page" : details.title, ...(blogId ? { blogId } : {}), services: details.title });
-      const result = { message: data.message || "Thank you! Our team will call you shortly.", error: false };
-      setFeedback(result);
-      setToast(result);
-      form.reset();
+      await submitContactRequest({ ...getContactAttribution(), ...fields, businessType: blogId ? "Blog Page" : details.title, ...(blogId ? { blogId } : {}), services: details.title });
     } catch (error) {
       const result = { message: error.message || "Unable to send your enquiry. Please try again.", error: true };
       setFeedback(result);
       setToast(result);
-    } finally { lock.current = false; setSubmitting(false); }
+      lock.current = false;
+      setSubmitting(false);
+    }
   }
 
   return <aside className={styles.formCard}>
@@ -52,7 +50,7 @@ export default function ServiceForm({ service, blogId }) {
       </>}
       <label className={styles.consent}><input type="checkbox" required defaultChecked /><span>I authorise Aryan Gold to contact me about this enquiry.</span></label>
       <button className={styles.submit} type="submit" disabled={submitting}><SubmitLabel loading={submitting}>{details.button}</SubmitLabel></button>
-      {feedback && <p className={`${styles.feedback} ${feedback.error ? styles.error : ""}`} role={feedback.error ? "alert" : "status"}>{feedback.message}</p>}
+      {feedback && <p className={`${styles.feedback} ${styles.error}`} role="alert">{feedback.message}</p>}
       <p className={styles.note}>Free enquiry. No obligation to sell.</p>
     </form>
     <FormToast notification={toast} onClose={closeToast} />

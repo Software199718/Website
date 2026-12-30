@@ -201,17 +201,10 @@ export default function GoldHomepage({
     setMessages((previous) => ({...previous, [kind]: ""}));
     setSubmitting((previous) => ({...previous, [kind]: true}));
     try {
-      const data = await submitContactRequest(payload);
-
-      setMessages((previous) => ({...previous, [kind]: data.message}));
-      setToast({ message: data.message, error: false });
-      form.reset();
-      if (appointment) setServiceMode("Branch Visit");
-      if (banner) setBannerMode("Sell Gold");
+      await submitContactRequest(payload);
     } catch (error) {
       setToast({ message: error.message || "Unable to submit your request. Please try again.", error: true });
       setMessages((previous) => ({...previous, [kind]: error.message || "Unable to submit your request. Please try again."}));
-    } finally {
       submitLock.current[kind] = false;
       setSubmitting((previous) => ({...previous, [kind]: false}));
     }

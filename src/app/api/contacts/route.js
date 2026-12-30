@@ -59,7 +59,7 @@ export async function POST(request) {
     if ((googleLead || contactPage || appointment) && !area) {
       return Response.json({ message: "Please enter your area." }, { status: 400 });
     }
-    if (((banner || servicePage || branchForm || blogPage) && rawWeight === null) || (rawWeight !== null && (!Number.isFinite(rawWeight) || rawWeight <= 0 || rawWeight > 100000))) {
+    if (rawWeight !== null && (!Number.isFinite(rawWeight) || rawWeight <= 0 || rawWeight > 100000)) {
       return Response.json({ message: "Please enter a valid gold weight." }, { status: 400 });
     }
     if (pledged && (!releaseBank || !releasePlace)) {

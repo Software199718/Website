@@ -235,8 +235,8 @@ export default function GoldHomepage({
           </label>
           <label className="banner-field" htmlFor="banner-area"><span>Area</span><input id="banner-area" name="area" autoComplete="address-level3" placeholder="Your area" maxLength={160} required /></label>
           <label className="banner-field" htmlFor="banner-weight">
-            <span>Gold weight <small>{bannerIsDoorstep ? "(grams, optional)" : "(grams)"}</small></span>
-            <input id="banner-weight" name="weight" type="number" inputMode="decimal" placeholder="Approx. weight in grams" min="0.01" max="100000" step="0.01" required={!bannerIsDoorstep} />
+            <span>Gold weight in grams <small>(optional)</small></span>
+            <input id="banner-weight" name="weight" type="number" inputMode="decimal" placeholder="Approx. weight in grams" min="0.01" max="100000" step="0.01" />
           </label>
           <label className="banner-consent" htmlFor="banner-consent">
             <input id="banner-consent" name="consent" type="checkbox" defaultChecked required />
@@ -422,7 +422,7 @@ export default function GoldHomepage({
             <label className="field"><span>Full name</span><input name="name" autoComplete="name" required minLength="2" maxLength="255" onInput={keepNameCharacters} placeholder="Enter your name" /></label>
             <label className="field"><span>Mobile number</span><input name="mobile" type="tel" inputMode="numeric" autoComplete="tel" required pattern="[0-9]{10}" minLength="10" maxLength="10" onInput={keepTenDigits} placeholder="10-digit mobile number" /></label>
             <label className="field"><span>Area</span><input name="area" autoComplete="address-level3" maxLength={160} required placeholder="e.g. Jayanagar" /></label>
-            <label className="field"><span>Approx. gold weight</span><div className="input-unit"><input name="weight" type="number" min="0.1" step="0.1" placeholder="Optional" /><b>grams</b></div></label>
+            <label className="field"><span>Gold weight (optional)</span><div className="input-unit"><input name="weight" type="number" min="0.1" max="100000" step="0.1" placeholder="Approx. weight" /><b>grams</b></div></label>
           </div>
           <button className="btn btn-gold btn-block" type="submit" disabled={submitting.booking}><SubmitLabel loading={submitting.booking}>{bookingIsDoorstep ? "Request Doorstep Valuation" : "Request Appointment"}</SubmitLabel></button>
           <p className="form-message" id="booking-message" role="status">{messages.booking}</p>

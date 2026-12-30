@@ -88,7 +88,7 @@ export default function GoldHeroBanner({
             </g>
           </svg>
           {mirrorMandala && <svg className="hero-mandala hero-mandala-right" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><use href="#hero-mandala-design" /></svg>}
-          {portrait ?? <HomeResponsiveImage mobileImages={[siddhiSmall, siddhiLarge]} src={siddhi} quality={65} alt="Siddhi welcoming you to Aryan Gold" width={1087} height={1446} sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1200px) 520px, 32vw" loading="eager" fetchPriority="high" />}
+          {portrait ?? <HomeResponsiveImage mobileImages={[siddhiSmall, siddhiLarge]} src={siddhi} quality={65} alt="Siddhi welcoming you to Aryan Gold" width={1087} height={1446} sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1200px) 520px, 32vw" loading="lazy" fetchPriority="high" />}
         </div>
 
         {children}

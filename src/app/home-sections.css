@@ -210,11 +210,9 @@
   color: var(--site-gold);
 }
 .aryan-home.ivory-home #services .service-doorstep .offer-icon { color: var(--site-gold); }
-@media (max-width: 760px) {
+@media (max-width: 800px) {
   .aryan-home.ivory-home[data-theme="light"] #hero.hero.section-shell {
-    background-image: linear-gradient(180deg, #fdf4e6 0%, #fdf4e6 70%, #fdf4e640), url("/home-mobile/hero-jewellery-800.webp") !important;
-    background-size: cover, 100% auto !important;
-    background-position: center, center bottom !important;
+    background-image: none !important;
   }
 }
 

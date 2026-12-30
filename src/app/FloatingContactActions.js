@@ -6,11 +6,11 @@ import styles from "./floating-contact-actions.module.css";
 
 export default function FloatingContactActions() {
   const pathname = usePathname();
-  const isLeadPage = pathname === "/googleleads" || pathname === "/tn";
+  const isLeadPage = pathname === "/" || pathname === "/googleleads" || pathname === "/tn";
   const [formVisibility, setFormVisibility] = useState(null);
   useEffect(() => {
     if (!isLeadPage) return;
-    const form = document.getElementById("lead-form");
+    const form = document.getElementById(pathname === "/" ? "banner-form" : "lead-form");
     if (!form || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       setFormVisibility({ pathname, visible: entry.isIntersecting });
